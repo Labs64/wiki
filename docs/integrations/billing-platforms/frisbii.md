@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 100
 description: "Connect Frisbii, formerly Reepay and Billwerk, to NetLicensing: each settled invoice creates a license, expiry deactivates it. Signature, retries, IDs."
 permalink: frisbii
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -50,19 +50,23 @@ Whatever ids you pick, use them as the NetLicensing numbers so later events can 
 
 ## Example: the calls
 
-```text
-Frisbii                     Your receiver                 NetLicensing
-|                           |                             |
-| invoice_settled --------->|                             |
-|                           | verify signature            |
-|< GET invoice (API) -------|                             |
-|                           | POST /licensee ------------>|
-|                           |  number=customer            |
-|                           | POST /license ------------->|
-|                           |  number=invoice             |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/frisbii-flow.svg" class="imagelink" data-lightbox="frisbii-flow" data-title="Frisbii to NetLicensing: webhook flow" data-alt="Frisbii sends invoice_settled to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Frisbii sends invoice_settled to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/frisbii-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:frisbii-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Frisbii → Your receiver: invoice_settled</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → Frisbii: GET invoice (API)</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=customer)</li>
+<li>Your receiver → NetLicensing: POST /license (number=invoice)</li>
+<li>Your receiver → Frisbii: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:frisbii-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

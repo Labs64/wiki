@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 190
 description: "Connect Paddle Billing to NetLicensing: each completed transaction creates a license, cancellations deactivate it. Signed webhooks, retries, ID matching."
 permalink: paddle
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -50,18 +50,22 @@ To pick the license template, keep a lookup table from `price.id` (`pri_...`) or
 
 ## Example: the calls
 
-```text
-Paddle                      Your receiver                 NetLicensing
-|                           |                             |
-| transaction.completed --->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=ctm_...             |
-|                           | POST /license ------------->|
-|                           |  number=txn_...             |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/paddle-flow.svg" class="imagelink" data-lightbox="paddle-flow" data-title="Paddle to NetLicensing: webhook flow" data-alt="Paddle sends transaction.completed to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Paddle sends transaction.completed to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/paddle-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:paddle-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Paddle → Your receiver: transaction.completed</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=ctm_...)</li>
+<li>Your receiver → NetLicensing: POST /license (number=txn_...)</li>
+<li>Your receiver → Paddle: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:paddle-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

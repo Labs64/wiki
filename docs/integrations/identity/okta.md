@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 10
 description: "Add NetLicensing entitlements to Okta tokens: a token inline hook calls your service, which validates the user's licenses and returns a claim."
 permalink: okta
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -41,16 +41,23 @@ Use the user's email (as the Labs64 Auth0 sample does) or another stable identif
 
 ## Example: the calls
 
-```text
-User        Okta                       Your service                 NetLicensing
-|           |                          |                            |
-|- sign in->|                          |                            |
-|           |-- token inline hook ---->|                            |
-|           |                          |-- POST .../validate ------>|
-|           |                          |<-- valid, expires ---------|
-|           |<-- commands (claim) -----|   (within 3 seconds)       |
-|<- token --|                          |                            |
-```
+<a href="assets/images/integrations/okta-flow.svg" class="imagelink" data-lightbox="okta-flow" data-title="Okta token inline hook with a license check" data-alt="A user signs in; Okta calls your service through a token inline hook, your service validates the license in NetLicensing within 3 seconds, and Okta adds the claim to the token.">
+  <img alt="A user signs in; Okta calls your service through a token inline hook, your service validates the license in NetLicensing within 3 seconds, and Okta adds the claim to the token." src="assets/images/integrations/okta-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:okta-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>User → Okta: sign in</li>
+<li>Okta → Your service: token inline hook</li>
+<li>Your service → NetLicensing: POST .../validate</li>
+<li>NetLicensing → Your service: valid, expires</li>
+<li>Your service → Okta: commands (claim) (within 3 seconds)</li>
+<li>Okta → User: token</li>
+</ol>
+</details>
+<!-- /diagram-text:okta-flow -->
 
 ### 1. Okta calls your service
 

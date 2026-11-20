@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 500" width="940" height="500" role="img" aria-labelledby="object-model-title object-model-desc">
+<title id="object-model-title">NetLicensing object model</title>
+<desc id="object-model-desc">Entity relationships: a vendor has products and transactions; a product has product modules, each using one licensing model, and licensees; license templates belong to a module and licenses are cloned from them for a licensee; transactions record the licenses obtained.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="object-model-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="object-model-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="939" height="499" rx="8"/>
+<line class="call" x1="196" y1="68" x2="272" y2="68"/><text class="sub mono" x="202" y="60" text-anchor="start" style="font-size:11px;fill:var(--muted)">1</text><text class="sub mono" x="266" y="60" text-anchor="end" style="font-size:11px;fill:var(--muted)">0..*</text>
+<line class="call" x1="428" y1="68" x2="504" y2="68"/><text class="sub mono" x="434" y="60" text-anchor="start" style="font-size:11px;fill:var(--muted)">1</text><text class="sub mono" x="498" y="60" text-anchor="end" style="font-size:11px;fill:var(--muted)">0..*</text>
+<line class="call" x1="660" y1="68" x2="736" y2="68"/><text class="sub mono" x="666" y="60" text-anchor="start" style="font-size:11px;fill:var(--muted)">0..*</text><text class="sub mono" x="730" y="60" text-anchor="end" style="font-size:11px;fill:var(--muted)">1</text>
+<line class="call" x1="118" y1="96" x2="118" y2="400"/><text class="sub mono" x="126" y="112" text-anchor="start" style="font-size:11px;fill:var(--muted)">1</text><text class="sub mono" x="126" y="392" text-anchor="start" style="font-size:11px;fill:var(--muted)">0..*</text>
+<line class="call" x1="350" y1="96" x2="350" y2="280"/><text class="sub mono" x="358" y="112" text-anchor="start" style="font-size:11px;fill:var(--muted)">1</text><text class="sub mono" x="358" y="272" text-anchor="start" style="font-size:11px;fill:var(--muted)">0..*</text>
+<line class="call" x1="582" y1="96" x2="582" y2="160"/><text class="sub mono" x="590" y="112" text-anchor="start" style="font-size:11px;fill:var(--muted)">1</text><text class="sub mono" x="590" y="152" text-anchor="start" style="font-size:11px;fill:var(--muted)">0..*</text>
+<line class="call" x1="582" y1="216" x2="582" y2="280"/><text class="sub mono" x="590" y="232" text-anchor="start" style="font-size:11px;fill:var(--muted)">1</text><text class="sub mono" x="590" y="272" text-anchor="start" style="font-size:11px;fill:var(--muted)">0..*</text>
+<line class="call" x1="428" y1="308" x2="504" y2="308"/><text class="sub mono" x="434" y="300" text-anchor="start" style="font-size:11px;fill:var(--muted)">1</text><text class="sub mono" x="498" y="300" text-anchor="end" style="font-size:11px;fill:var(--muted)">0..*</text>
+<path class="call" d="M196 428 H574 q8 0 8 -8 V336"/>
+<text class="sub mono" x="202" y="420" text-anchor="start" style="font-size:11px;fill:var(--muted)">0..*</text>
+<text class="sub mono" x="590" y="352" text-anchor="start" style="font-size:11px;fill:var(--muted)">0..*</text><rect class="node" x="40" y="40" width="156" height="56" rx="6"/><text class="name sans" x="118" y="66" text-anchor="middle">Vendor</text><text class="sub mono" x="118" y="82" text-anchor="middle">licensor</text><rect class="node" x="272" y="40" width="156" height="56" rx="6"/><text class="name sans" x="350" y="66" text-anchor="middle">Product</text><text class="sub mono" x="350" y="82" text-anchor="middle">vendor's product</text><rect class="node" x="504" y="40" width="156" height="56" rx="6"/><text class="name sans" x="582" y="66" text-anchor="middle">Product Module</text><text class="sub mono" x="582" y="82" text-anchor="middle">one licensing model each</text><rect class="node" x="736" y="40" width="156" height="56" rx="6"/><text class="name sans" x="814" y="66" text-anchor="middle">Licensing Model</text><text class="sub mono" x="814" y="82" text-anchor="middle">rules and algorithms</text><rect class="node" x="504" y="160" width="156" height="56" rx="6"/><text class="name sans" x="582" y="186" text-anchor="middle">License Template</text><text class="sub mono" x="582" y="202" text-anchor="middle">item, price, amount</text><rect class="node" x="272" y="280" width="156" height="56" rx="6"/><text class="name sans" x="350" y="306" text-anchor="middle">Licensee</text><text class="sub mono" x="350" y="322" text-anchor="middle">usually an end customer</text><rect class="node-f" x="504" y="280" width="156" height="56" rx="6"/><text class="name sans" x="582" y="306" text-anchor="middle">License</text><text class="sub mono" x="582" y="322" text-anchor="middle">cloned from a template</text><rect class="node" x="40" y="400" width="156" height="56" rx="6"/><text class="name sans" x="118" y="426" text-anchor="middle">Transaction</text><text class="sub mono" x="118" y="442" text-anchor="middle">licenses obtained</text></svg>

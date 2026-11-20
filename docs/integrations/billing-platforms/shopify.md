@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 250
 description: "Connect Shopify to NetLicensing: the orders/paid webhook creates a customer and a license per line item, cancelled orders deactivate them. HMAC check."
 permalink: shopify
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -45,18 +45,22 @@ Use the Shopify customer id (`customer.id`) as the NetLicensing licensee `number
 
 ## Example: the calls
 
-```text
-Shopify                     Your receiver                 NetLicensing
-|                           |                             |
-| orders/paid ------------->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=customer.id         |
-|                           | POST /license ------------->|
-|                           |  number=order-item          |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/shopify-flow.svg" class="imagelink" data-lightbox="shopify-flow" data-title="Shopify to NetLicensing: webhook flow" data-alt="Shopify sends orders/paid to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Shopify sends orders/paid to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/shopify-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:shopify-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Shopify → Your receiver: orders/paid</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=customer.id)</li>
+<li>Your receiver → NetLicensing: POST /license (number=order-item)</li>
+<li>Your receiver → Shopify: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:shopify-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

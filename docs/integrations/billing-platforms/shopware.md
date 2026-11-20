@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 260
 description: "Connect Shopware 6 to NetLicensing: app webhooks or the Flow Builder Call URL action create licenses after payment and deactivate them on cancellation."
 permalink: shopware
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -53,18 +53,22 @@ Whatever ids you pick, use them as the NetLicensing numbers so later events can 
 
 ## Example: the calls
 
-```text
-Shopware                    Your receiver                 NetLicensing
-|                           |                             |
-| order paid -------------->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=customer no.        |
-|                           | POST /license ------------->|
-|                           |  number=order-line          |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/shopware-flow.svg" class="imagelink" data-lightbox="shopware-flow" data-title="Shopware to NetLicensing: webhook flow" data-alt="Shopware sends order paid to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Shopware sends order paid to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/shopware-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:shopware-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Shopware → Your receiver: order paid</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=customer no.)</li>
+<li>Your receiver → NetLicensing: POST /license (number=order-line)</li>
+<li>Your receiver → Shopware: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:shopware-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

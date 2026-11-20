@@ -20,17 +20,34 @@ NetLicensing Object Model
 -   [Transaction](#transaction)
 -   [Bundle](#bundle)
 
-<img alt="NetLicensing object model diagram" src="assets/images/netlicensing-object-model.png" usemap="#object-model-map"/>
+<img alt="Entity relationships: a vendor has products and transactions; a product has product modules, each using one licensing model, and licensees; license templates belong to a module and licenses are cloned from them for a licensee; transactions record the licenses obtained." src="assets/images/object-model.svg" style="max-width: 100%; height: auto" usemap="#object-model-map"/>
 <map name="object-model-map">
-    <area target="" alt="Vendor" title="Vendor" href="#vendor" coords="25,35,115,105" shape="rect">
-    <area target="" alt="Product" title="Product" href="#product" coords="172,140,261,207" shape="rect">
-    <area target="" alt="Product Module" title="Product Module" href="#product-module" coords="337,239,425,306" shape="rect">
-    <area target="" alt="License Template" title="License Template" href="#license-template" coords="502,328,590,396" shape="rect">
-    <area target="" alt="Licensee" title="Licensee" href="#licensee" coords="337,430,425,498" shape="rect">
-    <area target="" alt="License" title="License" href="#license" coords="633,430,721,498" shape="rect">
-    <area target="" alt="Transaction" title="Transaction" href="#transaction" coords="26,282,115,350" shape="rect">
-    <area target="" alt="Licensing Model" title="Licensing Model" href="#licensing-model" coords="337,36,425,103" shape="rect">
+    <area target="" alt="Vendor" title="Vendor" href="#vendor" coords="40,40,196,96" shape="rect">
+    <area target="" alt="Product" title="Product" href="#product" coords="272,40,428,96" shape="rect">
+    <area target="" alt="Product Module" title="Product Module" href="#product-module" coords="504,40,660,96" shape="rect">
+    <area target="" alt="License Template" title="License Template" href="#license-template" coords="504,160,660,216" shape="rect">
+    <area target="" alt="Licensee" title="Licensee" href="#licensee" coords="272,280,428,336" shape="rect">
+    <area target="" alt="License" title="License" href="#license" coords="504,280,660,336" shape="rect">
+    <area target="" alt="Transaction" title="Transaction" href="#transaction" coords="40,400,196,456" shape="rect">
+    <area target="" alt="Licensing Model" title="Licensing Model" href="#licensing-model" coords="736,40,892,96" shape="rect">
 </map>
+
+<!-- diagram-text:object-model -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Vendor 1 — 0..* Product</li>
+<li>Vendor 1 — 0..* Transaction</li>
+<li>Product 1 — 0..* Product Module</li>
+<li>Product 1 — 0..* Licensee</li>
+<li>Licensing Model 1 — 0..* Product Module</li>
+<li>Product Module 1 — 0..* License Template</li>
+<li>License Template 1 — 0..* License</li>
+<li>Licensee 1 — 0..* License</li>
+<li>Transaction 0..* — 0..* License</li>
+</ol>
+</details>
+<!-- /diagram-text:object-model -->
 
 Vendor
 ------

@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 280
 description: "Connect WooCommerce to NetLicensing: a completed order creates a customer and licenses, a cancelled or refunded order deactivates them. HMAC check."
 permalink: woocommerce
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -45,18 +45,22 @@ Use the customer id or the billing email from the order as the NetLicensing lice
 
 ## Example: the calls
 
-```text
-WooCommerce                 Your receiver                 NetLicensing
-|                           |                             |
-| order.updated ----------->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=customer            |
-|                           | POST /license ------------->|
-|                           |  number=order-item          |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/woocommerce-flow.svg" class="imagelink" data-lightbox="woocommerce-flow" data-title="WooCommerce to NetLicensing: webhook flow" data-alt="WooCommerce sends order.updated to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="WooCommerce sends order.updated to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/woocommerce-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:woocommerce-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>WooCommerce → Your receiver: order.updated</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=customer)</li>
+<li>Your receiver → NetLicensing: POST /license (number=order-item)</li>
+<li>Your receiver → WooCommerce: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:woocommerce-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

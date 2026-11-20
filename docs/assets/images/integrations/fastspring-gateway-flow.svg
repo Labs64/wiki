@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 496" width="1040" height="496" role="img" aria-labelledby="fastspring-gateway-flow-title fastspring-gateway-flow-desc">
+<title id="fastspring-gateway-flow-title">FastSpring to NetLicensing Gateway: license key flow</title>
+<desc id="fastspring-gateway-flow-desc">After an order, FastSpring posts a Remote Server Request to the NetLicensing Gateway, which checks the security hash, creates licensees and licenses, and returns the licensee numbers for the buyer e-mail.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="fastspring-gateway-flow-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="fastspring-gateway-flow-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="1039" height="495" rx="8"/>
+
+<line class="life" x1="128" y1="80" x2="128" y2="476"/>
+<line class="life" x1="389" y1="80" x2="389" y2="476"/>
+<line class="life" x1="651" y1="80" x2="651" y2="476"/>
+<line class="life" x1="912" y1="80" x2="912" y2="476"/>
+<line class="call" x1="133" y1="132" x2="384" y2="132" marker-end="url(#fastspring-gateway-flow-ac)"/>
+<line class="call" x1="394" y1="180" x2="646" y2="180" marker-end="url(#fastspring-gateway-flow-ac)"/>
+<path class="call" d="M655 224 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#fastspring-gateway-flow-ac)"/>
+<line class="call" x1="656" y1="300" x2="907" y2="300" marker-end="url(#fastspring-gateway-flow-ac)"/>
+<line class="acc" x1="656" y1="348" x2="907" y2="348" marker-end="url(#fastspring-gateway-flow-aa)"/>
+<line class="ret" x1="646" y1="396" x2="394" y2="396" marker-end="url(#fastspring-gateway-flow-ac)"/>
+<line class="ret" x1="384" y1="460" x2="133" y2="460" marker-end="url(#fastspring-gateway-flow-ac)"/>
+<rect class="mask" x="235" y="108" width="46" height="16"/><text class="lab mono" x="258" y="120" text-anchor="middle">order</text>
+<rect class="mask" x="429" y="156" width="182" height="16"/><text class="lab mono" x="520" y="168" text-anchor="middle">POST /fastspring/codegen/</text>
+<rect class="mask" x="480" y="189" width="80" height="16"/><text class="sub mono" x="520" y="201" text-anchor="middle">form fields</text>
+<text class="lab mono" x="695" y="245">check security_request_hash</text>
+<rect class="mask" x="714" y="276" width="135" height="16"/><text class="lab mono" x="782" y="288" text-anchor="middle">create licensee(s)</text>
+<rect class="mask" x="724" y="324" width="114" height="16"/><text class="lab-a mono" x="782" y="336" text-anchor="middle">create licenses</text>
+<rect class="mask" x="459" y="372" width="121" height="16"/><text class="lab mono" x="520" y="384" text-anchor="middle">licensee numbers</text>
+<rect class="mask" x="440" y="405" width="161" height="16"/><text class="sub mono" x="520" y="417" text-anchor="middle">one per line, plain text</text>
+<rect class="mask" x="232" y="436" width="53" height="16"/><text class="lab mono" x="258" y="448" text-anchor="middle">e-mail</text>
+<rect class="node" x="36" y="28" width="184" height="52" rx="6"/><text class="name sans" x="128" y="50" text-anchor="middle">Buyer</text><text class="sub mono" x="128" y="66" text-anchor="middle">places order</text>
+<rect class="node" x="297" y="28" width="184" height="52" rx="6"/><text class="name sans" x="389" y="50" text-anchor="middle">FastSpring</text><text class="sub mono" x="389" y="66" text-anchor="middle">store</text>
+<rect class="node" x="559" y="28" width="184" height="52" rx="6"/><text class="name sans" x="651" y="50" text-anchor="middle">NetLicensing Gateway</text><text class="sub mono" x="651" y="66" text-anchor="middle">connector</text>
+<rect class="node-f" x="820" y="28" width="184" height="52" rx="6"/><text class="name sans" x="912" y="50" text-anchor="middle">NetLicensing</text><text class="sub mono" x="912" y="66" text-anchor="middle">REST API</text>
+</svg>

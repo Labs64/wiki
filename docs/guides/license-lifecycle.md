@@ -6,7 +6,7 @@ parent: Guides
 nav_order: 25
 description: "How each stage of a software license lifecycle maps to NetLicensing: customer creation and activation, trials, device binding, expiry and grace periods, renewal and upgrades, transfer, deactivation and revocation, with the API calls and events involved."
 permalink: license-lifecycle
-last_modified_at: 2026-10-25
+last_modified_at: 2026-11-20
 ---
 
 License Lifecycle: Activation, Expiry, Renewal and Revocation
@@ -16,6 +16,31 @@ Most software licenses go through the same stages. The customer is created, the 
 expires or is renewed, and now and then it's moved to someone else or taken away. In Labs64 NetLicensing each stage is
 one of three things: a [REST API](restful-api) call, an action in the Management Console or the Shop, or a rule of the
 licensing model that kicks in during validation.
+
+<a href="assets/images/license-lifecycle.svg" class="imagelink" data-lightbox="license-lifecycle" data-title="License lifecycle states" data-alt="A customer is created, optionally gets a trial, becomes active after a purchase, moves through expiring to expired, and returns to active on renewal; an active license can be suspended and resumed, transferred, or disabled.">
+  <img alt="A customer is created, optionally gets a trial, becomes active after a purchase, moves through expiring to expired, and returns to active on renewal; an active license can be suspended and resumed, transferred, or disabled." src="assets/images/license-lifecycle.svg" width="100%" />
+</a>
+
+<!-- diagram-text:license-lifecycle -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<p><strong>Main path</strong></p>
+<ol>
+<li>Customer created (LICENSEE_CREATED).</li>
+<li>Trial, optional: an automatic license with price 0 is assigned on first validation.</li>
+<li>Active: after a purchase; validation grants use and the result is cached until its ttl.</li>
+<li>Expiring: the warning level turns YELLOW.</li>
+<li>Expired: validation returns valid=false once the period ends; a grace period can buy some time.</li>
+<li>Renewal: from Expiring (early renewal) or Expired, a renewal returns the license to Active.</li>
+</ol>
+<p><strong>Off the main path, from Active</strong></p>
+<ol start="7">
+<li>Suspended: the license is set to active=false and is left out of validation; it can be switched back on.</li>
+<li>Transferred: licenses move from a licensee marked for transfer to another licensee.</li>
+<li>Disabled: the licensee is set to active=false (no new licenses), its licenses are deactivated, or it is deleted.</li>
+</ol>
+</details>
+<!-- /diagram-text:license-lifecycle -->
 
 | Stage | How it happens in NetLicensing | Notification event |
 |-------|--------------------------------|--------------------|

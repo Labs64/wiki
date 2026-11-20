@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 130
 description: "Connect Lemon Squeezy to NetLicensing: orders and subscription payments create licenses, cancellation and expiry deactivate them. Signed webhooks."
 permalink: lemon-squeezy
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -52,18 +52,22 @@ Whatever ids you pick, use them as the NetLicensing numbers so later events can 
 
 ## Example: the calls
 
-```text
-Lemon Squeezy               Your receiver                 NetLicensing
-|                           |                             |
-| payment_success --------->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=customer id         |
-|                           | POST /license ------------->|
-|                           |  number=invoice id          |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/lemon-squeezy-flow.svg" class="imagelink" data-lightbox="lemon-squeezy-flow" data-title="Lemon Squeezy to NetLicensing: webhook flow" data-alt="Lemon Squeezy sends payment_success to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Lemon Squeezy sends payment_success to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/lemon-squeezy-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:lemon-squeezy-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Lemon Squeezy → Your receiver: payment_success</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=customer id)</li>
+<li>Your receiver → NetLicensing: POST /license (number=invoice id)</li>
+<li>Your receiver → Lemon Squeezy: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:lemon-squeezy-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

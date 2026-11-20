@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 40
 description: "Post NetLicensing events to Slack without code: a webhook notification sends new customers, licenses, payments and warning levels to a channel."
 permalink: slack
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -46,13 +46,20 @@ A notification shows what the payload placeholders give you: the event name, the
 
 ## Example: the calls
 
-```text
-NetLicensing                         Slack
-|                                    |
-| LICENSEE_CREATED happens           |
-|-- POST {"text": "..."} ----------->| incoming webhook URL
-|                                    |-- message in #channel
-```
+<a href="assets/images/integrations/slack-flow.svg" class="imagelink" data-lightbox="slack-flow" data-title="NetLicensing notification to Slack" data-alt="When an event such as LICENSEE_CREATED happens, NetLicensing posts a text message to a Slack incoming webhook URL, which shows it in a channel.">
+  <img alt="When an event such as LICENSEE_CREATED happens, NetLicensing posts a text message to a Slack incoming webhook URL, which shows it in a channel." src="assets/images/integrations/slack-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:slack-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>NetLicensing: LICENSEE_CREATED happens</li>
+<li>NetLicensing → Slack: POST {&quot;text&quot;: &quot;...&quot;} (incoming webhook URL)</li>
+<li>Slack: message in #channel</li>
+</ol>
+</details>
+<!-- /diagram-text:slack-flow -->
 
 ### 1. Test the Slack webhook
 

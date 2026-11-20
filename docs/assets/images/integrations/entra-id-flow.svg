@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 424" width="960" height="424" role="img" aria-labelledby="entra-id-flow-title entra-id-flow-desc">
+<title id="entra-id-flow-title">Microsoft Entra ID token issuance with a license check</title>
+<desc id="entra-id-flow-desc">A user signs in; Entra ID calls your API at OnTokenIssuanceStart, your API validates the license in NetLicensing, and Entra ID adds the claims to the token.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="entra-id-flow-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="entra-id-flow-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="959" height="423" rx="8"/>
+
+<line class="life" x1="128" y1="80" x2="128" y2="404"/>
+<line class="life" x1="363" y1="80" x2="363" y2="404"/>
+<line class="life" x1="597" y1="80" x2="597" y2="404"/>
+<line class="life" x1="832" y1="80" x2="832" y2="404"/>
+<line class="call" x1="133" y1="132" x2="358" y2="132" marker-end="url(#entra-id-flow-ac)"/>
+<line class="call" x1="368" y1="180" x2="592" y2="180" marker-end="url(#entra-id-flow-ac)"/>
+<line class="acc" x1="602" y1="228" x2="827" y2="228" marker-end="url(#entra-id-flow-aa)"/>
+<line class="ret" x1="827" y1="276" x2="602" y2="276" marker-end="url(#entra-id-flow-ac)"/>
+<line class="ret" x1="592" y1="324" x2="368" y2="324" marker-end="url(#entra-id-flow-ac)"/>
+<line class="ret" x1="358" y1="388" x2="133" y2="388" marker-end="url(#entra-id-flow-ac)"/>
+<rect class="mask" x="216" y="108" width="60" height="16"/><text class="lab mono" x="246" y="120" text-anchor="middle">sign in</text>
+<rect class="mask" x="406" y="156" width="148" height="16"/><text class="lab mono" x="480" y="168" text-anchor="middle">OnTokenIssuanceStart</text>
+<rect class="mask" x="651" y="204" width="128" height="16"/><text class="lab-a mono" x="714" y="216" text-anchor="middle">POST .../validate</text>
+<rect class="mask" x="661" y="252" width="107" height="16"/><text class="lab mono" x="714" y="264" text-anchor="middle">valid, expires</text>
+<rect class="mask" x="402" y="300" width="155" height="16"/><text class="lab mono" x="480" y="312" text-anchor="middle">provideClaimsForToken</text>
+<rect class="mask" x="409" y="333" width="142" height="16"/><text class="sub mono" x="480" y="345" text-anchor="middle">claims mapping policy</text>
+<rect class="mask" x="222" y="364" width="46" height="16"/><text class="lab mono" x="246" y="376" text-anchor="middle">token</text>
+<rect class="node" x="36" y="28" width="184" height="52" rx="6"/><text class="name sans" x="128" y="50" text-anchor="middle">User</text><text class="sub mono" x="128" y="66" text-anchor="middle">signs in</text>
+<rect class="node" x="271" y="28" width="184" height="52" rx="6"/><text class="name sans" x="363" y="50" text-anchor="middle">Entra ID</text><text class="sub mono" x="363" y="66" text-anchor="middle">identity provider</text>
+<rect class="node" x="505" y="28" width="184" height="52" rx="6"/><text class="name sans" x="597" y="50" text-anchor="middle">Your API</text><text class="sub mono" x="597" y="66" text-anchor="middle">custom extension</text>
+<rect class="node-f" x="740" y="28" width="184" height="52" rx="6"/><text class="name sans" x="832" y="50" text-anchor="middle">NetLicensing</text><text class="sub mono" x="832" y="66" text-anchor="middle">REST API</text>
+</svg>

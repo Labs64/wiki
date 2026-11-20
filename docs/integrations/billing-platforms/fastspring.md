@@ -9,7 +9,7 @@ description: "Connect FastSpring to NetLicensing without the Gateway: signed web
 permalink: fastspring-licensing
 redirect_from:
   - /fastspring-webhooks
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -26,20 +26,44 @@ chargeback. No NetLicensing Gateway is involved, and the setup and a tested rece
 | [Receiver script](fastspring-receiver) | Copy-paste Python receiver and backfill script (standard library only) |
 | [Event examples](fastspring-event-examples) | Each FastSpring event with its payload and the NetLicensing calls it causes |
 
-```text
-Buyer        FastSpring                          Your receiver                    NetLicensing
-|            |                                   |                                |
-|-- order -->|                                   |                                |
-|            |-- order.completed (signed) ------>| verify X-FS-Signature          |
-|            |                                   |-- POST /licensee ------------->|  number = FastSpring account id
-|            |                                   |-- POST /license -------------->|  number = <order id>-<product>
-|            |<-- 200 ---------------------------|                                |
-|            |                                   |                                |
-|            |-- subscription.charge.completed ->|-- POST /license -------------->|  one per new billing period
-|            |-- return.created / chargeback --->|-- POST /license/{n} active=false
-|            |                                   |                                |
-|  app ------------------------------------------------- POST /licensee/{email}/validate -->|
-```
+<a href="assets/images/integrations/fastspring-receiver-flow.svg" class="imagelink" data-lightbox="fastspring-receiver-flow" data-title="FastSpring webhooks to NetLicensing through your receiver" data-alt="FastSpring sends signed order events to your receiver, which creates licensees and licenses and deactivates them on returns; your app validates the licensee directly in NetLicensing.">
+  <img alt="FastSpring sends signed order events to your receiver, which creates licensees and licenses and deactivates them on returns; your app validates the licensee directly in NetLicensing." src="assets/images/integrations/fastspring-receiver-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:fastspring-receiver-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Buyer → FastSpring: order</li>
+<li>FastSpring → Your receiver: order.completed (signed) (verify X-FS-Signature)</li>
+<li>Your receiver → NetLicensing: POST /licensee (number = FastSpring account id)</li>
+<li>Your receiver → NetLicensing: POST /license (number = &lt;order id&gt;-&lt;product&gt;)</li>
+<li>Your receiver → FastSpring: 200</li>
+</ol>
+</details>
+<!-- /diagram-text:fastspring-receiver-flow -->
+
+Later billing periods, returns and validation in your application follow the same pattern:
+
+<a href="assets/images/integrations/fastspring-later-flow.svg" class="imagelink" data-lightbox="fastspring-later-flow" data-title="FastSpring later events and validation" data-alt="Later billing periods create one more license, returns and chargebacks deactivate it, and your application validates the licensee directly in NetLicensing.">
+  <img alt="Later billing periods create one more license, returns and chargebacks deactivate it, and your application validates the licensee directly in NetLicensing." src="assets/images/integrations/fastspring-later-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:fastspring-later-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>FastSpring → Your receiver: subscription.charge.completed</li>
+<li>Your receiver → NetLicensing: POST /license (one per new billing period)</li>
+<li>FastSpring → Your receiver: return.created / chargeback</li>
+<li>Your receiver → NetLicensing: POST /license/{n} (active=false)</li>
+</ol>
+<p><strong>In your app</strong></p>
+<ol start="5">
+<li>Your app → NetLicensing: validate (POST /licensee/{email}/validate)</li>
+</ol>
+</details>
+<!-- /diagram-text:fastspring-later-flow -->
 
 ## Gateway connector or webhooks?
 

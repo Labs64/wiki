@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 668" width="920" height="668" role="img" aria-labelledby="software-licensing-api-runtime-title software-licensing-api-runtime-desc">
+<title id="software-licensing-api-runtime-title">Licensing API runtime flow</title>
+<desc id="software-licensing-api-runtime-desc">The application validates the licensee and caches the result until its ttl; when a license is needed it requests a shop token, opens the shop URL, and the next validation shows the new license.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="software-licensing-api-runtime-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="software-licensing-api-runtime-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="919" height="667" rx="8"/>
+
+<line class="life" x1="152" y1="80" x2="152" y2="648"/>
+<line class="life" x1="460" y1="80" x2="460" y2="648"/>
+<line class="life" x1="768" y1="80" x2="768" y2="648"/>
+<path class="call" d="M156 112 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#software-licensing-api-runtime-ac)"/>
+<line class="acc" x1="157" y1="188" x2="455" y2="188" marker-end="url(#software-licensing-api-runtime-aa)"/>
+<path class="call" d="M464 232 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#software-licensing-api-runtime-ac)"/>
+<line class="ret" x1="455" y1="308" x2="157" y2="308" marker-end="url(#software-licensing-api-runtime-ac)"/>
+<path class="call" d="M156 336 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#software-licensing-api-runtime-ac)"/>
+<line class="hd" x1="36" y1="402" x2="884" y2="402"/>
+<line class="call" x1="157" y1="456" x2="455" y2="456" marker-end="url(#software-licensing-api-runtime-ac)"/>
+<line class="ret" x1="455" y1="504" x2="157" y2="504" marker-end="url(#software-licensing-api-runtime-ac)"/>
+<line class="call" x1="157" y1="552" x2="763" y2="552" marker-end="url(#software-licensing-api-runtime-ac)"/>
+<line class="call" x1="157" y1="616" x2="455" y2="616" marker-end="url(#software-licensing-api-runtime-ac)"/>
+<text class="lab mono" x="196" y="133">work out licensee number</text>
+<rect class="mask" x="273" y="164" width="67" height="16"/><text class="lab-a mono" x="306" y="176" text-anchor="middle">validate</text>
+<rect class="mask" x="195" y="197" width="223" height="16"/><text class="sub mono" x="306" y="209" text-anchor="middle">licensee number + model parameters</text>
+<text class="lab mono" x="504" y="253">check licenses per module</text>
+<rect class="mask" x="256" y="284" width="101" height="16"/><text class="lab mono" x="306" y="296" text-anchor="middle">results + ttl</text>
+<text class="lab mono" x="196" y="357">cache result, set features</text>
+<rect class="mask" x="369" y="393" width="182" height="18"/><text class="eyebrow mono" x="460" y="405" text-anchor="middle">NEW OR RENEWED LICENSE NEEDED</text>
+<rect class="mask" x="242" y="432" width="128" height="16"/><text class="lab mono" x="306" y="444" text-anchor="middle">create shop token</text>
+<rect class="mask" x="276" y="480" width="60" height="16"/><text class="lab mono" x="306" y="492" text-anchor="middle">shopURL</text>
+<rect class="mask" x="413" y="528" width="94" height="16"/><text class="lab mono" x="460" y="540" text-anchor="middle">open shopURL</text>
+<rect class="mask" x="383" y="561" width="155" height="16"/><text class="sub mono" x="460" y="573" text-anchor="middle">customer buys a license</text>
+<rect class="mask" x="273" y="592" width="67" height="16"/><text class="lab mono" x="306" y="604" text-anchor="middle">validate</text>
+<rect class="mask" x="235" y="625" width="142" height="16"/><text class="sub mono" x="306" y="637" text-anchor="middle">shows the new license</text>
+<rect class="node" x="36" y="28" width="232" height="52" rx="6"/><text class="name sans" x="152" y="50" text-anchor="middle">Your application</text><text class="sub mono" x="152" y="66" text-anchor="middle">your code</text>
+<rect class="node-f" x="344" y="28" width="232" height="52" rx="6"/><text class="name sans" x="460" y="50" text-anchor="middle">NetLicensing API</text><text class="sub mono" x="460" y="66" text-anchor="middle">validation, shop tokens</text>
+<rect class="node" x="652" y="28" width="232" height="52" rx="6"/><text class="name sans" x="768" y="50" text-anchor="middle">NetLicensing Shop</text><text class="sub mono" x="768" y="66" text-anchor="middle">customer buys</text>
+</svg>

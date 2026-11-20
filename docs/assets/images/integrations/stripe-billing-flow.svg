@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-labelledby="stripe-billing-flow-title stripe-billing-flow-desc">
+<title id="stripe-billing-flow-title">Stripe to NetLicensing: webhook flow</title>
+<desc id="stripe-billing-flow-desc">Stripe sends invoice.paid to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="stripe-billing-flow-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="stripe-billing-flow-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="919" height="399" rx="8"/>
+
+<line class="life" x1="152" y1="80" x2="152" y2="380"/>
+<line class="life" x1="460" y1="80" x2="460" y2="380"/>
+<line class="life" x1="768" y1="80" x2="768" y2="380"/>
+<rect class="act" x="456" y="120" width="8" height="256"/>
+<line class="call" x1="157" y1="132" x2="455" y2="132" marker-end="url(#stripe-billing-flow-ac)"/>
+<path class="call" d="M464 160 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#stripe-billing-flow-ac)"/>
+<line class="call" x1="465" y1="236" x2="763" y2="236" marker-end="url(#stripe-billing-flow-ac)"/>
+<line class="acc" x1="465" y1="300" x2="763" y2="300" marker-end="url(#stripe-billing-flow-aa)"/>
+<line class="ret" x1="455" y1="364" x2="157" y2="364" marker-end="url(#stripe-billing-flow-ac)"/>
+<rect class="mask" x="259" y="108" width="94" height="16"/><text class="lab mono" x="306" y="120" text-anchor="middle">invoice.paid</text>
+<text class="lab mono" x="504" y="181">verify signature</text>
+<rect class="mask" x="560" y="212" width="107" height="16"/><text class="lab mono" x="614" y="224" text-anchor="middle">POST /licensee</text>
+<rect class="mask" x="565" y="245" width="99" height="16"/><text class="sub mono" x="614" y="257" text-anchor="middle">number=cus_...</text>
+<rect class="mask" x="564" y="276" width="101" height="16"/><text class="lab-a mono" x="614" y="288" text-anchor="middle">POST /license</text>
+<rect class="mask" x="568" y="309" width="93" height="16"/><text class="sub mono" x="614" y="321" text-anchor="middle">number=in_...</text>
+<rect class="mask" x="290" y="340" width="32" height="16"/><text class="lab mono" x="306" y="352" text-anchor="middle">2xx</text>
+<rect class="node" x="36" y="28" width="232" height="52" rx="6"/><text class="name sans" x="152" y="50" text-anchor="middle">Stripe</text><text class="sub mono" x="152" y="66" text-anchor="middle">notification source</text>
+<rect class="node" x="344" y="28" width="232" height="52" rx="6"/><text class="name sans" x="460" y="50" text-anchor="middle">Your receiver</text><text class="sub mono" x="460" y="66" text-anchor="middle">your code</text>
+<rect class="node-f" x="652" y="28" width="232" height="52" rx="6"/><text class="name sans" x="768" y="50" text-anchor="middle">NetLicensing</text><text class="sub mono" x="768" y="66" text-anchor="middle">REST API</text>
+</svg>

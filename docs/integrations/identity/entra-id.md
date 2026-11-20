@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 20
 description: "Add NetLicensing entitlements to Microsoft Entra ID tokens: a custom claims provider calls your API, which validates the user and returns claims."
 permalink: entra-id
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -41,16 +41,23 @@ Use the user's email or another stable identifier from `authenticationContext` a
 
 ## Example: the calls
 
-```text
-User        Entra ID                   Your API                     NetLicensing
-|           |                          |                            |
-|- sign in->|                          |                            |
-|           |-- OnTokenIssuanceStart ->|                            |
-|           |                          |-- POST .../validate ------>|
-|           |                          |<-- valid, expires ---------|
-|           |<-- provideClaimsForToken |                            |
-|<- token --|   (claims mapping policy)|                            |
-```
+<a href="assets/images/integrations/entra-id-flow.svg" class="imagelink" data-lightbox="entra-id-flow" data-title="Microsoft Entra ID token issuance with a license check" data-alt="A user signs in; Entra ID calls your API at OnTokenIssuanceStart, your API validates the license in NetLicensing, and Entra ID adds the claims to the token.">
+  <img alt="A user signs in; Entra ID calls your API at OnTokenIssuanceStart, your API validates the license in NetLicensing, and Entra ID adds the claims to the token." src="assets/images/integrations/entra-id-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:entra-id-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>User → Entra ID: sign in</li>
+<li>Entra ID → Your API: OnTokenIssuanceStart</li>
+<li>Your API → NetLicensing: POST .../validate</li>
+<li>NetLicensing → Your API: valid, expires</li>
+<li>Your API → Entra ID: provideClaimsForToken (claims mapping policy)</li>
+<li>Entra ID → User: token</li>
+</ol>
+</details>
+<!-- /diagram-text:entra-id-flow -->
 
 ### 1. Entra ID calls your API
 

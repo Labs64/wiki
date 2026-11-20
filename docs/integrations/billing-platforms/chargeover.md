@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 60
 description: "Connect ChargeOver recurring billing to NetLicensing: package webhooks create licenses, cancel and suspend deactivate them. Shared-secret check."
 permalink: chargeover
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -50,19 +50,23 @@ Whatever ids you pick, use them as the NetLicensing numbers so later events can 
 
 ## Example: the calls
 
-```text
-ChargeOver                  Your receiver                 NetLicensing
-|                           |                             |
-| package generate -------->|                             |
-|                           | compare shared token        |
-|< GET package (API) -------|                             |
-|                           | POST /licensee ------------>|
-|                           |  number=customer id         |
-|                           | POST /license ------------->|
-|                           |  number=pkg-period          |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/chargeover-flow.svg" class="imagelink" data-lightbox="chargeover-flow" data-title="ChargeOver to NetLicensing: webhook flow" data-alt="ChargeOver sends package generate to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="ChargeOver sends package generate to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/chargeover-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:chargeover-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>ChargeOver → Your receiver: package generate</li>
+<li>Your receiver: compare shared token</li>
+<li>Your receiver → ChargeOver: GET package (API)</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=customer id)</li>
+<li>Your receiver → NetLicensing: POST /license (number=pkg-period)</li>
+<li>Your receiver → ChargeOver: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:chargeover-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

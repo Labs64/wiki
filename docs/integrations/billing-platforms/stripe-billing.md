@@ -9,7 +9,7 @@ description: "Connect your own Stripe Billing subscriptions to NetLicensing: eac
 permalink: stripe-billing
 redirect_from:
   - /moonclerk
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -50,18 +50,22 @@ Use the Stripe customer id (`cus_...`) as the NetLicensing licensee `number` and
 
 ## Example: the calls
 
-```text
-Stripe                      Your receiver                 NetLicensing
-|                           |                             |
-| invoice.paid ------------>|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=cus_...             |
-|                           | POST /license ------------->|
-|                           |  number=in_...              |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/stripe-billing-flow.svg" class="imagelink" data-lightbox="stripe-billing-flow" data-title="Stripe to NetLicensing: webhook flow" data-alt="Stripe sends invoice.paid to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Stripe sends invoice.paid to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/stripe-billing-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:stripe-billing-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Stripe → Your receiver: invoice.paid</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=cus_...)</li>
+<li>Your receiver → NetLicensing: POST /license (number=in_...)</li>
+<li>Your receiver → Stripe: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:stripe-billing-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

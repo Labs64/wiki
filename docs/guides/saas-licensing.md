@@ -6,7 +6,7 @@ parent: Guides
 nav_order: 26
 description: "How to license a SaaS or multi-tenant application with NetLicensing: map tenants to licensees, model plans with Pricing Table, add features, seats and usage limits, check entitlements on the server with caching, and handle upgrades, trials and renewals."
 permalink: saas-licensing
-last_modified_at: 2026-10-25
+last_modified_at: 2026-11-20
 ---
 
 Licensing a SaaS Application: Plans, Tenants and Entitlements
@@ -39,6 +39,28 @@ tenant ID, plus `productNumber` if tenants are created automatically on first va
 plan, features and limits to the rest of the application, for example as an entitlements object in the session.
 
 When a tenant upgrades, throw away its cached result so the very next request sees the new plan.
+
+<a href="assets/images/saas-request-flow.svg" class="imagelink" data-lightbox="saas-request-flow" data-title="SaaS request flow with cached entitlements" data-alt="On sign-in the back end looks up the cached validation result for the tenant; if it is missing or its ttl has passed it calls validate and caches the result, then passes the entitlements to the application. An upgrade discards the cached result.">
+  <img alt="On sign-in the back end looks up the cached validation result for the tenant; if it is missing or its ttl has passed it calls validate and caches the result, then passes the entitlements to the application. An upgrade discards the cached result." src="assets/images/saas-request-flow.svg" style="max-width: 640px" width="100%" />
+</a>
+
+<!-- diagram-text:saas-request-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>User signs in; your back end knows the tenant ID.</li>
+<li>Look up the cached validation result for the tenant.</li>
+<li>Is there a cached result whose ttl is still valid? If yes, go to step 6.</li>
+<li>If no: call validate with the tenant ID (plus productNumber if tenants are created automatically on first validation).</li>
+<li>Cache the result until its ttl.</li>
+<li>Pass the plan, features and limits to the rest of the application, for example as an entitlements object in the session.</li>
+</ol>
+<p><strong>On a tenant upgrade</strong></p>
+<ol start="7">
+<li>Discard the tenant’s cached result so the next request sees the new plan.</li>
+</ol>
+</details>
+<!-- /diagram-text:saas-request-flow -->
 
 The API key lives on your server here, so you can use a role with more rights, such as `ROLE_APIKEY_OPERATION`, and
 create licensees and licenses straight from your sign-up and billing flows. See

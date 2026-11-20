@@ -6,7 +6,7 @@ has_toc: false
 nav_order: 97
 description: "Connect NetLicensing to billing platforms, cloud marketplaces, CRMs, identity providers, automation tools and AI agents: ready-made and tested guides."
 permalink: integrations
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -19,15 +19,20 @@ the other system's webhooks to the NetLicensing [REST API](restful-api). Everyth
 
 Integrations work in three directions:
 
-```text
-  Shop, billing platform,              +--------------+               CRM, Slack, Zapier,
-  cloud marketplace         --SELL-->  | NetLicensing |  --NOTIFY-->  n8n, Logic Apps
-  (webhook -> your receiver)           +--------------+               (webhook notifications)
-                                            ^
-                                            | BUILD:
-                                              REST API, client libraries, MCP, your product,
-                                              back office, identity provider, AI agent
-```
+<a href="assets/images/integrations/integrations-overview.svg" class="imagelink" data-lightbox="integrations-overview" data-title="How NetLicensing connects to your stack" data-alt="Shops, billing platforms and marketplaces sell through a webhook receiver into NetLicensing; NetLicensing notifies CRM, chat and automation tools; your own systems build on the REST API.">
+  <img alt="Shops, billing platforms and marketplaces sell through a webhook receiver into NetLicensing; NetLicensing notifies CRM, chat and automation tools; your own systems build on the REST API." src="assets/images/integrations/integrations-overview.svg" width="100%" />
+</a>
+
+<!-- diagram-text:integrations-overview -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Sell: a shop, billing platform or cloud marketplace sends a webhook to your receiver, which creates, extends or deactivates licenses in NetLicensing.</li>
+<li>Notify: NetLicensing sends webhook notifications to CRM, Slack, Zapier, n8n and Logic Apps.</li>
+<li>Build: your product, back office, identity provider or AI agent calls NetLicensing through the REST API, client libraries or the MCP server.</li>
+</ol>
+</details>
+<!-- /diagram-text:integrations-overview -->
 
 | Direction | What happens | Building blocks |
 |-----------|--------------|-----------------|

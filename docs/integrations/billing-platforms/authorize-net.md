@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 20
 description: "Connect Authorize.Net recurring billing (ARB) to NetLicensing: each captured subscription payment creates a license, cancellation deactivates it."
 permalink: authorize-net
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -51,19 +51,23 @@ Whatever ids you pick, use them as the NetLicensing numbers so later events can 
 
 ## Example: the calls
 
-```text
-Authorize.Net               Your receiver                 NetLicensing
-|                           |                             |
-| authcapture.created ----->|                             |
-|                           | verify signature            |
-|< get transaction (API) ---|                             |
-|                           | POST /licensee ------------>|
-|                           |  number=customer id         |
-|                           | POST /license ------------->|
-|                           |  number=trans id            |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/authorize-net-flow.svg" class="imagelink" data-lightbox="authorize-net-flow" data-title="Authorize.Net to NetLicensing: webhook flow" data-alt="Authorize.Net sends authcapture.created to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Authorize.Net sends authcapture.created to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/authorize-net-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:authorize-net-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Authorize.Net → Your receiver: authcapture.created</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → Authorize.Net: get transaction (API)</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=customer id)</li>
+<li>Your receiver → NetLicensing: POST /license (number=trans id)</li>
+<li>Your receiver → Authorize.Net: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:authorize-net-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 10
 description: "Sell SaaS on AWS Marketplace with NetLicensing: SNS or EventBridge events create a licensee and a license, unsubscribe events deactivate it."
 permalink: aws-marketplace
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -53,18 +53,22 @@ Use `CustomerAWSAccountId` from `ResolveCustomer` as the NetLicensing licensee `
 
 ## Example: the calls
 
-```text
-AWS (SQS)                   Your receiver                 NetLicensing
-|                           |                             |
-| subscribe-success ------->|                             |
-|                           | IAM-protected queue         |
-|                           | POST /licensee ------------>|
-|                           |  number=AWS account         |
-|                           | POST /license ------------->|
-|                           |  number=agreement           |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/aws-marketplace-flow.svg" class="imagelink" data-lightbox="aws-marketplace-flow" data-title="AWS (SQS) to NetLicensing: webhook flow" data-alt="AWS (SQS) sends subscribe-success to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="AWS (SQS) sends subscribe-success to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/aws-marketplace-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:aws-marketplace-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>AWS (SQS) → Your receiver: subscribe-success</li>
+<li>Your receiver: IAM-protected queue</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=AWS account)</li>
+<li>Your receiver → NetLicensing: POST /license (number=agreement)</li>
+<li>Your receiver → AWS (SQS): 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:aws-marketplace-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

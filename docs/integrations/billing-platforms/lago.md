@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 120
 description: "Connect Lago open-source billing to NetLicensing: subscription start creates a license, termination deactivates it. JWT or HMAC signature, retries."
 permalink: lago
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -55,18 +55,22 @@ Whatever ids you pick, use them as the NetLicensing numbers so later events can 
 
 ## Example: the calls
 
-```text
-Lago                        Your receiver                 NetLicensing
-|                           |                             |
-| subscription.started ---->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=ext. customer       |
-|                           | POST /license ------------->|
-|                           |  number=external_id         |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/lago-flow.svg" class="imagelink" data-lightbox="lago-flow" data-title="Lago to NetLicensing: webhook flow" data-alt="Lago sends subscription.started to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Lago sends subscription.started to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/lago-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:lago-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Lago → Your receiver: subscription.started</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=ext. customer)</li>
+<li>Your receiver → NetLicensing: POST /license (number=external_id)</li>
+<li>Your receiver → Lago: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:lago-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

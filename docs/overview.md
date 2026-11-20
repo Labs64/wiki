@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-10-25
+last_modified_at: 2026-11-20
 title: "NetLicensing Overview: Licensing-as-a-Service for Software Vendors"
 nav_title: "NetLicensing Overview"
 nav_order: 10
@@ -87,7 +87,27 @@ of further product vendor intervention. Payments for the licenses are
 credited directly to the account of the product vendor through the
 payment service built into NetLicensing Shop.
 
-### <img alt="NetLicensing overview diagram" src="assets/images/netlicensing-overview.png" class="image-center" />
+<a href="assets/images/netlicensing-overview.svg" class="imagelink" data-lightbox="netlicensing-overview" data-title="NetLicensing overview" data-alt="Swimlane: the vendor plans a product, configures it in the NetLicensing management console and integrates the API; at runtime the delivered product validates licenses through the NetLicensing API and sends customers to the NetLicensing Shop to acquire licenses.">
+  <img alt="Swimlane: the vendor plans a product, configures it in the NetLicensing management console and integrates the API; at runtime the delivered product validates licenses through the NetLicensing API and sends customers to the NetLicensing Shop to acquire licenses." src="assets/images/netlicensing-overview.svg" width="100%" />
+</a>
+
+<!-- diagram-text:netlicensing-overview -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<p><strong>Integration tasks (vendor)</strong></p>
+<ol>
+<li>1. Product: plan your licensing needs.</li>
+<li>2. Management Console: set up the licensing configuration (configure).</li>
+<li>3. Integration: integrate the NetLicensing REST API into your product.</li>
+</ol>
+<p><strong>Operation</strong></p>
+<ol start="4">
+<li>A. Product usage: deliver the product to the customer.</li>
+<li>B. NetLicensing API: the product validates the customer’s licenses.</li>
+<li>C. NetLicensing Shop: the customer acquires licenses there; the Shop and the API exchange the results.</li>
+</ol>
+</details>
+<!-- /diagram-text:netlicensing-overview -->
 
 The following steps describe main integration and operation tasks:
 

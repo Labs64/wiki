@@ -6,7 +6,7 @@ parent: Guides
 nav_order: 10
 description: "How a software licensing API works: the components, the validation data flow, authentication, caching with TTL, response signing and error handling, with NetLicensing REST examples in cURL and links to SDKs."
 permalink: software-licensing-api
-last_modified_at: 2026-10-25
+last_modified_at: 2026-11-20
 ---
 
 Software Licensing API: Architecture, Integration and Examples
@@ -55,6 +55,30 @@ At runtime it works like this:
 4. The application stores the result, turns features on or off, and keeps using that result until the `ttl` has passed.
 5. When the customer needs a new or renewed license, the application creates a [shop token](token-services#create-token)
    and opens the `shopURL` it gets back. Once the purchase is done, the next validation shows the new license.
+
+<a href="assets/images/software-licensing-api-runtime.svg" class="imagelink" data-lightbox="software-licensing-api-runtime" data-title="Licensing API runtime flow" data-alt="The application validates the licensee and caches the result until its ttl; when a license is needed it requests a shop token, opens the shop URL, and the next validation shows the new license.">
+  <img alt="The application validates the licensee and caches the result until its ttl; when a license is needed it requests a shop token, opens the shop URL, and the next validation shows the new license." src="assets/images/software-licensing-api-runtime.svg" width="100%" />
+</a>
+
+<!-- diagram-text:software-licensing-api-runtime -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Your application: work out licensee number</li>
+<li>Your application → NetLicensing API: validate (licensee number + model parameters)</li>
+<li>NetLicensing API: check licenses per module</li>
+<li>NetLicensing API → Your application: results + ttl</li>
+<li>Your application: cache result, set features</li>
+</ol>
+<p><strong>New or renewed license needed</strong></p>
+<ol start="6">
+<li>Your application → NetLicensing API: create shop token</li>
+<li>NetLicensing API → Your application: shopURL</li>
+<li>Your application → NetLicensing Shop: open shopURL (customer buys a license)</li>
+<li>Your application → NetLicensing API: validate (shows the new license)</li>
+</ol>
+</details>
+<!-- /diagram-text:software-licensing-api-runtime -->
 
 ## Implementation
 

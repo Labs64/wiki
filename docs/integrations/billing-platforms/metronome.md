@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 150
 description: "Connect Metronome usage billing, part of Stripe, to NetLicensing: contract start creates a license, contract end deactivates it. HMAC-SHA256 check."
 permalink: metronome
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -50,18 +50,22 @@ To report usage from your product, Metronome's ingest endpoint takes `transactio
 
 ## Example: the calls
 
-```text
-Metronome                   Your receiver                 NetLicensing
-|                           |                             |
-| contract.start ---------->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=customer_id         |
-|                           | POST /license ------------->|
-|                           |  number=contract_id         |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/metronome-flow.svg" class="imagelink" data-lightbox="metronome-flow" data-title="Metronome to NetLicensing: webhook flow" data-alt="Metronome sends contract.start to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Metronome sends contract.start to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/metronome-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:metronome-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Metronome → Your receiver: contract.start</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=customer_id)</li>
+<li>Your receiver → NetLicensing: POST /license (number=contract_id)</li>
+<li>Your receiver → Metronome: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:metronome-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

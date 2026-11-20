@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 20
 description: "Issue NetLicensing licenses from FastSpring orders without code: a Remote Server Request fulfillment calls the Gateway, which returns the license code."
 permalink: fastspring
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -213,16 +213,24 @@ Its [receiver script](fastspring-receiver) is not meant to run next to this conn
 
 ## Example: the calls
 
-```text
-Buyer        FastSpring                      NetLicensing Gateway          NetLicensing
-|            |                               |                             |
-|-- order -->|                               |                             |
-|            |-- POST /fastspring/codegen/ ->| check security_request_hash |
-|            |   (form fields)               |-- create licensee(s) ------>|
-|            |                               |-- create licenses --------->|
-|            |<-- licensee numbers ----------|                             |
-|<- e-mail --|   (one per line, plain text)  |                             |
-```
+<a href="assets/images/integrations/fastspring-gateway-flow.svg" class="imagelink" data-lightbox="fastspring-gateway-flow" data-title="FastSpring to NetLicensing Gateway: license key flow" data-alt="After an order, FastSpring posts a Remote Server Request to the NetLicensing Gateway, which checks the security hash, creates licensees and licenses, and returns the licensee numbers for the buyer e-mail.">
+  <img alt="After an order, FastSpring posts a Remote Server Request to the NetLicensing Gateway, which checks the security hash, creates licensees and licenses, and returns the licensee numbers for the buyer e-mail." src="assets/images/integrations/fastspring-gateway-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:fastspring-gateway-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Buyer → FastSpring: order</li>
+<li>FastSpring → NetLicensing Gateway: POST /fastspring/codegen/ (form fields)</li>
+<li>NetLicensing Gateway: check security_request_hash</li>
+<li>NetLicensing Gateway → NetLicensing: create licensee(s)</li>
+<li>NetLicensing Gateway → NetLicensing: create licenses</li>
+<li>NetLicensing Gateway → FastSpring: licensee numbers (one per line, plain text)</li>
+<li>FastSpring → Buyer: e-mail</li>
+</ol>
+</details>
+<!-- /diagram-text:fastspring-gateway-flow -->
 
 ### 1. FastSpring calls the Gateway
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 764" width="520" height="764" role="img" aria-labelledby="faq-offline-validation-ttl-title faq-offline-validation-ttl-desc">
+<title id="faq-offline-validation-ttl-title">Offline validation using TTL</title>
+<desc id="faq-offline-validation-ttl-desc">Flow: read the cached validation response; if there is no cache file or it has expired, send a validation request and cache the successful response; then verify entitlements.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="faq-offline-validation-ttl-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="faq-offline-validation-ttl-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="519" height="763" rx="8"/>
+<line class="call" x1="260" y1="48" x2="260" y2="68" marker-end="url(#faq-offline-validation-ttl-ac)"/><line class="call" x1="260" y1="108" x2="260" y2="140" marker-end="url(#faq-offline-validation-ttl-ac)"/><line class="call" x1="260" y1="180" x2="260" y2="214" marker-end="url(#faq-offline-validation-ttl-ac)"/><line class="call" x1="260" y1="286" x2="260" y2="318" marker-end="url(#faq-offline-validation-ttl-ac)"/><line class="call" x1="260" y1="358" x2="260" y2="392" marker-end="url(#faq-offline-validation-ttl-ac)"/><line class="call" x1="260" y1="464" x2="260" y2="500" marker-end="url(#faq-offline-validation-ttl-ac)"/><line class="call" x1="260" y1="540" x2="260" y2="572" marker-end="url(#faq-offline-validation-ttl-ac)"/><line class="call" x1="260" y1="612" x2="260" y2="644" marker-end="url(#faq-offline-validation-ttl-ac)"/><line class="call" x1="260" y1="684" x2="260" y2="712" marker-end="url(#faq-offline-validation-ttl-ac)"/><path class="call" d="M148 250 H68 q-8 0 -8 8 V512 q0 8 8 8 H156" marker-end="url(#faq-offline-validation-ttl-ac)"/><path class="call" d="M372 428 H452 q8 0 8 8 V656 q0 8 -8 8 H364" marker-end="url(#faq-offline-validation-ttl-ac)"/><text class="lab mono" x="76" y="242">no</text><text class="lab mono" x="380" y="420">no</text><text class="lab mono" x="270" y="306">yes</text><text class="lab mono" x="270" y="486">yes</text><circle cx="260" cy="36" r="12" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/><rect class="node" x="160" y="68" width="200" height="40" rx="6"/><text class="name sans" x="260" y="93" text-anchor="middle">Use product feature</text><rect class="node" x="160" y="140" width="200" height="40" rx="6"/><text class="name sans" x="260" y="165" text-anchor="middle">Read cached response</text><polygon class="node" points="260,214 372,250 260,286 148,250"/><text class="name sans" x="260" y="255" text-anchor="middle">Cache file found</text><rect class="node" x="160" y="318" width="200" height="40" rx="6"/><text class="name sans" x="260" y="343" text-anchor="middle">Parse cached response</text><polygon class="node" points="260,392 372,428 260,464 148,428"/><text class="name sans" x="260" y="433" text-anchor="middle">Cache expired</text><rect class="node-f" x="160" y="500" width="200" height="40" rx="6"/><text class="name sans" x="260" y="525" text-anchor="middle">Send validation request</text><rect class="node" x="160" y="572" width="200" height="40" rx="6"/><text class="name sans" x="260" y="597" text-anchor="middle">Cache successful response</text><rect class="node" x="160" y="644" width="200" height="40" rx="6"/><text class="name sans" x="260" y="669" text-anchor="middle">Verify entitlements</text><circle cx="260" cy="724" r="12" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="260" cy="724" r="6" fill="var(--ink)"/></svg>

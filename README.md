@@ -39,7 +39,7 @@ docker compose down
 | `docs/guides/` | Task and concept guides (licensing API, offline validation, model comparisons, build vs buy, language quick starts). |
 | `docs/netlicensing-mcp/` | MCP server pillar page plus client setup, workflows and security pages. |
 | `docs/llms.txt` | Machine-readable site index for AI assistants, generated from page front matter. |
-| `scripts/` | CI helpers. |
+| `scripts/` | CI helpers, and `gen-diagrams.py`, which draws the wiki's diagrams as SVG into `docs/assets/images/` (see below). |
 
 ## Checks
 
@@ -50,6 +50,17 @@ mkdir -p /tmp/wiki-site && docker run --rm -v "$PWD/docs:/srv/jekyll" -v /tmp/wi
   jekyll/jekyll:pages jekyll build --future --strict_front_matter --baseurl "" -d /out
 python3 scripts/check-tour-anchors.py /tmp/wiki-site docs/assets/js/guidechimp-tours.js
 ```
+
+## Diagrams
+
+The flow, sequence and architecture diagrams under `docs/assets/images/` are generated, not drawn by hand. Each one is a small spec in `scripts/gen-diagrams.py`; edit the spec and re-run:
+
+```bash
+python3 scripts/gen-diagrams.py        # rewrite the SVGs
+python3 scripts/gen-diagrams.py --md   # also refresh the "Text version" lists under each image in the pages
+```
+
+The script needs only Python 3. The colors match the wiki CSS, the fonts are the theme's system stack (SVG loaded through `<img>` cannot fetch web fonts), and a dark variant follows `prefers-color-scheme`. A new diagram needs its image block added to the page once by hand; after that `--md` keeps its text version in sync.
 
 ## Credits
 

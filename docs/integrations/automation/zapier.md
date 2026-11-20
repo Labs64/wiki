@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 10
 description: "Connect NetLicensing to other apps with Zapier: the NetLicensing app for customers and products, plus Webhooks by Zapier for licenses and events."
 permalink: zapier
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -77,14 +77,20 @@ For platforms with their own webhooks and signature checks, see the [billing pla
 
 ## Example: the calls
 
-```text
-NetLicensing             Automation tool                Other apps / NetLicensing
-|                        |                              |
-| notification (POST) -->| trigger: webhook             |
-|                        | steps: filter, map           |
-|                        | action: HTTP request ------->| e.g. POST /license
-|                        |                              |
-```
+<a href="assets/images/integrations/zapier-flow.svg" class="imagelink" data-lightbox="zapier-flow" data-title="NetLicensing notification to an automation tool" data-alt="NetLicensing posts a notification to a webhook trigger; the automation tool filters and maps it, then calls another app or the NetLicensing API.">
+  <img alt="NetLicensing posts a notification to a webhook trigger; the automation tool filters and maps it, then calls another app or the NetLicensing API." src="assets/images/integrations/zapier-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:zapier-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>NetLicensing → Automation tool: notification (POST) (trigger: webhook)</li>
+<li>Automation tool: steps: filter, map</li>
+<li>Automation tool → Other apps / NetLicensing: action: HTTP request (e.g. POST /license)</li>
+</ol>
+</details>
+<!-- /diagram-text:zapier-flow -->
 
 ### 1. Test your Catch Hook URL
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="license-lifecycle-title license-lifecycle-desc">
+<title id="license-lifecycle-title">License lifecycle states</title>
+<desc id="license-lifecycle-desc">A customer is created, optionally gets a trial, becomes active after a purchase, moves through expiring to expired, and returns to active on renewal; an active license can be suspended and resumed, transferred, or disabled.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="license-lifecycle-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="license-lifecycle-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="959" height="379" rx="8"/>
+<text class="eyebrow mono" x="40" y="64">OFF THE MAIN PATH</text><line class="call" x1="191" y1="224" x2="217" y2="224" marker-end="url(#license-lifecycle-ac)"/><line class="call" x1="371" y1="224" x2="397" y2="224" marker-end="url(#license-lifecycle-ac)"/><line class="call" x1="551" y1="224" x2="577" y2="224" marker-end="url(#license-lifecycle-ac)"/><line class="call" x1="731" y1="224" x2="757" y2="224" marker-end="url(#license-lifecycle-ac)"/><path class="call" d="M654 260 V280 q0 8 -8 8 H506 q-8 0 -8 -8 V264" marker-end="url(#license-lifecycle-ac)"/><path class="call" d="M834 260 V316 q0 8 -8 8 H458 q-8 0 -8 -8 V264" marker-end="url(#license-lifecycle-ac)"/><rect class="mask" x="528" y="296" width="96" height="16"/><text class="lab mono" x="576" y="308" text-anchor="middle">early renewal</text><rect class="mask" x="612" y="332" width="60" height="16"/><text class="lab mono" x="642" y="344" text-anchor="middle">renewal</text><path class="call" d="M442 188 V156 q0 -8 -8 -8 H302 q-8 0 -8 -8 V112" marker-end="url(#license-lifecycle-ac)" marker-start="url(#license-lifecycle-ac)"/><line class="call" x1="474" y1="188" x2="474" y2="112" marker-end="url(#license-lifecycle-ac)"/><path class="call" d="M506 188 V156 q0 -8 8 -8 H646 q8 0 8 -8 V112" marker-end="url(#license-lifecycle-ac)"/><rect class="node" x="40" y="188" width="148" height="72" rx="6"/><text class="name sans" x="114" y="212" text-anchor="middle">Customer created</text><text class="sub mono" x="114" y="230" text-anchor="middle">LICENSEE_CREATED</text><rect class="node" x="220" y="188" width="148" height="72" rx="6" stroke-dasharray="5 4"/><text class="name sans" x="294" y="212" text-anchor="middle">Trial</text><text class="sub mono" x="294" y="230" text-anchor="middle">auto license, price 0</text><text class="sub mono" x="294" y="244" text-anchor="middle">optional</text><rect class="node-f" x="400" y="188" width="148" height="72" rx="6"/><text class="name sans" x="474" y="212" text-anchor="middle">Active</text><text class="sub mono" x="474" y="230" text-anchor="middle">after purchase</text><text class="sub mono" x="474" y="244" text-anchor="middle">valid until ttl</text><rect class="node" x="580" y="188" width="148" height="72" rx="6"/><text class="name sans" x="654" y="212" text-anchor="middle">Expiring</text><text class="sub mono" x="654" y="230" text-anchor="middle">warning level YELLOW</text><rect class="node" x="760" y="188" width="148" height="72" rx="6"/><text class="name sans" x="834" y="212" text-anchor="middle">Expired</text><text class="sub mono" x="834" y="230" text-anchor="middle">valid=false</text><text class="sub mono" x="834" y="244" text-anchor="middle">grace period optional</text><rect class="node" x="220" y="36" width="148" height="72" rx="6"/><text class="name sans" x="294" y="60" text-anchor="middle">Suspended</text><text class="sub mono" x="294" y="78" text-anchor="middle">license active=false</text><text class="sub mono" x="294" y="92" text-anchor="middle">can be resumed</text><rect class="node" x="400" y="36" width="148" height="72" rx="6"/><text class="name sans" x="474" y="60" text-anchor="middle">Transferred</text><text class="sub mono" x="474" y="78" text-anchor="middle">licenses move to</text><text class="sub mono" x="474" y="92" text-anchor="middle">another licensee</text><rect class="node" x="580" y="36" width="148" height="72" rx="6"/><text class="name sans" x="654" y="60" text-anchor="middle">Disabled</text><text class="sub mono" x="654" y="78" text-anchor="middle">licensee active=false</text><text class="sub mono" x="654" y="92" text-anchor="middle">or deleted</text></svg>

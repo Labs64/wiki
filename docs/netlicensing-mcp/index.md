@@ -7,7 +7,7 @@ has_children: true
 has_toc: false
 description: "The NetLicensing MCP server is the official Model Context Protocol integration for Labs64 NetLicensing. It lets AI agents such as Claude, GitHub Copilot, VS Code and JetBrains assistants manage products, customers, licenses, validation and shop links in natural language, with redaction and delete confirmation built in."
 permalink: netlicensing-mcp
-last_modified_at: 2026-10-25
+last_modified_at: 2026-11-20
 redirect_from:
   - /mcp
 ---
@@ -44,15 +44,20 @@ describes what they want in plain language, with no UI or SDK in between.
 
 ## Architecture
 
-```text
- AI client (Claude Desktop, VS Code / Copilot, JetBrains, custom agent)
-        │  MCP over stdio (local) or Streamable HTTP (remote)
-        ▼
- NetLicensing MCP server  ── redaction · delete confirmation · demo-mode guard
-        │  HTTPS, API key authentication
-        ▼
- NetLicensing REST API (go.netlicensing.io, or your own base URL)
-```
+<a href="assets/images/integrations/mcp-architecture.svg" class="imagelink" data-lightbox="mcp-architecture" data-title="NetLicensing MCP architecture" data-alt="An AI client talks MCP over stdio or Streamable HTTP to the NetLicensing MCP server, which applies redaction, delete confirmation and a demo-mode guard before calling the NetLicensing REST API over HTTPS with an API key.">
+  <img alt="An AI client talks MCP over stdio or Streamable HTTP to the NetLicensing MCP server, which applies redaction, delete confirmation and a demo-mode guard before calling the NetLicensing REST API over HTTPS with an API key." src="assets/images/integrations/mcp-architecture.svg" style="max-width: 560px" width="100%" />
+</a>
+
+<!-- diagram-text:mcp-architecture -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>The AI client (Claude Desktop, VS Code / Copilot, JetBrains or a custom agent) talks MCP over stdio (local) or Streamable HTTP (remote) to the NetLicensing MCP server.</li>
+<li>The MCP server applies redaction, delete confirmation and a demo-mode guard.</li>
+<li>It calls the NetLicensing REST API (go.netlicensing.io, or your own base URL) over HTTPS with API key authentication.</li>
+</ol>
+</details>
+<!-- /diagram-text:mcp-architecture -->
 
 The server doesn't store any licensing data itself. Each tool call turns into one or more REST API calls made with the
 API key you give it, so the agent can do exactly what that key's [role](security#api-key-identification) allows, and

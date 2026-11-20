@@ -8,7 +8,7 @@ has_children: true
 has_toc: false
 description: "Connect billing, subscription and eCommerce platforms to NetLicensing with webhooks: a tested API pattern and guides for many platforms, from Stripe to Shopify."
 permalink: billing-platforms
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -36,11 +36,20 @@ many platforms; the same pattern works for any other platform that can call a UR
 
 ## How it works
 
-```
-Billing platform  --webhook-->  Your receiver  --REST API-->  NetLicensing
- (sale, renewal,                (verify, map,                  (licensee, license)
-  cancellation)                  call the API)
-```
+<a href="assets/images/integrations/billing-platforms-flow.svg" class="imagelink" data-lightbox="billing-platforms-flow" data-title="Billing platform webhook to NetLicensing" data-alt="A billing platform sends a webhook for each sale, renewal or cancellation to your receiver, which verifies and maps it and calls the NetLicensing REST API to create a licensee and license.">
+  <img alt="A billing platform sends a webhook for each sale, renewal or cancellation to your receiver, which verifies and maps it and calls the NetLicensing REST API to create a licensee and license." src="assets/images/integrations/billing-platforms-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:billing-platforms-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>The billing platform sends a webhook for each sale, renewal or cancellation.</li>
+<li>Your receiver verifies the request, maps the event and calls the NetLicensing REST API.</li>
+<li>NetLicensing creates or changes the licensee and the license.</li>
+</ol>
+</details>
+<!-- /diagram-text:billing-platforms-flow -->
 
 1. **Receive.** The platform sends an HTTPS request to your receiver for each event.
 2. **Verify.** Check the platform's signature or secret before you trust the request. Each guide explains the platform's method.

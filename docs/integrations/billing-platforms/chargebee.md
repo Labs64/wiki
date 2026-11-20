@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 50
 description: "Connect Chargebee to NetLicensing: subscription_created and subscription_renewed create licenses, cancellations deactivate them. Auth, retries and ID matching."
 permalink: chargebee
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -51,18 +51,22 @@ Whatever ids you pick, use them as the NetLicensing numbers so later events can 
 
 ## Example: the calls
 
-```text
-Chargebee                   Your receiver                 NetLicensing
-|                           |                             |
-| subscription_renewed ---->|                             |
-|                           | check Basic auth            |
-|                           | POST /licensee ------------>|
-|                           |  number=cust_...            |
-|                           | POST /license ------------->|
-|                           |  number=inv_...             |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/chargebee-flow.svg" class="imagelink" data-lightbox="chargebee-flow" data-title="Chargebee to NetLicensing: webhook flow" data-alt="Chargebee sends subscription_renewed to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Chargebee sends subscription_renewed to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/chargebee-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:chargebee-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Chargebee → Your receiver: subscription_renewed</li>
+<li>Your receiver: check Basic auth</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=cust_...)</li>
+<li>Your receiver → NetLicensing: POST /license (number=inv_...)</li>
+<li>Your receiver → Chargebee: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:chargebee-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

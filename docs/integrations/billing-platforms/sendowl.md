@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 240
 description: "Connect SendOwl to NetLicensing: completed orders and subscription payments create licenses, cancellations and refunds deactivate them. HMAC check."
 permalink: sendowl
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -54,18 +54,22 @@ Whatever ids you pick, use them as the NetLicensing numbers so later events can 
 
 ## Example: the calls
 
-```text
-SendOwl                     Your receiver                 NetLicensing
-|                           |                             |
-| new_payment ------------->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=email               |
-|                           | POST /license ------------->|
-|                           |  number=order-period        |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/sendowl-flow.svg" class="imagelink" data-lightbox="sendowl-flow" data-title="SendOwl to NetLicensing: webhook flow" data-alt="SendOwl sends new_payment to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="SendOwl sends new_payment to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/sendowl-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:sendowl-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>SendOwl → Your receiver: new_payment</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=email)</li>
+<li>Your receiver → NetLicensing: POST /license (number=order-period)</li>
+<li>Your receiver → SendOwl: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:sendowl-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

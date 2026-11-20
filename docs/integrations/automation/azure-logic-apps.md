@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 30
 description: "Use Azure Logic Apps with NetLicensing: a Request trigger receives NetLicensing notifications, an HTTP action creates customers and licenses."
 permalink: azure-logic-apps
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -42,13 +42,20 @@ The event name is in the payload at `entities.Event[0].name` (`LICENSEE_CREATED`
 
 ## Example: the calls
 
-```text
-NetLicensing             Logic Apps workflow              NetLicensing / other apps
-|                        |                                |
-|-- notification ------->| Request trigger (SAS URL)      |
-|                        | ... connector steps ...        |
-|                        | HTTP action (Basic, apiKey) -->| POST /license/{n} active=false
-```
+<a href="assets/images/integrations/azure-logic-apps-flow.svg" class="imagelink" data-lightbox="azure-logic-apps-flow" data-title="NetLicensing notification to a Logic Apps workflow" data-alt="NetLicensing posts a notification to a Logic Apps Request trigger; the workflow runs connector steps and an HTTP action that deactivates a license.">
+  <img alt="NetLicensing posts a notification to a Logic Apps Request trigger; the workflow runs connector steps and an HTTP action that deactivates a license." src="assets/images/integrations/azure-logic-apps-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:azure-logic-apps-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>NetLicensing → Logic Apps workflow: notification (Request trigger (SAS URL))</li>
+<li>Logic Apps workflow: connector steps</li>
+<li>Logic Apps workflow → NetLicensing / other apps: HTTP action (Basic, apiKey) (POST /license/{n} active=false)</li>
+</ol>
+</details>
+<!-- /diagram-text:azure-logic-apps-flow -->
 
 ### 1. NetLicensing calls the Request trigger
 

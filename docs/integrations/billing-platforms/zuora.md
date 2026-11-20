@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 290
 description: "Connect Zuora to NetLicensing: callout notifications for new subscriptions, renewals and cancellations create and deactivate licenses. HMAC, Basic or OAuth."
 permalink: zuora
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -55,18 +55,22 @@ Your body decides what you get: include the Zuora account number (to use as the 
 
 ## Example: the calls
 
-```text
-Zuora                       Your receiver                 NetLicensing
-|                           |                             |
-| callout: Renewal -------->|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=account no.         |
-|                           | POST /license ------------->|
-|                           |  number=sub-term            |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/zuora-flow.svg" class="imagelink" data-lightbox="zuora-flow" data-title="Zuora to NetLicensing: webhook flow" data-alt="Zuora sends callout: Renewal to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="Zuora sends callout: Renewal to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/zuora-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:zuora-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>Zuora → Your receiver: callout: Renewal</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=account no.)</li>
+<li>Your receiver → NetLicensing: POST /license (number=sub-term)</li>
+<li>Your receiver → Zuora: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:zuora-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 

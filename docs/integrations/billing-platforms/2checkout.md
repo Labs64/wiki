@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 10
 description: "Connect 2Checkout (Verifone) to NetLicensing: IPN orders create licenses, LCN renewals extend them, cancellations deactivate them. HMAC-SHA256 check."
 permalink: 2checkout
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
@@ -55,18 +55,22 @@ Set your own NetLicensing licensee number as the external customer reference (`E
 
 ## Example: the calls
 
-```text
-2Checkout                   Your receiver                 NetLicensing
-|                           |                             |
-| IPN COMPLETE ------------>|                             |
-|                           | verify signature            |
-|                           | POST /licensee ------------>|
-|                           |  number=ext. ref            |
-|                           | POST /license ------------->|
-|                           |  number=REFNO-item          |
-|< 2xx ---------------------|                             |
-|                           |                             |
-```
+<a href="assets/images/integrations/2checkout-flow.svg" class="imagelink" data-lightbox="2checkout-flow" data-title="2Checkout to NetLicensing: webhook flow" data-alt="2Checkout sends IPN COMPLETE to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx.">
+  <img alt="2Checkout sends IPN COMPLETE to your receiver, which verifies it, creates a licensee and a license in NetLicensing, and answers 2xx." src="assets/images/integrations/2checkout-flow.svg" width="100%" />
+</a>
+
+<!-- diagram-text:2checkout-flow -->
+<details style="font-size: 0.8125rem; margin: 0.75rem 0 1.75rem;">
+<summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
+<ol>
+<li>2Checkout → Your receiver: IPN COMPLETE</li>
+<li>Your receiver: verify signature</li>
+<li>Your receiver → NetLicensing: POST /licensee (number=ext. ref)</li>
+<li>Your receiver → NetLicensing: POST /license (number=REFNO-item)</li>
+<li>Your receiver → 2Checkout: 2xx</li>
+</ol>
+</details>
+<!-- /diagram-text:2checkout-flow -->
 
 The values below are illustrative; field names follow the vendor documentation listed under *Sources*. Form-encoded bodies are shown decoded for readability. Code samples are Python, using only the standard library unless noted.
 
