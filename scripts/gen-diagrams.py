@@ -194,6 +194,7 @@ STD = {
  'billing-platforms/woocommerce': ('WooCommerce', 'order.updated', [V, ('lic', 'customer', 'order-item')]),
  'billing-platforms/zuora': ('Zuora', 'callout: Renewal', [V, ('lic', 'account no.', 'sub-term')]),
  'crm/pipedrive': ('Pipedrive', 'deal change (won)', [('self', 'check Basic auth'), ('lic', 'person id', 'deal id')]),
+ 'crm/hubspot': ('HubSpot', 'Send a webhook (grant)', [('self', 'check API key header'), ('lic', 'hs-company-<id>', 'hs-license-<id>-<tpl>')]),
  'marketplaces/aws-marketplace': ('AWS (SQS)', 'subscribe-success', [('self', 'IAM-protected queue'), ('lic', 'AWS account', 'agreement')]),
  'marketplaces/azure-marketplace': ('Microsoft', 'Subscribe', [('self', 'validate Entra JWT'), ('back', 'GET operation'), ('lic', 'subscriptionId', 'sub-term')]),
  'marketplaces/google-cloud-marketplace': ('Pub/Sub', 'ENTITLEMENT_ACTIVE', [('self', 'IAM-protected topic'), ('back', 'approve + GET'), ('lic', 'account id', 'entitlement')]),
@@ -218,6 +219,7 @@ def automation(slug, tool_title):
 
 FILES['automation/zapier'] = ('zapier-flow', automation('zapier-flow', 'Zapier'))
 FILES['automation/n8n'] = ('n8n-flow', automation('n8n-flow', 'n8n'))
+FILES['automation/make'] = ('make-flow', automation('make-flow', 'Make'))
 
 FILES['automation/azure-logic-apps'] = ('azure-logic-apps-flow', sequence(
     'azure-logic-apps-flow', 'NetLicensing notification to a Logic Apps workflow',
@@ -248,6 +250,15 @@ FILES['identity/entra-id'] = ('entra-id-flow', sequence(
      dict(k='msg', a=2, b=1, label='provideClaimsForToken', sub='claims mapping policy', st='ret'),
      dict(k='msg', a=1, b=0, label='token', st='ret')], W=960))
 
+FILES['identity/auth0'] = ('auth0-flow', sequence(
+    'auth0-flow', 'Auth0 Post Login Action with a license check',
+    'A user signs in; the Auth0 Post Login Action validates the licensee in NetLicensing and adds a custom claim to the tokens, or denies the login.',
+    [('User', 'signs in', False), ('Auth0', 'Post Login Action', False), ('NetLicensing', 'REST API', True)],
+    [dict(k='msg', a=0, b=1, label='sign in'),
+     dict(k='msg', a=1, b=2, label='POST .../validate', sub='dryRun=true, within the 20 s limit', st='acc'),
+     dict(k='msg', a=2, b=1, label='valid, expires', st='ret'),
+     dict(k='msg', a=1, b=0, label='tokens with custom claim', sub='or api.access.deny', st='ret')], W=960))
+
 FILES['identity/okta'] = ('okta-flow', sequence(
     'okta-flow', 'Okta token inline hook with a license check',
     'A user signs in; Okta calls your service through a token inline hook, your service validates the license in NetLicensing within 3 seconds, and Okta adds the claim to the token.',
@@ -258,6 +269,29 @@ FILES['identity/okta'] = ('okta-flow', sequence(
      dict(k='msg', a=3, b=2, label='valid, expires', st='ret'),
      dict(k='msg', a=2, b=1, label='commands (claim)', sub='within 3 seconds', st='ret'),
      dict(k='msg', a=1, b=0, label='token', st='ret')], W=960))
+
+FILES['identity/keycloak'] = ('keycloak-flow', sequence(
+    'keycloak-flow', 'Keycloak: license status pushed into a user attribute',
+    'NetLicensing sends a notification to your service; your service updates a Keycloak user attribute through the Admin REST API; at sign-in a token mapper puts the attribute into the token.',
+    [('User', 'signs in', False), ('Keycloak', 'token mapper', False), ('Your service', 'receiver', False), ('NetLicensing', 'notification source', True)],
+    [dict(k='msg', a=3, b=2, label='notification', sub='LICENSE_CREATED, ...'),
+     dict(k='self', a=2, label='validate (dryRun=true)'),
+     dict(k='msg', a=2, b=1, label='PUT .../users/{id}', sub='licensed, license_expires', st='acc'),
+     dict(k='msg', a=1, b=2, label='204 No Content', st='ret'),
+     dict(k='band', label='later, at sign-in'),
+     dict(k='msg', a=0, b=1, label='sign in'),
+     dict(k='msg', a=1, b=0, label='token with claim', sub='token mapper', st='ret')], W=960))
+
+FILES['crm/zendesk'] = ('zendesk-flow', sequence(
+    'zendesk-flow', 'Zendesk ticket trigger adds the license status as an internal note',
+    'A Zendesk trigger sends a webhook when a ticket is created; your receiver validates the customer in NetLicensing and adds the result to the ticket as an internal note.',
+    [('Zendesk', 'trigger + webhook', False), ('Your receiver', 'your code', False), ('NetLicensing', 'REST API', True)],
+    [dict(k='msg', a=0, b=1, label='webhook (JSON, signed)', sub='12 second timeout'),
+     dict(k='self', a=1, label='verify signature'),
+     dict(k='msg', a=1, b=2, label='POST .../validate', sub='dryRun=true', st='acc'),
+     dict(k='msg', a=2, b=1, label='valid, expires', st='ret'),
+     dict(k='msg', a=1, b=0, label='PUT /tickets/{id}', sub='internal note: public false', st='acc')],
+    acts=[(1, 0, 4)], W=920))
 
 # ---------- fastspring ----------
 FILES['gateway/fastspring'] = ('fastspring-gateway-flow', sequence(

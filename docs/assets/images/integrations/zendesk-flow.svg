@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 416" width="920" height="416" role="img" aria-labelledby="zendesk-flow-title zendesk-flow-desc">
+<title id="zendesk-flow-title">Zendesk ticket trigger adds the license status as an internal note</title>
+<desc id="zendesk-flow-desc">A Zendesk trigger sends a webhook when a ticket is created; your receiver validates the customer in NetLicensing and adds the result to the ticket as an internal note.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="zendesk-flow-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="zendesk-flow-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="919" height="415" rx="8"/>
+
+<line class="life" x1="152" y1="80" x2="152" y2="396"/>
+<line class="life" x1="460" y1="80" x2="460" y2="396"/>
+<line class="life" x1="768" y1="80" x2="768" y2="396"/>
+<rect class="act" x="456" y="120" width="8" height="256"/>
+<line class="call" x1="157" y1="132" x2="455" y2="132" marker-end="url(#zendesk-flow-ac)"/>
+<path class="call" d="M464 176 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#zendesk-flow-ac)"/>
+<line class="acc" x1="465" y1="252" x2="763" y2="252" marker-end="url(#zendesk-flow-aa)"/>
+<line class="ret" x1="763" y1="316" x2="465" y2="316" marker-end="url(#zendesk-flow-ac)"/>
+<line class="acc" x1="455" y1="364" x2="157" y2="364" marker-end="url(#zendesk-flow-aa)"/>
+<rect class="mask" x="225" y="108" width="162" height="16"/><text class="lab mono" x="306" y="120" text-anchor="middle">webhook (JSON, signed)</text>
+<rect class="mask" x="247" y="141" width="117" height="16"/><text class="sub mono" x="306" y="153" text-anchor="middle">12 second timeout</text>
+<text class="lab mono" x="504" y="197">verify signature</text>
+<rect class="mask" x="550" y="228" width="128" height="16"/><text class="lab-a mono" x="614" y="240" text-anchor="middle">POST .../validate</text>
+<rect class="mask" x="574" y="261" width="80" height="16"/><text class="sub mono" x="614" y="273" text-anchor="middle">dryRun=true</text>
+<rect class="mask" x="560" y="292" width="107" height="16"/><text class="lab mono" x="614" y="304" text-anchor="middle">valid, expires</text>
+<rect class="mask" x="242" y="340" width="128" height="16"/><text class="lab-a mono" x="306" y="352" text-anchor="middle">PUT /tickets/{id}</text>
+<rect class="mask" x="216" y="373" width="179" height="16"/><text class="sub mono" x="306" y="385" text-anchor="middle">internal note: public false</text>
+<rect class="node" x="36" y="28" width="232" height="52" rx="6"/><text class="name sans" x="152" y="50" text-anchor="middle">Zendesk</text><text class="sub mono" x="152" y="66" text-anchor="middle">trigger + webhook</text>
+<rect class="node" x="344" y="28" width="232" height="52" rx="6"/><text class="name sans" x="460" y="50" text-anchor="middle">Your receiver</text><text class="sub mono" x="460" y="66" text-anchor="middle">your code</text>
+<rect class="node-f" x="652" y="28" width="232" height="52" rx="6"/><text class="name sans" x="768" y="50" text-anchor="middle">NetLicensing</text><text class="sub mono" x="768" y="66" text-anchor="middle">REST API</text>
+</svg>

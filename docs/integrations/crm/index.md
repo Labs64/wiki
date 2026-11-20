@@ -5,20 +5,22 @@ parent: Integrations
 nav_order: 4
 has_children: true
 has_toc: false
-description: "Connect NetLicensing to your CRM: see a customer's licenses inside Zoho CRM, or let Pipedrive create customers and licenses when a deal is won."
+description: "Connect NetLicensing to your CRM and help desk: Zoho CRM shows licenses; HubSpot, Pipedrive and Zendesk create licenses or show license status."
 permalink: crm-and-sales
-last_modified_at: 2026-11-08
+last_modified_at: 2026-11-20
 ---
 
 {{ page.title }}
 ================
 
-A CRM and NetLicensing can work together in both directions: the CRM can show what a customer has licensed, and a sale in the CRM can create the customer and licenses.
+A CRM or help desk and NetLicensing can work together in both directions: the tool can show what a customer has licensed, and a sale in the CRM can create the customer and licenses.
 
 | CRM | Direction | What it does | Type |
 |-----|-----------|--------------|------|
 | [Zoho CRM](zoho-crm) | NetLicensing to CRM | Extension from Zoho Marketplace that shows a customer's licenses in the CRM account | Ready-made |
+| [HubSpot](hubspot) | Both | A workflow webhook creates the customer and license; a NetLicensing notification writes the license status to the company | Guide |
 | [Pipedrive](pipedrive) | CRM to NetLicensing | Pipedrive webhooks create customers and licenses when a deal is won | Guide |
+| [Zendesk](zendesk) | Both | A ticket trigger adds the customer's license status to the ticket as an internal note; notifications update organization fields | Guide |
 
 ## Other CRMs
 

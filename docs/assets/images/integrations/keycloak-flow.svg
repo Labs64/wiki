@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 508" width="960" height="508" role="img" aria-labelledby="keycloak-flow-title keycloak-flow-desc">
+<title id="keycloak-flow-title">Keycloak: license status pushed into a user attribute</title>
+<desc id="keycloak-flow-desc">NetLicensing sends a notification to your service; your service updates a Keycloak user attribute through the Admin REST API; at sign-in a token mapper puts the attribute into the token.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="keycloak-flow-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="keycloak-flow-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="959" height="507" rx="8"/>
+
+<line class="life" x1="128" y1="80" x2="128" y2="488"/>
+<line class="life" x1="363" y1="80" x2="363" y2="488"/>
+<line class="life" x1="597" y1="80" x2="597" y2="488"/>
+<line class="life" x1="832" y1="80" x2="832" y2="488"/>
+<line class="call" x1="827" y1="132" x2="602" y2="132" marker-end="url(#keycloak-flow-ac)"/>
+<path class="call" d="M601 176 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#keycloak-flow-ac)"/>
+<line class="acc" x1="592" y1="252" x2="368" y2="252" marker-end="url(#keycloak-flow-aa)"/>
+<line class="ret" x1="368" y1="316" x2="592" y2="316" marker-end="url(#keycloak-flow-ac)"/>
+<line class="hd" x1="36" y1="354" x2="924" y2="354"/>
+<line class="call" x1="133" y1="408" x2="358" y2="408" marker-end="url(#keycloak-flow-ac)"/>
+<line class="ret" x1="358" y1="456" x2="133" y2="456" marker-end="url(#keycloak-flow-ac)"/>
+<rect class="mask" x="668" y="108" width="94" height="16"/><text class="lab mono" x="714" y="120" text-anchor="middle">notification</text>
+<rect class="mask" x="646" y="141" width="136" height="16"/><text class="sub mono" x="714" y="153" text-anchor="middle">LICENSE_CREATED, ...</text>
+<text class="lab mono" x="641" y="197">validate (dryRun=true)</text>
+<rect class="mask" x="413" y="228" width="135" height="16"/><text class="lab-a mono" x="480" y="240" text-anchor="middle">PUT .../users/{id}</text>
+<rect class="mask" x="396" y="261" width="167" height="16"/><text class="sub mono" x="480" y="273" text-anchor="middle">licensed, license_expires</text>
+<rect class="mask" x="426" y="292" width="107" height="16"/><text class="lab mono" x="480" y="304" text-anchor="middle">204 No Content</text>
+<rect class="mask" x="423" y="345" width="115" height="18"/><text class="eyebrow mono" x="480" y="357" text-anchor="middle">LATER, AT SIGN-IN</text>
+<rect class="mask" x="216" y="384" width="60" height="16"/><text class="lab mono" x="246" y="396" text-anchor="middle">sign in</text>
+<rect class="mask" x="185" y="432" width="121" height="16"/><text class="lab mono" x="246" y="444" text-anchor="middle">token with claim</text>
+<rect class="mask" x="202" y="465" width="86" height="16"/><text class="sub mono" x="246" y="477" text-anchor="middle">token mapper</text>
+<rect class="node" x="36" y="28" width="184" height="52" rx="6"/><text class="name sans" x="128" y="50" text-anchor="middle">User</text><text class="sub mono" x="128" y="66" text-anchor="middle">signs in</text>
+<rect class="node" x="271" y="28" width="184" height="52" rx="6"/><text class="name sans" x="363" y="50" text-anchor="middle">Keycloak</text><text class="sub mono" x="363" y="66" text-anchor="middle">token mapper</text>
+<rect class="node" x="505" y="28" width="184" height="52" rx="6"/><text class="name sans" x="597" y="50" text-anchor="middle">Your service</text><text class="sub mono" x="597" y="66" text-anchor="middle">receiver</text>
+<rect class="node-f" x="740" y="28" width="184" height="52" rx="6"/><text class="name sans" x="832" y="50" text-anchor="middle">NetLicensing</text><text class="sub mono" x="832" y="66" text-anchor="middle">notification source</text>
+</svg>

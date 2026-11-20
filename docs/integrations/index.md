@@ -51,10 +51,10 @@ Integrations work in three directions:
 | An online store on Shopify, WooCommerce or Shopware | Your store's guide under [Billing and Commerce Platforms](billing-platforms#platforms) |
 | A listing on AWS Marketplace, Microsoft Marketplace or Google Cloud Marketplace | [Cloud Marketplaces](cloud-marketplaces) |
 | Billing in your own system | [Create licenses from your back end](faq-create-license-programmatically) |
-| Zapier, n8n or Azure Logic Apps | [Automation and Alerts](automation-platforms) |
+| Zapier, Make, n8n or Azure Logic Apps | [Automation and Alerts](automation-platforms) |
 | A team that wants Slack alerts for new customers, licenses and payments | [Slack](slack); no code needed |
-| Zoho CRM or Pipedrive | [CRM and Sales](crm-and-sales) |
-| Okta or Microsoft Entra ID, and you want entitlements in the sign-in token | [Identity Providers](identity-providers) |
+| Zoho CRM, HubSpot, Pipedrive or Zendesk | [CRM and Sales](crm-and-sales) |
+| Auth0, Okta, Keycloak or Microsoft Entra ID, and you want entitlements in the sign-in token | [Identity Providers](identity-providers) |
 | An AI assistant such as Claude or Copilot | The [MCP server](netlicensing-mcp) |
 
 ## All integrations
@@ -88,7 +88,9 @@ Integrations work in three directions:
 | Integration | Type | Notes |
 |-------------|------|-------|
 | [Zoho CRM](zoho-crm) | Ready-made | Extension in Zoho Marketplace; shows a customer's licenses in the CRM account |
+| [HubSpot](hubspot) | Guide | A workflow webhook creates the customer and the license; notifications write the license status to the company |
 | [Pipedrive](pipedrive) | Guide | A won deal creates the customer and the license |
+| [Zendesk](zendesk) | Guide | A ticket trigger adds the customer's license status as an internal note; notifications update organization fields |
 
 ### Automation and alerts
 
@@ -96,6 +98,7 @@ Integrations work in three directions:
 |-------------|------|-------|
 | [Webhook notifications](notifications) | Ready-made | Events: customer created, license created, payment transaction processed, warning level changed |
 | [Zapier](zapier) | Ready-made | NetLicensing app for customers and products; licenses and events through Webhooks by Zapier |
+| [Make](make) | Guide | Custom webhook and HTTP modules |
 | [n8n](n8n) | Guide | Webhook and HTTP Request nodes |
 | [Azure Logic Apps](azure-logic-apps) | Guide | Request trigger and HTTP action |
 | [Slack](slack) | Ready-made | A notification posts to a Slack channel; no code needed |
@@ -104,7 +107,9 @@ Integrations work in three directions:
 
 | Integration | Type | Notes |
 |-------------|------|-------|
+| [Auth0](auth0) | Guide | A Post Login Action adds a NetLicensing validation claim to the tokens, or denies the login |
 | [Okta](okta) | Guide | A token inline hook adds a NetLicensing validation claim to the token |
+| [Keycloak](keycloak) | Guide | Your service writes the license status to a user attribute; a token mapper adds it to the tokens |
 | [Microsoft Entra ID](entra-id) | Guide | A custom claims provider adds a NetLicensing validation claim to the token |
 
 ### Developers and AI agents

@@ -5,7 +5,7 @@ parent: Integrations
 nav_order: 6
 has_children: true
 has_toc: false
-description: "Put NetLicensing entitlements into sign-in tokens: Okta token inline hooks and Microsoft Entra ID custom claims providers validate the user and add claims."
+description: "Put NetLicensing entitlements into sign-in tokens: Auth0, Okta, Keycloak and Microsoft Entra ID validate the user and add claims."
 permalink: identity-providers
 last_modified_at: 2026-11-20
 ---
@@ -32,10 +32,14 @@ An identity provider can call your service while it builds a token. Your service
 
 | Identity provider | Hook | Guide |
 |-------------------|------|-------|
+| Auth0 | Post Login Action (`onExecutePostLogin`) | [Auth0](auth0) |
 | Okta | Token inline hook (`com.okta.oauth2.tokens.transform`) | [Okta](okta) |
+| Keycloak | User attribute written through the Admin REST API, copied into the token by a token mapper | [Keycloak](keycloak) |
 | Microsoft Entra ID | Custom claims provider, event `OnTokenIssuanceStart` | [Microsoft Entra ID](entra-id) |
 
-An older Labs64 sample, [NetLicensing-Auth0](https://github.com/Labs64/NetLicensing-Auth0){:target="_blank"}{:rel="noopener"}, is built on Auth0 *Rules*. [Auth0 states](https://auth0.com/docs/customize/rules){:target="_blank"}{:rel="noopener nofollow"} that Rules are read-only since November 18, 2024 and reach end of life on January 31, 2028, so do not start new work with it.
+Keycloak has no hook of this kind in the documentation we read, so its guide pushes the license status into a user attribute ahead of the sign-in instead.
+
+The older Labs64 sample, [NetLicensing-Auth0](https://github.com/Labs64/NetLicensing-Auth0){:target="_blank"}{:rel="noopener"}, is built on Auth0 *Rules*. [Auth0 states](https://auth0.com/docs/customize/rules){:target="_blank"}{:rel="noopener nofollow"} that Rules are read-only since November 18, 2024 and reach end of life on January 31, 2028. Use the [Auth0 guide](auth0), which is based on Actions.
 
 ## What your service does
 
@@ -45,4 +49,4 @@ An older Labs64 sample, [NetLicensing-Auth0](https://github.com/Labs64/NetLicens
 
 ## Plan for the limits
 
-The identity providers set their own limits for the call. Okta's token inline hook has a default timeout of 3 seconds and no retries, and if your service is too slow Okta continues with the original token. Entra ID restricts the returned claims to strings and string arrays with a total size of 3 KB. Read the limits on each guide, keep the service fast, and [cache validation results](faq-validation-frequency) instead of validating on every token.
+The identity providers set their own limits for the call. Auth0 gives a Post Login Action 20 seconds in total, and the trigger also runs when a refresh token is exchanged. Okta's token inline hook has a default timeout of 3 seconds and no retries, and if your service is too slow Okta continues with the original token. Entra ID restricts the returned claims to strings and string arrays with a total size of 3 KB. Read the limits on each guide, keep the service fast, and [cache validation results](faq-validation-frequency) instead of validating on every token.
