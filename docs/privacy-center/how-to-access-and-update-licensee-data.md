@@ -64,10 +64,10 @@ Tips
     the personal data (name, address, etc.) of your customers (Licensee)
     in your CRM system and use customer id as a reference to the
     NetLicensing entities.
--   Make sure, that you are following *"least-to-know"* principles while
+-   Follow the *data minimisation* principle (Article 5(1)(c) GDPR) while
     designing the data model. So, for instance, storing of the
     customer's age is definitely possible, but might be not really
-    needed in the context of the NetLicesning license management.
+    needed in the context of NetLicensing license management.
 -   Assess the customers' data stored in your NetLicensing vendor
     account regularly and
     [delete](how-to-delete-licensee-data) this data

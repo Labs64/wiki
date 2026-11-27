@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Is NetLicensing GDPR compliant, and who processes the data?"
+title: "How does NetLicensing handle personal data under the GDPR?"
 parent: FAQ & Troubleshooting
 nav_order: 100
 description: "NetLicensing is provided by Labs64 GmbH in Munich, Germany; vendors can conclude a Data Processing Agreement and use the Privacy Center tools for data subject requests."
@@ -25,7 +25,7 @@ with us for that.
 The [Privacy Center](privacy-center) explains what data is processed and how to handle requests from your customers.
 You can [look up and correct](how-to-access-and-update-licensee-data), [export](how-to-export-licensee-data) and
 [delete](how-to-delete-licensee-data) a licensee's data, and
-[check the consent](how-to-access-and-verify-consent-given-by-end-customer) they gave in the Shop.
+[check the terms they accepted](how-to-access-and-verify-consent-given-by-end-customer) in the Shop.
 
 The less personal data you store, the less you have to worry about. Where you can, use a pseudonymous licensee number,
 such as an installation ID, rather than an e-mail address.

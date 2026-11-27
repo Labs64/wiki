@@ -4,324 +4,145 @@ title: Privacy Center
 nav_order: 130
 has_children: true
 has_toc: false
-description: "NetLicensing is excited about the GDPR and the strong data privacy and security principles that it emphasizes"
+description: "GDPR and NetLicensing: who is controller and processor, the Data Processing Agreement, and how to answer your customers' access, correction, export and erasure requests."
 permalink: privacy-center
+last_modified_at: 2026-11-27
 ---
 
 Privacy Center
 ==============
 
--   [What is the GDPR?](#what-is-the-gdpr)
-    -   [Who does it affect?](#who-does-it-affect)
-    -   [What is considered “personal
-        data”?](#what-is-considered-personal-data)
-    -   [What does it mean to “process”
-        data?](#what-does-it-mean-to-process-data)
--   [Do you need to comply with the
-    GDPR?](#do-you-need-to-comply-with-the-gdpr)
--   [Does it matter whether you are a controller or a
-    processor?](#does-it-matter-whether-you-are-a-controller-or-a-processor)
--   [How NetLicensing comply with the
-    GDPR?](#how-netlicensing-comply-with-the-gdpr)
--   [How can NetLicensing assist in your GDPR compliance
-    efforts?](#how-can-netlicensing-assist-in-your-gdpr-compliance-efforts)
-    -   [Expansion of Individual
-        Rights](#expansion-of-individual-rights)
-    -   [Stricter Consent and Processing
-        Requirements](#stricter-consent-and-processing-requirements)
-    -   [Detailed Instructions](#detailed-instructions)
+-   [NetLicensing and the GDPR at a glance](#netlicensing-and-the-gdpr-at-a-glance)
+-   [Who is controller and who is processor?](#who-is-controller-and-who-is-processor)
+-   [What Labs64 commits to as your processor](#what-labs64-commits-to-as-your-processor)
+-   [Your tasks as controller](#your-tasks-as-controller)
+-   [Answering your customers' requests](#answering-your-customers-requests)
+-   [Your own vendor account](#your-own-vendor-account)
+-   [GDPR basics](#gdpr-basics)
+-   [Guides](#guides)
 
-The GDPR is effective on May 25, 2018, and setting a high bar for global
-privacy rights and compliance. We prepared our business and compliance
-processes for the GDPR to take effect, and this guide is intended to
-help our customers/vendors do the same.
+This page explains how the EU General Data Protection Regulation (GDPR) applies when you use NetLicensing, and which
+tools help you meet your obligations. It is general information, not legal advice. Please ask your own legal counsel
+how the GDPR applies to your organization.
 
-Please note that this guide is for informational purposes only, and
-should not be relied upon as legal advice. We encourage you to work with
-legal and other professional counsel to determine precisely how the GDPR
-might apply to your organization.
+For hosting, security measures, subprocessors and legal documents, see the [Trust page](https://netlicensing.io/trust/).
 
-What is the GDPR?
-=================
+NetLicensing and the GDPR at a glance
+=====================================
 
-The General Data Protection Regulation, a European privacy law approved
-by the European Commission in 2016. The GDPR replaced a prior European
-Union privacy directive known as Directive 95/46/EC, which has been the
-basis of European data protection law since 1995.
+| Question | Answer |
+|----------|--------|
+| Who operates NetLicensing? | Labs64 GmbH, Munich, Germany |
+| Who is responsible for your customers' data? | You, as **controller**. Labs64 processes it on your behalf as **processor** |
+| Is there a Data Processing Agreement? | Yes. We conclude a [DPA](data-processing-agreement-dpa) under Article 28 GDPR with every vendor who asks, free of charge |
+| Where is the data hosted? | Managed hosting runs on AWS in Ireland (EU). See [processing locations](#what-labs64-commits-to-as-your-processor) |
+| Can we answer access, correction, export and erasure requests? | Yes, in the Management Console or through the API. See the [guides](#guides) |
+| Which authority supervises Labs64? | The Bavarian State Office for Data Protection Supervision ([BayLDA](https://www.lda.bayern.de/){:target="_blank"}{:rel="noopener nofollow"}) |
 
-A regulation such as the GDPR is a binding act, which must be followed
-in its entirety throughout the EU. The GDPR is an attempt to strengthen,
-harmonize, and modernize EU data protection law and enhance individual
-rights and freedoms, consistent with the European understanding of
-privacy as a fundamental human right. The GDPR regulates, among other
-things, how individuals and organizations may obtain, use, store, and
-eliminate personal data.
+Who is controller and who is processor?
+=======================================
 
-The GDPR was adopted in April 2016 and is effective on <span
-class="underline">May 25, 2018</span>.
+A **controller** decides why and how personal data is processed. A **processor** processes personal data on behalf of
+a controller and only on its instructions (Article 4(7) and (8) GDPR).
 
-Who does it affect?
--------------------
+| Data | Controller | Processor |
+|------|------------|-----------|
+| Your customers' data in NetLicensing: licensees, licenses, transactions, custom properties, validation requests | **You**, the vendor | Labs64 |
+| Your own vendor account: sign-in, profile, billing, support | Labs64 | – |
+| Payments in NetLicensing Shop | Governed by your agreement with the payment provider you connect (PayPal or Stripe) | – |
 
-The scope of the GDPR is very broad. The GDPR affects all organizations
-established in the EU, and all organizations involved in processing
-personal data of EU citizens. The latter is the GDPR’s introduction of
-the principle of “extraterritoriality”; meaning, the GDPR applies to any
-organization processing personal data of EU citizens - regardless of
-where it is established, and regardless of where its processing
-activities take place. This means the GDPR could apply to any
-organization anywhere in the world, and all organizations should perform
-an analysis to determine whether or not they are processing the personal
-data of EU citizens. The GDPR also applies across all industries and
-sectors.
+You decide which personal data your products and back end send to NetLicensing. Labs64 processes that data only to
+provide the service.
 
-What is considered “personal data”?
------------------------------------
+What Labs64 commits to as your processor
+========================================
 
-Per the GDPR, personal data is any information relating to an identified
-or identifiable individual; meaning, *information that could be used, on
-its own or in conjunction with other data, to identify an individual*.
-Consider the extremely broad reach of that definition. Personal data now
-includes not only data that is commonly considered to be personal in
-nature (e.g. social security numbers, names, physical addresses, email
-addresses), but also data such as IP addresses, behavioural data,
-location data, biometric data, financial information, and much more.
-This means that, for NetLicensing vendors, at least a majority of the
-information that you collect about your end-customers can be considered
-personal data under the GDPR. It’s also important to note that even
-personal data that has been “pseudonymized” can be considered personal
-data if the pseudonym can be linked to any particular individual.
+The [Data Processing Agreement](data-processing-agreement-dpa) sets out our obligations. Among other things, Labs64:
 
-Sensitive personal data, such as health information or information that
-reveals a person’s racial or ethnic origin, will require even greater
-protection. You should not store data of this nature within your
-NetLicensing vendor account.
+-   processes your customers' data only on your instructions and for no other purpose (DPA article 1);
+-   keeps it confidential and requires the same duties from any third party it engages (articles 5 and 9);
+-   notifies you without undue delay of a personal data breach, with its cause, consequences and the measures taken
+    (article 6);
+-   passes on to you any request a data subject sends to Labs64 directly (article 8);
+-   tells you on request which third parties it engages and in which countries data is processed (articles 3 and 5);
+-   allows audits by an independent third party under the conditions in article 10.
 
-What does it mean to “process” data?
-------------------------------------
+Managed hosting runs on AWS in Ireland (EU). The DPA also permits processing outside the EU where the country ensures
+an adequate level of protection (article 3).
 
-Per the GDPR, processing is *“any operation or set of operations which
-is performed on personal data or on sets of personal data, whether or
-not by automated means, such as collection, recording, organization,
-structuring, storage, adaptation or alteration, retrieval, consultation,
-use, disclosure by transmission, dissemination or otherwise making
-available, alignment or combination, restriction, erasure or
-destruction”*. Basically, if you are collecting, managing, using or
-storing any personal data of EU citizens, you are processing EU personal
-data within the meaning prescribed by the GDPR. This means, for example,
-that if any of your NetLicensing data entities (e.g. *Licensee*,
-*License, Transaction*) contains the email address, name, or other
-personal data of any EU citizen, then you are processing EU personal
-data under the GDPR.
+Your tasks as controller
+========================
 
-Keep in mind that even if you do not believe your business is affected
-by the GDPR, the GDPR and its underlying principles may still be
-important to you. European law tends to set the trend for international
-privacy regulation, and increased privacy awareness now may give you a
-competitive advantage later.
+-   **Lawful basis.** Make sure you may process each piece of customer data you send to NetLicensing (Article 6 GDPR).
+    Licensing a product a customer bought is usually necessary for the contract. Consent is only one of several lawful
+    bases, so you rarely need it for licensing.
+-   **Information.** Tell your customers that NetLicensing processes their data for you (Articles 13 and 14 GDPR). Our
+    [privacy statement template](privacy-statement-data-processing-by-netlicensing) gives you text to adapt.
+-   **Data minimisation.** Send only what licensing needs. A pseudonymous licensee number, such as an installation or
+    account ID, is often enough. Keep names and addresses in your CRM and refer to them by ID. Don't store special
+    categories of personal data, such as health data, in NetLicensing.
+-   **Storage limitation.** Delete customer data you no longer need. See
+    [how to delete licensee data](how-to-delete-licensee-data).
+-   **Security.** Keep admin credentials on your servers, ship only licensee-role
+    [API keys](faq-api-key-in-client-application) in your products, and turn on two-factor authentication for your
+    vendor account.
+-   **Breaches.** If we notify you of a personal data breach, you decide whether to report it to your supervisory
+    authority (within 72 hours where required, Article 33 GDPR) and whether to inform the people affected (Article 34).
+-   **Records.** List NetLicensing as a processor in your records of processing activities (Article 30 GDPR).
 
-Do you need to comply with the GDPR?
-====================================
+Answering your customers' requests
+==================================
 
-You should consult with legal and other professional counsel regarding
-the full scope of your compliance obligations. Generally speaking,
-however, if you are an organization that is organized in the EU or one
-that is processing the personal data of EU citizens, the <span
-class="underline">GDPR will apply to you</span>.
+Your customers can exercise their rights against you as controller. NetLicensing gives you the tools to respond. If a
+customer contacts Labs64 directly, we pass the request on to you.
 
-Does it matter whether you are a controller or a processor?
-===========================================================
+| Right | GDPR | How to respond with NetLicensing |
+|-------|------|----------------------------------|
+| Access | Art. 15 | [Look up the licensee's data](how-to-access-and-update-licensee-data) and [export it](how-to-export-licensee-data) |
+| Rectification | Art. 16 | [Update the licensee's data](how-to-access-and-update-licensee-data) |
+| Erasure | Art. 17 | [Delete the licensee](how-to-delete-licensee-data); check first whether you must keep data, for example invoices |
+| Restriction | Art. 18 | Deactivate the licensee (`active=false`) so it can't obtain new licenses and validation is disabled, while the data is kept |
+| Portability | Art. 20 | [Export the data](how-to-export-licensee-data) as JSON or XML |
 
-If you access personal data, you do so as either a *controller* or a
-*processor*, and there are different requirements and obligations
-depending on which category you are in.
+You must answer without undue delay and in any event within one month (Article 12(3) GDPR).
 
-A **controller** is an organization that determines the purposes and
-means of processing personal data. A controller also determines the
-specific personal data that is collected from a data subject for
-processing.
+Your own vendor account
+=======================
 
-A **processor** is an organization that processes the data on behalf of
-the controller.
+For your vendor account, Labs64 is the controller. The [Labs64 privacy policy](https://www.labs64.com/legal/privacy-policy/){:target="_blank"}{:rel="noopener"}
+describes this processing and your rights. You can [update your account data](how-to-maintain-vendor-account-data) at
+any time. When you close your account, we delete your data, except records we must keep by law, such as invoices and
+accounting records.
 
-The GDPR has not changed the fundamental definitions of controller and
-processor, but it has expanded the responsibilities of each party.
+GDPR basics
+===========
 
-Controllers will retain primary responsibility for data protection
-(including, for example, the obligation to report data breaches to data
-protection authorities); however, the GDPR does place some direct
-responsibilities on the processor, as well. Accordingly, it is important
-to understand whether you are acting as a controller or a processor and
-to familiarize yourself with your responsibilities accordingly.
+The GDPR is Regulation (EU) 2016/679 of the European Parliament and of the Council. It was adopted on 27 April 2016,
+replaced Directive 95/46/EC, and has applied since 25 May 2018 in all EU member states. It also applies in the European
+Economic Area.
 
+-   **Who it applies to:** organizations established in the EU, and organizations outside the EU that offer goods or
+    services to people in the EU or monitor their behaviour there (Article 3). What counts is where people are, not
+    their citizenship.
+-   **Personal data:** any information relating to an identified or identifiable person (Article 4(1)), for example a
+    name, an email address, an IP address or an online identifier. Pseudonymised data, such as a customer number you
+    can link to a person, is still personal data.
+-   **Processing:** any operation on personal data, such as collecting, storing, using, transmitting or deleting it
+    (Article 4(2)). If a licensee, license or transaction in your account contains a customer's name or email address,
+    you process personal data.
 
-In the context of the NetLicensing application and our related services,
-in the majority of circumstances, our <span
-class="underline">**customers/vendors**</span> are acting as the <span
-class="underline">**controller**</span>. Vendors, for example, decide
-what information from their end-customers is uploaded or transferred
-into their NetLicensing account. <span
-class="underline">**NetLicensing**</span> is acting as a <span
-class="underline">**processor**</span> by performing these and other
-services for our customers/vendors.
+Guides
+======
 
-How NetLicensing comply with the GDPR?
-======================================
-
-NetLicensing is excited about the GDPR and the strong data privacy and
-security principles that it emphasizes, many of which NetLicensing
-instituted long before the GDPR was enacted. At NetLicensing, we believe
-that the GDPR is an important milestone in the data privacy landscape,
-and we are committed to be compliant with the GDPR.  
-
-We are constantly reviewing (and updating where necessary) all of our
-internal processes, procedures, data systems, and documentation to
-ensure that we are compliant with the GDPR. While much of our
-preparation is happening behind the scenes, we are also working on a
-number of initiatives that will be visible to our vendors. We are, among
-other things:
-
--   Updating our Data Processing Agreement to meet the requirements of
-    the GDPR in order to permit you to continue to lawfully use EU
-    personal data with NetLicensing and permit NetLicensing to continue
-    to lawfully receive and process that data;
--   Analyzing all of our current features and processes to determine
-    whether any improvements or additions can be made to make them more
-    efficient for those vendors subject to the GDPR;
--   Evaluating potential new GDPR-friendly features to add to our
-    services.
-
-In addition, we addressing any requests made by our
-customers/vendors/end-customers related to their expanded individual
-rights under the GDPR:
-
--   *Right to be forgotten*: You may terminate your NetLicensing account
-    at any time by contacting us via email below, in which case we will
-    permanently delete your account and all data associated with it.
--   *Right to object*: You may opt out of the inclusion of your data in
-    our data science projects simply by contacting us via email below.
--   *Right to rectification*: You may access and update your
-    NetLicensing account settings at any time to correct or complete
-    your account information. You may also contact NetLicensing at any
-    time to access, correct, amend or delete information that we hold
-    about you.
--   *Right of access*: Our Privacy Policy describes what data we collect
-    and how we use it. If you have specific questions about particular
-    data, you can contact us for further information at any time.
--   *Right of portability*: We will export your account data to a third
-    party at any time upon your request.
-
-How can NetLicensing assist in your GDPR compliance efforts?
-============================================================
-
-You should review your organization’s data privacy and security
-practices, and there are several ways in which NetLicensing can help.
-
-In order to outline specifics of how we will process personal data and
-what our obligations are as well as the obligations of our
-vendors/customers, we’ve developed a
-[Data Processing Agreement (DPA)](data-processing-agreement-dpa)
-that we enter into free of charge with anyone who
-uses our service and requests it.
-
-Expansion of Individual Rights
-------------------------------
-
-NetLicensing can help you promptly respond to requests from your
-end-customers pursuant to their expanded individual rights under the
-GDPR.
-
--   *Right to be forgotten*: You may [delete individual end-customers
-    data](how-to-delete-licensee-data) upon their request
-    at any time. In addition, individual end-customers may contact
-    NetLicensing directly to request deletion of their data from
-    NetLicensing systems.
--   *Right to object*: You may opt out of the inclusion of your
-    end-customers’ data in our data science projects simply by
-    contacting us via email below.
--   *Right to rectification*: You may [access and update your licensees'
-    data](how-to-access-and-update-licensee-data) within
-    your NetLicensing account to correct or complete stored information
-    upon their request at any time. In addition, any data subject
-    (including your end-customers) may contact NetLicensing directly to
-    access, correct, and/or delete information that NetLicensing may
-    hold about the data subject as explained in our Privacy Policy.
-    There is no charge for vendors or end-customers to access or update
-    their Personal Information.
--   *Right of access*: Our Privacy Policy describes what data we collect
-    and how we use it. As mentioned above, any of your end-customers may
-    contact us directly to request to access information that we hold
-    about them.
--   *Right of portability*: You may [export any of stored licensees /
-    licenses / transactional
-    data](how-to-export-licensee-data) as a list or
-    selected information within any list, at any time by accessing your
-    NetLicensing account.
-
-Stricter Consent and Processing Requirements
---------------------------------------------
-
-You must lawfully obtain and process email addresses and other personal
-data from your end-customers.
-
--   The personal data of your end-customers may be collected and
-    transferred to NetLicensing using NetLicensing RESTful API and by
-    means of the concrete implementation of your products and services.
-    We encourage you to design your products and NetLicensing
-    integration with the GDPR and data protection and security in mind,
-    so you can meet your specific GDPR compliance needs.
--   The ability of your end-customers to withdraw consent or change
-    preferences should be easily accessible. NetLicensing API can help
-    you here to ease access and modification of this data.
--   Make sure that you are frequently updating any information stored
-    within your NetLicensing account that relates to your end-customers,
-    such as name and contact information when requested to do so by an
-    end-customer.
--   You should also ensure that you are keeping accurate records,
-    especially of your end-customers consent permitting you to send them
-    marketing emails, store and use their personal data, and any other
-    processing activities which you are undertaking. NetLicensing can
-    help you obtain proof of consent and will store a record of your
-    end-customers’ consent in your NetLicensing account. When you use a
-    NetLicensing Shop, NetLicensing records the email address, IP
-    address, and timestamp associated with every end-customer who
-    completes and submits the shopping cart, providing you with
-    easy-to-access [proof of
-    consent](how-to-access-and-verify-consent-given-by-end-customer).
--   Keep in mind that any consent you obtain from your end-customers
-    must comply with the GDPR requirements, irrespective of when that
-    consent was obtained.
--   **We recommend consulting with local counsel to determine if
-    consents obtained prior to the GDPR comply with its requirements, or
-    whether you should instead contact your end-customers to re-request
-    consent in accordance with the GDPR requirements or rely on a
-    different lawful basis for your processing under the GDPR.**
--   You should review any NetLicensing integrations or add-ons that you
-    are using (or plan to use), and any terms associated with those, to
-    ensure that you have adequately disclosed potential data processing
-    activities associated with your use of those services to your
-    end-customers.
--   You should review the privacy statement and practices applicable to
-    your organization and ensure that they provide proper notice that
-    the personal data of your end-customers will be
-    [transferred to NetLicensing and processed by NetLicensing](privacy-statement-data-processing-by-netlicensing).
-
-Detailed Instructions
----------------------
-
-Please refer to the detailed instructions, which will help you address
-GDPR efforts mentioned above.
-
--   [Privacy statement: Data processing by NetLicensing](privacy-statement-data-processing-by-netlicensing)
 -   [Data Processing Agreement (DPA)](data-processing-agreement-dpa)
+-   [Privacy statement template: data processing by NetLicensing](privacy-statement-data-processing-by-netlicensing)
 -   [How to access and update licensee data](how-to-access-and-update-licensee-data)
 -   [How to export licensee data](how-to-export-licensee-data)
 -   [How to delete licensee data](how-to-delete-licensee-data)
--   [How to access and verify consent given by end-customer](how-to-access-and-verify-consent-given-by-end-customer)
+-   [How to check the terms a customer accepted in the Shop](how-to-access-and-verify-consent-given-by-end-customer)
 -   [How to maintain vendor account data](how-to-maintain-vendor-account-data)
 
 ------------------------------------------------------------------------
 
-If you have specific questions about the GDPR and your use of
-NetLicensing, you can email us at
+Questions about the GDPR and NetLicensing? Email
 <a href="mailto:info@netlicensing.io" class="external-link">info@netlicensing.io</a>.

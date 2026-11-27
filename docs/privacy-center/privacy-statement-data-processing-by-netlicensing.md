@@ -1,38 +1,61 @@
 ---
 layout: default
-title: "Privacy statement: Data processing by NetLicensing"
+title: "Privacy statement template: data processing by NetLicensing"
 parent: Privacy Center
-nav_order: 99
-description: "Which personal data NetLicensing processes for software vendors and their customers, for what purposes, and how it is protected."
+nav_order: 20
+description: "Template text for your privacy policy that tells your customers NetLicensing processes their data on your behalf: what data, for what purpose, and who to contact."
 permalink: privacy-statement-data-processing-by-netlicensing
+last_modified_at: 2026-11-27
 ---
 
-Privacy statement: Data processing by NetLicensing
-==================================================
+Privacy statement template: data processing by NetLicensing
+===========================================================
 
-We encourage you to consider updating your privacy policy to include
-statement that specifically identifies NetLicensing as one of your
-processors and delineates the applicable processing activities performed
-by NetLicensing, such as the collection (e.g. via license validation and
-acquisition) and storage of personal data (e.g. within your NetLicensing
-account in order to allow keep licensing assets of your customers).
+Your customers have a right to know who processes their data (Articles 13 and 14 GDPR). If your products or shop send
+personal data to NetLicensing, add a section about it to your privacy policy.
 
-    *Data protection provisions about the use of Labs64 NetLicensing as a license management processor*
+The template below is a starting point, not legal advice. Edit the parts in [brackets], remove what doesn't apply to
+your product, and have your legal counsel review the result.
 
-    On this website/our products, we integrated components of Labs64 NetLicensing (processor). Labs64 NetLicensing is an online license management service provider. License validation requests are processed using our (controller) NetLicensing account.
+Template
+--------
 
-    The European operating company of Labs64 NetLicensing is Labs64 GmbH, Radlkoferstr. 2, 81373 Munich, Germany.
-    Labs64 NetLicensing website: https://netlicensing.io
+> **License management with Labs64 NetLicensing**
+>
+> We use Labs64 NetLicensing, a license management service operated by Labs64 GmbH, Radlkoferstr. 2, 81373 Munich,
+> Germany, to issue, validate and sell licenses for our products. Labs64 processes the data on our behalf as our
+> processor, under a data processing agreement in accordance with Article 28 GDPR. We remain responsible for this
+> processing.
+>
+> **What data is processed.** When our product checks your license, it sends [a customer or installation identifier]
+> to NetLicensing. As with any internet request, your IP address is transmitted. [If applicable: We also store your
+> name and email address with your license.] [If applicable: When you buy a license in our online shop, the data
+> needed for the purchase and invoice is processed, such as your name, address, email address, VAT number and the
+> date and time you accepted our terms.]
+>
+> **Purpose and legal basis.** We process this data to provide the licenses you acquired and to prevent unlicensed
+> use. The legal basis is the performance of our contract with you (Article 6(1)(b) GDPR) [and our legitimate interest
+> in protecting our software against unlicensed use (Article 6(1)(f) GDPR)].
+>
+> **Payments.** [If you sell through NetLicensing Shop:] If you pay through [PayPal / Stripe], the data needed for the
+> payment is sent to that payment provider. Its own privacy policy applies to that processing: [link].
+>
+> **Where the data is processed.** NetLicensing is hosted on Amazon Web Services in Ireland (EU).
+>
+> **Storage.** We keep this data for as long as you hold a license with us and delete it afterwards, unless we must
+> keep it by law, for example invoices.
+>
+> **Your rights.** You can ask us for access, rectification, erasure, restriction and data portability, and you can
+> object to processing based on legitimate interests. Please contact us at [your contact details]. You also have the
+> right to lodge a complaint with a data protection supervisory authority.
 
-    If the data subject acquires new or additional licenses in the via NetLicensing Shop, we automatically transmit the data of the data subject to Labs64 NetLicensing. By proceeding with the checkout process, the data subject agrees to the transfer of personal data required for license management and licenses acquisition.
-    By using our products we sending requests to the Labs64 NetLicensing in order to verify valid use of our products. We may transfer personal data with these requests such as unique identifiers, IP address, name, system details of data subject.
+Tips
+----
 
-    The personal data transmitted to Labs64 NetLicensing is usually first name, last name, company name, VAT number, address, email address, IP address, telephone number, mobile phone number, or other data necessary to fulfil legal requirements to the financial transactions.
-
-    The controller will transfer personal data to Labs64 NetLicensing, in particular, if a legitimate interest in the transmission is given. The personal data exchanged between Labs64 NetLicensing and the controller for the processing of the data will be transmitted by Labs64 NetLicensing to chosen payment service providers. This transmission is intended for finalization of a payment transaction.
-
-    Labs64 NetLicensing will, if necessary, pass on personal data to affiliates and service providers or subcontractors to the extent that this is necessary to fulfil contractual obligations or for data to be processed in the order.
-
-    The data subject has the possibility to revoke consent for the handling of personal data at any time from Labs64 NetLicensing. A revocation shall not have any effect on personal data which must be processed, used or transmitted in accordance with (contractual) payment processing.
-
-    The applicable data protection provisions of Labs64 NetLicensing may be retrieved under https://www.labs64.com/legal/privacy-policy/.
+-   Describe only the data your integration actually sends. If you validate with a pseudonymous installation ID and
+    keep names in your own systems, say so, and leave the name and email sentence out.
+-   Licensing usually doesn't need your customers' consent. Don't describe the transfer to NetLicensing as based on
+    consent unless you actually rely on consent.
+-   Labs64's own [privacy policy](https://www.labs64.com/legal/privacy-policy/){:target="_blank"}{:rel="noopener"}
+    covers the data Labs64 processes as controller, such as your vendor account. Don't link to it as the policy for
+    your customers' data, because you are the controller for that.

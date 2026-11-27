@@ -3,19 +3,22 @@ layout: default
 title: How to export licensee data
 parent: Privacy Center
 nav_order: 99
-description: "Export the data NetLicensing stores for a licensee to answer a GDPR data portability or access request."
+description: "Export the data NetLicensing stores for a licensee as JSON or XML, to answer a GDPR access or data portability request."
 permalink: how-to-export-licensee-data
+last_modified_at: 2026-11-27
 ---
 
 How to export licensee data
 ===========================
 
-GDPR requires to offer your customers the ability to ask for a copy of their data for portability reasons. The data export should be in a machine-readable format (not human readable).
+A customer can ask you for a copy of their personal data (right of access, Article 15 GDPR). Where the data was
+provided by the customer and you process it by automated means on the basis of a contract or consent, they can also ask
+to receive it in a structured, commonly used and machine-readable format (right to data portability, Article 20).
 
 NetLicensing RESTful API
 ------------------------
 
-With the help of [NetLicensing RESTful API](restful-api), you can easily export customer's data in `XML` or `JSON` format.
+With the help of [NetLicensing RESTful API](restful-api), you can export a customer's data as `XML` or `JSON`, which are both machine-readable formats.
 
 Please refer to the documentation for the GET operations of the corresponding service:
 
