@@ -1,59 +1,46 @@
 ---
 layout: post
-title: "What is the NetLicensing API Rate Limit and what happens when I exceed it?"
+title: "How many API calls does my NetLicensing plan include, and what happens if I use more?"
 parent: FAQ & Troubleshooting
 nav_order: 100
-description: "The API Rate Limit is the guaranteed minimum throughput of your NetLicensing plan, not a hard cap. Every REST API request counts, and HTTP 429 is returned only when you are above it while the system is busy."
+description: "Each NetLicensing plan includes a number of API calls per month. Going over never blocks license validation. Every REST API request counts, and short bursts may receive HTTP 429."
 permalink: faq-api-rate-limit
 faq_category: Getting started
-last_modified_at: 2026-11-04
+last_modified_at: 2026-11-27
 ---
 
 {{ page.title }}
 =============
 
-- [What the limit means](#what-the-limit-means)
-- [Limits per plan](#limits-per-plan)
+- [Included API calls](#included-api-calls)
 - [Which requests count](#which-requests-count)
-- [What happens above the limit](#what-happens-above-the-limit)
-- [What 1 request per minute means in practice](#what-1-request-per-minute-means-in-practice)
+- [What happens if you use more](#what-happens-if-you-use-more)
+- [Short bursts and HTTP 429](#short-bursts-and-http-429)
+- [What the monthly numbers mean in practice](#what-the-monthly-numbers-mean-in-practice)
 - [How to send fewer requests](#how-to-send-fewer-requests)
-- [Getting a higher limit](#getting-a-higher-limit)
+- [Getting more API calls](#getting-more-api-calls)
 
 ## Question
 
-My plan says "1 request / minute". Does that mean my application can validate a license only once a minute?
+How many API calls can I make, and will my customers be locked out if I use more?
 
 ## Answer
 
-No. The API Rate Limit is a **guaranteed minimum**, not a maximum. It is the throughput NetLicensing always serves for
-your vendor account, even when the system is under heavy load. When the system is not busy, requests above that rate
-are served as usual.
+Each plan includes a number of API calls per calendar month. Going over **never blocks license validation**.
 
-What the limit means
---------------------
+Included API calls
+------------------
 
-| You send... | System not busy | System busy |
-|-------------|-----------------|-------------|
-| At or below your plan's rate | Served | Served (guaranteed) |
-| Above your plan's rate | Served | May be rejected with `429` |
-
-The limit only matters when NetLicensing is busy. At those times, your plan's rate is what you can count on.
-
-Limits per plan
----------------
-
-| Plan | Guaranteed throughput |
-|------|-----------------------|
-| Community | 1 request / minute |
-| Basic | 1 request / minute |
-| Premium | 1 request / second |
+| Plan | API calls per month |
+|------|---------------------|
+| Community | 10,000 |
+| Basic | 100,000 |
+| Premium | 1,000,000 |
 | Select | Customizable |
 
-The limit applies per **vendor account**. All your products, API keys and client applications share it.
+The number applies per **vendor account**. All your products, API keys and client applications share it.
 
-The API Rate Limit is not the same as the number of products, licensees or licenses your plan allows. Those are
-separate plan limits. The rate limit only controls how fast requests are served when the system is busy.
+It is separate from the number of products, licensees or licenses your plan allows.
 
 Which requests count
 --------------------
@@ -63,12 +50,18 @@ licensees and licenses, tokens, and so on. It makes no difference whether the re
 the [client libraries](client-libraries), the [MCP server](netlicensing-mcp) or a
 [NetLicensing Agent](netlicensing-agent) in proxy mode.
 
-What happens above the limit
+What happens if you use more
 ----------------------------
 
-If you are above your plan's rate while the system is busy, NetLicensing rejects the request with HTTP `429 Too Many
-Requests`. The `Retry-After` header gives the number of seconds to wait before you try again (see
-[API Conventions](api-conventions#errors)).
+- License validation keeps working.
+- If you regularly need more, [move to a higher plan](#getting-more-api-calls).
+
+Short bursts and HTTP 429
+-------------------------
+
+Separately from the monthly number, NetLicensing protects the service when it is busy. Requests that arrive in a short
+burst may then be rejected with HTTP `429 Too Many Requests`. The `Retry-After` header gives the number of seconds to
+wait before you try again (see [API Conventions](api-conventions#errors)).
 
 Your application should:
 
@@ -79,16 +72,18 @@ Your application should:
 
 Never lock the user out because of a `429`. It says nothing about the license.
 
-What 1 request per minute means in practice
--------------------------------------------
+What the monthly numbers mean in practice
+-----------------------------------------
 
 One validation is one request. A single call to
 [`POST /licensee/{licenseeNumber}/validate`](licensee-services#validate-licensee) returns the result for every product
 module of the licensee, so you never need one call per module.
 
-At the guaranteed rate, 1 request per minute is 60 validations per hour, or 1,440 per day. That covers applications
-that validate at start-up, when a licensed feature is opened, or a few times a day. If you have many active users who
-validate often, plan for a higher limit.
+| Plan | Per day, over 30 days |
+|------|-----------------------|
+| Community | about 330 calls |
+| Basic | about 3,300 calls |
+| Premium | about 33,000 calls |
 
 How to send fewer requests
 --------------------------
@@ -105,11 +100,11 @@ How to send fewer requests
 - **Don't poll for changes.** Use [webhook notifications](notifications) to find out about purchases and license changes
   instead of calling the API repeatedly.
 
-Getting a higher limit
+Getting more API calls
 ----------------------
 
-Upgrade to **Premium** for a guaranteed 1 request per second. If you need more, the **Select** plan's limit is set to
-match your load: [contact us](https://netlicensing.io/contact/){:target="_blank"}{:rel="noopener"}.
+Move to a higher plan. If you need more than Premium includes, the **Select** plan is set to match your load:
+[contact us](https://netlicensing.io/contact/){:target="_blank"}{:rel="noopener"}.
 
 Related
 -------
