@@ -5,21 +5,12 @@ parent: FAQ & Troubleshooting
 nav_order: 100
 description: "PayPal transaction limits, the 200 euro question, the currency conversion error and how a PayPal payment becomes a software license."
 last_modified_at: 2026-11-26
-alternates:
-  - lang: en
-    url: /faq-paypal-transaction-limit
-  - lang: de
-    url: /faq-paypal-transaction-limit-de
-  - lang: x-default
-    url: /faq-paypal-transaction-limit
 permalink: faq-paypal-transaction-limit
 faq_category: Troubleshooting
 ---
 
 {{ page.title }}
 =============
-
-[Diese Seite auf Deutsch](faq-paypal-transaction-limit-de)
 
 ## Question
 
