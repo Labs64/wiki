@@ -21,7 +21,7 @@ Ability to use multiple licensing models in one product configuration is one of 
 
 Follow this guide to configure the product using Subscription and Multi-Feature licensing models.
 
-- Add a new product or use <a href="https://ui.netlicensing.io/#/demo-data" target="_blank" class="external-link">demo data</a> view to speed-up product creation.
+- Add a new product or use <a href="https://ui.netlicensing.io/#/demo-scenario" target="_blank" class="external-link">demo data</a> view to speed-up product creation.
 - Add the first module and choose [Subscription](subscription) model. Add some packages (e.g. *1-week* default and *1-month*).
 - Add the second module and choose [Multi-Feature](multi-feature) model. Add some feature packages (e.g. *"Feature BI"* default and *"Backup"*).
 

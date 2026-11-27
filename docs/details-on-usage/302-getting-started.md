@@ -56,7 +56,7 @@ try the same request in the browser in the
 The shortest path from sign-up to a result you control:
 
 1.  [Register](https://ui.netlicensing.io/#/register){:target="_blank"}{:rel="noopener"} a free vendor account.
-2.  Load a ready-made configuration from [Demo Data](https://ui.netlicensing.io/#/demo-data){:target="_blank"}{:rel="noopener"} in the Management Console, and note a product number and a customer (licensee) number.
+2.  Load a ready-made configuration from [Demo Data](https://ui.netlicensing.io/#/demo-scenario){:target="_blank"}{:rel="noopener"} in the Management Console, and note a product number and a customer (licensee) number.
 3.  Create an API key with the role `ROLE_APIKEY_LICENSEE` ([API security](security#api-key-identification)).
 4.  Validate that customer:
 

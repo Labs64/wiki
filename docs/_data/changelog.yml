@@ -1787,7 +1787,7 @@
   component: UI
   features:
    - added: NetLicensing licensing models demo data
-  url: https://ui.netlicensing.io/#/demo-data
+  url: https://ui.netlicensing.io/#/demo-scenario
 
 - title: "NetLicensing Changelog RSS Feed"
   description: "Track NetLicensing additions, updates and fixes on the NetLicensing changelog RSS feed using your favorite RSS reader, such as Inoreader, Feedly, Flipboard."
