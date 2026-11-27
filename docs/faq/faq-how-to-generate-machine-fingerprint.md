@@ -3,7 +3,7 @@ layout: post
 title: How to Generate a Machine ID or Fingerprint
 parent: FAQ & Troubleshooting
 nav_order: 5
-description: "Machine ID or fingerprint, helps distinguish one device from another"
+description: "Free machine ID generator that runs in your browser, with commands to read the machine ID on Windows, macOS and Linux, and Python examples."
 permalink: faq-how-to-generate-machine-fingerprint
 faq_category: Licensing models
 ---
@@ -12,6 +12,73 @@ faq_category: Licensing models
 =============
 
 In the digital age, the ability to uniquely identify a machine is critical for various applications, from software *licensing to security*. This unique identifier, often referred to as a machine ID or fingerprint, helps distinguish one device from another. Here’s an overview of the methods and best practices for generating a machine ID or fingerprint.
+
+## Machine ID Generator
+
+Turn one or more machine identifiers into a SHA-256 fingerprint. The calculation runs in your browser, and the values you enter are not sent anywhere.
+
+**1. Read an identifier on the machine you want to identify**
+
+- **Windows (PowerShell):** `(Get-CimInstance Win32_ComputerSystemProduct).UUID`
+- **macOS:** `ioreg -rd1 -c IOPlatformExpertDevice | grep IOPlatformUUID` (use the value in quotes)
+- **Linux:** `cat /etc/machine-id`
+
+**2. Generate the fingerprint**
+
+<div id="mid-tool">
+  <p><label for="mid-input">Machine identifiers, one per line</label><br>
+  <textarea id="mid-input" rows="4" style="width:100%;font-family:monospace" autocomplete="off" spellcheck="false"></textarea></p>
+  <p><label for="mid-salt">Product salt (optional, keeps IDs different between your products)</label><br>
+  <input id="mid-salt" type="text" style="width:100%;font-family:monospace" autocomplete="off" spellcheck="false"></p>
+  <p><button type="button" id="mid-run" class="btn btn-primary">Generate machine ID</button>
+  <button type="button" id="mid-browser" class="btn">Fill in this browser's attributes</button></p>
+  <p><label for="mid-output">Machine ID (SHA-256)</label><br>
+  <input id="mid-output" type="text" style="width:100%;font-family:monospace" readonly></p>
+  <p id="mid-status" role="status"></p>
+</div>
+<script>
+(function () {
+  var byId = function (id) { return document.getElementById(id); };
+  var say = function (text) { byId("mid-status").textContent = text; };
+  var clear = function () { byId("mid-output").value = ""; say(""); };
+  byId("mid-input").addEventListener("input", clear);
+  byId("mid-salt").addEventListener("input", clear);
+  byId("mid-browser").addEventListener("click", function () {
+    byId("mid-input").value = [navigator.userAgent, navigator.language, navigator.hardwareConcurrency, screen.width + "x" + screen.height, screen.colorDepth, Intl.DateTimeFormat().resolvedOptions().timeZone].join("\n");
+    clear();
+    say("Browser attributes are for demonstration: they change with updates and settings and are shared by many devices. Do not use them to lock a license.");
+  });
+  byId("mid-run").addEventListener("click", function () {
+    var parts = byId("mid-input").value.split("\n").map(function (line) { return line.trim().toLowerCase(); }).filter(Boolean).sort();
+    clear();
+    if (!parts.length) { say("Enter at least one identifier."); return; }
+    if (!window.crypto || !window.crypto.subtle) { say("This browser cannot calculate SHA-256 here. Open the page over HTTPS in a current browser."); return; }
+    var data = new TextEncoder().encode([byId("mid-salt").value.trim()].concat(parts).join("\n"));
+    window.crypto.subtle.digest("SHA-256", data).then(function (hash) {
+      byId("mid-output").value = Array.from(new Uint8Array(hash)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    });
+  });
+})();
+</script>
+
+**3. Calculate the same value in your application**
+
+The generator trims and lowercases each line, drops empty lines, sorts the lines, puts the salt first (an empty line if you use none), joins everything with a newline and hashes the UTF-8 bytes with SHA-256. In Python:
+
+{: .code-example .ml-5 .code-header }
+```python
+import hashlib
+
+def machine_id(identifiers, salt=""):
+    parts = sorted(p.strip().lower() for p in identifiers if p.strip())
+    data = "\n".join([salt.strip()] + parts)
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+```
+{: .ml-5 }
+
+With the [Node-Locked](node-locked) licensing model, your application passes this value as the `nodeSecret` validation parameter.
+
+Virtual machine and disk image clones can share these identifiers, and reinstalling the operating system can change them, so give your customers a way to move a license.
 
 ## What is a Machine ID or Fingerprint?
 
