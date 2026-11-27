@@ -51,6 +51,24 @@ You get one result per product module, with values such as `valid`, `expires` or
 try the same request in the browser in the
 [API Test Center](https://netlicensing.io/NetLicensing-API/){:target="_blank"}{:rel="noopener"}.
 
+## Your first validation in your own account
+
+The shortest path from sign-up to a result you control:
+
+1.  [Register](https://ui.netlicensing.io/#/register){:target="_blank"}{:rel="noopener"} a free vendor account.
+2.  Load a ready-made configuration from [Demo Data](https://ui.netlicensing.io/#/demo-data){:target="_blank"}{:rel="noopener"} in the Management Console, and note a product number and a customer (licensee) number.
+3.  Create an API key with the role `ROLE_APIKEY_LICENSEE` ([API security](security#api-key-identification)).
+4.  Validate that customer:
+
+```bash
+curl --request POST --header "Accept: application/json" \
+  --user apiKey:YOUR_API_KEY \
+  https://go.netlicensing.io/core/v2/rest/licensee/YOUR_LICENSEE_NUMBER/validate
+```
+
+Check `valid` for each product module in the response. Next, put the same call in your application with a
+[client library](client-libraries).
+
 ## Step 1: Plan
 
 Work out what you're licensing and how customers will pay. Is the product sold once (perpetual), for a period
