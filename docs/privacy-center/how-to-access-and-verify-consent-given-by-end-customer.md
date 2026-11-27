@@ -25,8 +25,6 @@ Where to find the record
 Open the transaction in the *NetLicensing Management Console*, or read it with the
 [Transaction Services](transaction-services) of the API.
 
-<img src="assets/images/gdpr-verify-consent.png" title="Transaction: accepted terms" alt="Transaction details in the Management Console showing the consent timestamp and the privacy policy and terms of service links" />
-
 The transaction holds these properties:
 
 -   *Consent Timestamp*: when the customer accepted. It uses the NetLicensing server time zone, so convert it to yours

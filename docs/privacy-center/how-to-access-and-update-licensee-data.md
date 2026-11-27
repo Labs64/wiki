@@ -5,6 +5,7 @@ parent: Privacy Center
 nav_order: 99
 description: "Find and update the personal data stored for a licensee (customer) in NetLicensing, to answer GDPR access and rectification requests."
 permalink: how-to-access-and-update-licensee-data
+last_modified_at: 2026-11-27
 ---
 
 How to access and update licensee data
@@ -26,15 +27,15 @@ options:
 NetLicensing Management Console
 -------------------------------
 
-<span class="hardreadability">Log in to the NetLicensing Management Console using your vendor account and expand the section `"Operate"`</span>.
+1.  Log in to the Management Console with your vendor account.
+2.  Open <a href="https://ui.netlicensing.io/#/customers" class="external-link">Customers</a> and select the customer.
+3.  View the stored data on the customer's tabs, change it where needed and click **Update**.
 
-<span class="hardreadability">You can access customer's data such as profile details, licenses and transaction, by choosing menu item <a href="https://ui.netlicensing.io/#/customers" class="external-link">Customers</a></span>.
+The customer's licenses and transactions can hold personal data too, so check them as well.
 
-By clicking on a single list entry and selecting `"Edit"` you can open entry details to view or <span class="complexword">modify</span>.
-
-<a href="https://ui.netlicensing.io/#/customers" class="external-link"><img src="assets/images/gdpr-licenses-list.png" title="Operate - Licensee" alt="Operate - Licensee" width="800" /></a>  
-
-
+<a href="assets/images/customer-aliases.png" class="imagelink" data-lightbox="gdpr-customer" data-title="Management Console: customer details">
+  <img alt="Customer details in the Management Console, with tabs for the customer's data and the Update button" src="assets/images/customer-aliases.png" width="100%" />
+</a>
 
 NetLicensing RESTful API
 ------------------------

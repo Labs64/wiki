@@ -18,13 +18,9 @@ by law: invoices and accounting records, for example. Check this before you dele
 NetLicensing Management Console
 -------------------------------
 
-<span class="hardreadability">Log in to the NetLicensing Management Console using your vendor account and expand the section `"Operate"`</span>.
-
-<span class="hardreadability">You can access customer's data such as profile details, licenses and transaction, by choosing menu item <a href="https://ui.netlicensing.io/#/customers" class="external-link">Customers</a></span>.
-
-By clicking on a single list entry and selecting `"Delete"` you can delete entity and all descendants (*License, Transaction*).
-
-<a href="https://ui.netlicensing.io/#/customers" class="external-link"><img src="assets/images/gdpr-delete-licensee.png" title="Operate - Delete Licensee" alt="Operate - Delete Licensee" width="800" /></a>  
+1.  Log in to the Management Console with your vendor account.
+2.  Open <a href="https://ui.netlicensing.io/#/customers" class="external-link">Customers</a> and find the customer.
+3.  Delete the customer. This removes the licensee together with its licenses and transactions.
 
 NetLicensing RESTful API
 ------------------------
