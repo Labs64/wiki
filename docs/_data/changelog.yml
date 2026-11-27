@@ -14,6 +14,68 @@
 #   image: <IMAGE-PATH>; e.g. assets/images/changelog/netlicensing-pricing-table.gif
 #   url: <LEARN-MORE-URL>; e.g. https://netlicensing.io/wiki/signing-the-response
 
+- title: "More Room to Grow: Double the Customers, Flexible Add-Ons and a 99.5% SLA"
+  description: "Good news for software vendors: Basic and Premium now include twice as many customers, you can add more without changing your whole plan, API limits are easy to read, and our uptime commitment is going up."
+  date: 2026-11-27
+  component: API, UI, Docu
+  features:
+    - updated: "**Twice the customers, same plan price.** Basic now includes **200 customers** (up from 100) and Premium **1,000 customers** (up from 500). Community stays free with 50 customers"
+    - added: "**Customer packs on Basic.** Add 100 customers for €40 per month, up to 3 packs, for as many as **500 customers** on Basic. [Contact us](https://netlicensing.io/contact/) to add a pack"
+    - added: "**Customer packs on Premium.** Add 500 customers for €120 per month, as often as you need. [Contact us](https://netlicensing.io/contact/) to add a pack"
+    - updated: "**Clear monthly API calls.** The per-minute and per-second API Rate Limit is replaced by a number of calls per calendar month: **10,000** on Community, **100,000** on Basic, **1,000,000** on Premium and customizable on Select"
+    - added: "**License validation is never blocked for going over your monthly API calls.** If you regularly need more, choose a higher plan. Short bursts may still receive HTTP 429 while the system is busy. See [API calls and limits](faq-api-rate-limit)"
+    - updated: "**99.5% uptime, effective January 1, 2027.** The [Service Level Agreement 1.1](https://www.labs64.com/legal/terms-of-service/netlicensing/service-level-agreement-1-1/) for the Select plan raises the monthly uptime commitment from 99.0% to **99.5%**, with a 10% service credit below 99.5% and 30% below 99.0%"
+    - updated: "**Easier plan comparison.** The pricing page shows customer packs next to each limit, the plan picker takes them into account, and the pricing table reads better on tablets and desktops"
+  url: https://netlicensing.io/pricing/
+
+- title: "NetLicensing MCP v1.1.5: Safer Updates and Deletes, Clearer Errors"
+  description: "Changes and deletes made through the MCP server now ask for a preview and a confirmation more consistently, and the server rejects malformed input before it reaches NetLicensing. Customer health results are also more honest when a check cannot be completed."
+  date: 2026-11-24
+  component: Integrations
+  security: true
+  features:
+    - added: "**License updates need a preview first.** Changing a license's active flag, price or currency now works like the other risky changes: preview it, then confirm with the token. A new preview tool for license updates is included, and the server rejects a used quantity that is higher than the quantity"
+    - updated: "**Updates must match the preview.** A confirmation token now belongs to the change you previewed. If you send different values with it, the server refuses and keeps the token, so you can retry with the previewed values"
+    - updated: "**Retry after a failed call.** If NetLicensing fails while a confirmed change is running, the confirmation token is restored as long as it has not expired, so you can retry without a new preview"
+    - updated: "**Several previews can be open at once.** A new preview no longer cancels earlier tokens for the same target. Each token stays valid until it is used or expires, and each can be used once"
+    - updated: "**Delete previews show what is in the way.** The product delete preview lists modules, license templates, licensees, licenses and bundles that depend on it, and says when the delete needs force_cascade. Counts that would take too many requests show as unknown with a warning"
+    - added: "**Optional extra safeguards.** Set NETLICENSING_MCP_REQUIRE_ELICITATION=true to make delete tools fail when the client cannot ask you for approval, and NETLICENSING_MCP_REDACT_SECRETS=true to hide API and shop token secrets even when they are created"
+    - fixed: "**More secrets are hidden.** Indexed secrets such as nodeSecret0 are now masked in all outputs, and masked token numbers from list results work in the get and delete tools"
+    - updated: "**Input is checked before sending.** The server rejects control characters in text fields, unsafe characters in identifiers, shop token redirect URLs that are not https (http is allowed for localhost), and unknown list filter keys"
+    - updated: "**Cleaner error messages.** Stack traces and internal class names are removed from error details, and a web page returned by a gateway or proxy is no longer echoed. A gateway 403 is marked as retryable"
+    - fixed: "**Customer health no longer reports false alarms.** A Floating module checked without a session ID is now shown as unknown instead of invalid, with a hint to validate using a session ID. A missing validity value counts as unknown, not as valid"
+    - fixed: "**Transaction status filter.** The filter applies to the current page only, so the server now drops the misleading totals and adds a warning while it is active"
+    - fixed: "**Obtaining a bundle twice is refused.** A repeat call now needs allow_duplicate=true. Dates sent as date_created or date_closed on transactions are rejected instead of being stored as custom properties"
+    - updated: "**Paging hint wording changed.** Hints now read call again with page=N (page_size=S). If you parse the old wording in scripts, update them"
+  url: https://github.com/Labs64/NetLicensing-MCP/releases/tag/1.1.5
+
+- title: "NetLicensing MCP v1.1.0: Structured Results, Setup Prompts and a Readiness Check"
+  description: "Every MCP tool now returns structured data next to the text, errors tell the assistant what to try next, and you can limit which tools the server offers. Token numbers are also kept out of logs and delete messages."
+  date: 2026-11-22
+  component: Integrations
+  security: true
+  features:
+    - added: "**Structured results.** All tools return the result as structured data as well as text, with error results flagged as errors"
+    - added: "**Smaller tool list when you want it.** Set MCP_TOOLSETS to load only some groups of tools, or MCP_READ_ONLY to load read tools only. Without these settings all 61 tools are registered as before"
+    - added: "**Errors with next steps.** Error results now include a hint, suggested actions and whether a retry makes sense, plus the wait time when NetLicensing limits the request rate"
+    - added: "**Paging information in list results.** Lists report the total, the current page, the number of pages and whether more pages exist, so an assistant can walk through large lists"
+    - added: "**Readiness endpoint.** A new /ready endpoint answers 200 when the server runs and the NetLicensing API responds, and 503 otherwise. /health works as before"
+    - added: "**Six setup and troubleshooting prompts.** Ready-made prompts cover a subscription product, a trial, onboarding and migrating a customer, troubleshooting a validation, and issuing an API key. They preview before changes and ask before writing"
+    - fixed: "**Audit prompts arrive as text.** Some clients showed the audit prompts as a raw object dump, and they now show the prompt text"
+    - fixed: "**Direct links to NetLicensing entities** open the right page, and every tool now has a readable title"
+    - fixed: "**Token numbers stay out of logs and delete messages.** The delete preview, the delete message and the confirmation error no longer print the token number, and request logging no longer writes API key or shop token numbers to the log"
+  url: https://github.com/Labs64/NetLicensing-MCP/releases/tag/1.1.0
+
+- title: "NetLicensing MCP v1.0.1: Shop Token Numbers Hidden"
+  description: "The MCP server now masks shop token numbers when you read tokens, because the number is part of the checkout link. If you listed or read shop tokens with an earlier version, consider replacing them."
+  date: 2026-11-21
+  component: Integrations
+  security: true
+  features:
+    - fixed: "**Shop token numbers are masked on read.** The get and list token tools returned the shop token number in full while hiding the shop URL. The number is the token inside the checkout URL, so both are now masked"
+    - updated: "**No console link for shop tokens.** The console_url is no longer returned for shop tokens, because its path contained the token number. Creating a shop token still shows the token and URL in full once"
+  url: https://github.com/Labs64/NetLicensing-MCP/releases/tag/1.0.1
+
 - title: "NetLicensing MCP v0.1.13: Payment Credentials Hidden, Correct Results from List Tools"
   description: "Payment method details returned by the MCP server no longer include provider credentials. If you used the payment method tools, rotate those credentials. This release also fixes list tools that returned the whole account instead of the items you asked for."
   date: 2026-11-13
