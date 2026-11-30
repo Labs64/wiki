@@ -35,7 +35,7 @@ NetLicensing and the GDPR at a glance
 | Who operates NetLicensing? | Labs64 GmbH, Munich, Germany |
 | Who is responsible for your customers' data? | You, as **controller**. Labs64 processes it on your behalf as **processor** |
 | Is there a Data Processing Agreement? | Yes. We conclude a [DPA](data-processing-agreement-dpa) under Article 28 GDPR with every vendor who asks, free of charge |
-| Where is the data hosted? | Managed hosting runs on AWS in Ireland (EU). See [processing locations](#what-labs64-commits-to-as-your-processor) |
+| Where is the data hosted? | The shared cloud runs on AWS in Ireland (EU). With Select and Enterprise, you can choose the AWS location of a managed dedicated environment. See [processing locations](#what-labs64-commits-to-as-your-processor) |
 | Can we answer access, correction, export and erasure requests? | Yes, in the Management Console or through the API. See the [guides](#guides) |
 | Which authority supervises Labs64? | The Bavarian State Office for Data Protection Supervision ([BayLDA](https://www.lda.bayern.de/){:target="_blank"}{:rel="noopener nofollow"}) |
 
@@ -67,8 +67,9 @@ The [Data Processing Agreement](data-processing-agreement-dpa) sets out our obli
 -   tells you on request which third parties it engages and in which countries data is processed (articles 3 and 5);
 -   allows audits by an independent third party under the conditions in article 10.
 
-Managed hosting runs on AWS in Ireland (EU). The DPA also permits processing outside the EU where the country ensures
-an adequate level of protection (article 3).
+The shared cloud runs on AWS in Ireland (EU). With Select and Enterprise, you can choose the AWS location of a managed
+dedicated environment. The DPA also permits processing outside the EU where the country ensures an adequate level of
+protection (article 3).
 
 Your tasks as controller
 ========================
