@@ -110,8 +110,16 @@ key within the client environment!
 
 Once the API Key is set up, use it in your software on the client-side along with the public part of the generated key pair to
 call the `validate` method. Store public key
-securely in your software along with the API Key, make sure malicious user has no easy access to the stored public key and can't
-replace it with his own - this is a very sensitive aspect of this security mechanism. Provide the public key using the `setPublicKey`
+securely in your software along with the API Key.
+
+> **Vendor responsibility: protect the public key.** Signature verification is only as strong as the integrity of your software.
+> 
+> **Make sure a malicious user has no easy access to the stored public key and can't replace it with their own.**
+> NetLicensing signs every response, but keeping the key and the verification logic tamper-proof is up to you as the vendor:
+> protect your product against reverse engineering (e.g. code obfuscation, integrity / anti-tampering checks, embedding the key
+> in compiled code rather than plain configuration files).
+
+Provide the public key using the `setPublicKey`
 method in the validation parameters. This will enable the signature verification logic in the client library. The public key is
 only used locally for the verification, it is not sent anywhere.
 
