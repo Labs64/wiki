@@ -14,6 +14,21 @@
 #   image: <IMAGE-PATH>; e.g. assets/images/changelog/netlicensing-pricing-table.gif
 #   url: <LEARN-MORE-URL>; e.g. https://netlicensing.io/wiki/signing-the-response
 
+- title: "Docs Update: New Trust Page, Clearer GDPR Answers and More Integration Guides"
+  description: "You can now find answers on data protection and security faster, and follow new guides to connect NetLicensing with your sign-in, CRM, support and automation tools. We also added a short path to your first license validation."
+  date: 2026-12-03
+  component: Docu
+  features:
+    - added: "**Trust page.** [One place](https://netlicensing.io/trust/) for hosting, security measures and advisories, subprocessors, availability and legal documents, useful when your customers or reviewers send you questions"
+    - updated: "**Privacy Center.** The [Privacy Center](privacy-center) and its guides now explain what you and Labs64 are each responsible for under the GDPR, and how to look up, correct, export and delete a customer's data"
+    - updated: "**Data Processing Agreement.** The [DPA page](data-processing-agreement-dpa) summarizes what the agreement covers and how to get yours, free of charge"
+    - updated: "**Accepted terms are not consent.** The Shop records which terms a customer accepted, and this record is [not the same as GDPR consent](how-to-access-and-verify-consent-given-by-end-customer), so check this if you rely on consent"
+    - updated: "**Privacy statement template.** The [template](privacy-statement-data-processing-by-netlicensing) gives you text to adapt when you tell your customers that NetLicensing processes their data"
+    - added: "**New integration guides.** Set up and run your own connections with [Auth0](auth0), [Keycloak](keycloak), [HubSpot](hubspot), [Zendesk](zendesk) and [Make](make), and see many flows as diagrams"
+    - updated: "**Using our older Auth0 sample?** It is built on Auth0 Rules, which are read-only and reach end of life on January 31, 2028, so plan to move to Actions as the [Auth0 guide](auth0) describes"
+    - added: "**Your first validation.** [Getting Started](getting-started) now takes you in four steps from a free account to validating a customer"
+  url: https://netlicensing.io/trust/
+
 - title: "More Room to Grow: Double the Customers, Flexible Add-Ons and a 99.5% SLA"
   description: "Good news for software vendors: Basic and Premium now include twice as many customers, you can add more without changing your whole plan, API limits are easy to read, and our uptime commitment is going up."
   date: 2026-11-27
