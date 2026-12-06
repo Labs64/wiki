@@ -28,7 +28,7 @@ do. Customers buy and renew their licenses in [NetLicensing Shop](netlicensing-s
 <area shape="rect" coords="400,15,550,65" alt="Integration" href="integration">
 </map>
 
-<script type="text/javascript"> imageMapResize(); </script>
+<script type="text/javascript"> window.addEventListener("load", function () { imageMapResize(); }); </script>
 
 ## Try a validation request now
 

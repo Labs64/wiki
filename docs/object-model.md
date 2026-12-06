@@ -140,4 +140,4 @@ Bundle stores license templates for different product modules, but all
 templates in a bundle belong to the same product. It is used to create
 an array of licenses based on the saved license templates.
 
-<script type="text/javascript"> imageMapResize(); </script>
+<script type="text/javascript"> window.addEventListener("load", function () { imageMapResize(); }); </script>

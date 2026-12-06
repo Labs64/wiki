@@ -14,6 +14,17 @@
 #   image: <IMAGE-PATH>; e.g. assets/images/changelog/netlicensing-pricing-table.gif
 #   url: <LEARN-MORE-URL>; e.g. https://netlicensing.io/wiki/signing-the-response
 
+- title: "New Python Client Library: netlicensing-client on PyPI"
+  description: "Python vendors can now integrate NetLicensing with an official, open-source client library instead of hand-written REST calls. It has a synchronous and an asynchronous client, typed models and optional signature verification."
+  date: 2026-12-07
+  component: Client Libraries, Docu
+  features:
+    - added: "**Official Python client.** [NetLicensingClient-python](client-libraries) is published as `netlicensing-client` on [PyPI](https://pypi.org/project/netlicensing-client/) (`pip install netlicensing-client`), requires Python 3.12 or later and is licensed under Apache 2.0"
+    - added: "**Sync and async.** `NetLicensingClient` and `AsyncNetLicensingClient` offer the same services for products, modules, licensees, licenses, validation, tokens, bundles, transactions and reporting"
+    - added: "**Signed responses.** With the optional `xmldsig` extra the client verifies [response signatures](signing-the-response) and offline validation files with your public key"
+    - updated: "**Python quick start.** The [guide](python-software-licensing) now uses the client library; calling the REST API directly still works"
+  url: https://netlicensing.io/wiki/client-libraries
+
 - title: "New Starter Kits and Plugins Section: Laravel Membership Management and WordPress Licensing"
   description: "Start from open-source projects in which NetLicensing is already wired in: a Laravel boilerplate with membership plans and features, and a WordPress plugin that licenses your own plugins and themes."
   date: 2026-12-05

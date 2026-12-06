@@ -1,0 +1,12 @@
+{%- comment -%}
+  <source> for the WebP copy of an image, if one sits next to it. Use inside <picture>:
+  {% include webp-source.html image=post.image.url %}
+{%- endcomment -%}
+{%- if include.image -%}
+{%- assign src = include.image | prepend: "/" | replace: "//", "/" -%}
+{%- assign webp = src | replace: ".png", ".webp" | replace: ".jpg", ".webp" | replace: ".jpeg", ".webp" | replace: ".gif", ".webp" -%}
+{%- if webp != src -%}
+{%- assign webp_file = site.static_files | where: "path", webp | first -%}
+{%- if webp_file %}<source srcset="{{ webp | relative_url }}" type="image/webp">{% endif -%}
+{%- endif -%}
+{%- endif -%}
