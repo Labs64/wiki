@@ -5,8 +5,8 @@ nav_title: "Signing The Response"
 parent: "API Security: Authentication, API Keys and Roles"
 grand_parent: NetLicensing REST API Reference
 nav_order: 10
-description: "Protect licensee validation responses against spoofing by signing them with your RSA private key and verifying the signature in the Java or C# client library."
-last_modified_at: 2026-10-25
+description: "Protect licensee validation responses against spoofing by signing them with your RSA private key and verifying the signature in the Java, C# or Python client library."
+last_modified_at: 2026-12-06
 permalink: signing-the-response
 ---
 
@@ -26,7 +26,7 @@ Signature
 ---------
 
 Response signature is implemented according to [XML Signature](https://www.w3.org/TR/xmldsig-core/) spec (also known as XMLDSIG) and is currently
-only implemented in the NetLicensing [Client Libraries](client-libraries) for Java and C#. Your contribution for adding the response signature verification
+only implemented in the NetLicensing [Client Libraries](client-libraries) for Java, C# and Python (the latter through its optional `xmldsig` extra). Your contribution for adding the response signature verification
 functionality to other NetLicensing client libraries is highly welcomed!
 
 Preconditions

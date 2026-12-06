@@ -4,126 +4,104 @@ title: "How to Implement Software Licensing in Python"
 nav_title: Python Quick Start
 parent: Guides
 nav_order: 54
-description: "Add license validation to a Python application by calling the NetLicensing REST API with requests: API key authentication, validating a customer, parsing the JSON result, model parameters, TTL caching and failover to the backup host."
+description: "Add license validation to a Python application with the official netlicensing-client package: install from PyPI, validate a customer with the sync or async client, handle errors, model parameters, signed responses and a REST fallback."
 permalink: python-software-licensing
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-06
 ---
 
 How to Implement Software Licensing in Python
 =============================================
 
-There's no NetLicensing client library for Python yet, but honestly you don't need one: the [REST API](restful-api)
-is simple enough to call directly. Send an HTTP `POST` to
-`https://go.netlicensing.io/core/v2/rest/licensee/{licenseeNumber}/validate` with your API key, read the result for your
-product module, and cache it until its `ttl`. The example below uses the `requests` package and Python 3.11 or later.
+The official [NetLicensingClient-python](https://github.com/Labs64/NetLicensingClient-python){:target="_blank"}{:rel="noopener"}
+library (PyPI package [`netlicensing-client`](https://pypi.org/project/netlicensing-client/){:target="_blank"}{:rel="noopener"})
+wraps the NetLicensing [REST API](restful-api). It needs Python 3.12 or later, is built on `httpx` and Pydantic v2, and
+offers a synchronous and an asynchronous client with the same services.
 
-If you'd rather manage NetLicensing from AI tooling than validate licenses, have a look at the
-[NetLicensing MCP server](netlicensing-mcp), which is distributed as the `netlicensing-mcp` Python package.
+```bash
+pip install netlicensing-client
+pip install "netlicensing-client[xmldsig]"   # adds signature verification
+```
 
 ## Validate a customer
 
 ```python
-from datetime import datetime, timezone
-import requests
+from netlicensing import NetLicensingClient
 
-API_KEY = "YOUR_API_KEY"  # role ROLE_APIKEY_LICENSEE
-HOSTS = ["https://go.netlicensing.io", "https://netlicensing.labs64.com"]  # primary, backup
-
-
-def validate(licensee_number, product_number=None, module_params=None, timeout=10):
-    """Return (results_by_module, ttl) for a licensee.
-
-    module_params: {"M-FLOAT": {"sessionId": "host-1", "action": "checkOut"}, ...}
-    """
-    data = {}
-    if product_number:
-        data["productNumber"] = product_number  # needed only for licensee auto-create
-    for i, (module, params) in enumerate((module_params or {}).items()):
-        data[f"productModuleNumber{i}"] = module
-        for key, value in params.items():
-            data[f"{key}{i}"] = value
-
-    last_error = None
-    for host in HOSTS:
-        try:
-            response = requests.post(
-                f"{host}/core/v2/rest/licensee/{licensee_number}/validate",
-                data=data,
-                auth=("apiKey", API_KEY),
-                headers={"Accept": "application/json"},
-                timeout=timeout,
-            )
-            break
-        except requests.ConnectionError as error:  # DNS or network failure: try the backup host
-            last_error = error
-    else:
-        raise last_error
-
-    body = response.json()
-    if response.status_code >= 400:
-        messages = [info["value"] for info in (body.get("infos") or {}).get("info", [])]
-        raise RuntimeError(f"Validation failed ({response.status_code}): {'; '.join(messages)}")
-
-    results = {}
-    for item in (body.get("items") or {}).get("item", []):
-        if item.get("type") != "ProductModuleValidation":
-            continue
-        props = {p["name"]: p["value"] for p in item.get("property", [])}
-        props["lists"] = {
-            lst["name"]: {p["name"]: p["value"] for p in lst.get("property", [])}
-            for lst in item.get("list", []) or []
-        }
-        results[props["productModuleNumber"]] = props
-
-    ttl = datetime.fromisoformat(body["ttl"].replace("Z", "+00:00")) if body.get("ttl") else None
-    return results, ttl
-
-
-results, ttl = validate("CUSTOMER-123", product_number="YOUR_PRODUCT_NUMBER")
-module = results.get("YOUR_PRODUCT_MODULE_NUMBER", {})
-licensed = module.get("valid") == "true"
+with NetLicensingClient(api_key="YOUR_API_KEY") as client:  # or set NETLICENSING_API_KEY
+    result = client.validate("CUSTOMER-123", {"productNumber": "YOUR_PRODUCT_NUMBER"})
+    licensed = result.is_valid()
 ```
 
-Every value in the JSON response is a string. Nested `list` entries carry per-feature or per-license results, for
-example for [Multi-Feature](multi-feature), [Pricing Table](pricing-table) or [Rental](rental) modules. The example
-gathers them under `lists`, keyed by name.
+Use an API key with the role `ROLE_APIKEY_LICENSEE` in applications you ship to customers. The asynchronous client,
+`AsyncNetLicensingClient`, has the same methods as coroutines:
+
+```python
+from netlicensing import AsyncNetLicensingClient
+
+async with AsyncNetLicensingClient(api_key="YOUR_API_KEY") as client:
+    result = await client.validate("CUSTOMER-123", {"productNumber": "YOUR_PRODUCT_NUMBER"})
+```
+
+The same client also manages products, modules, licensees, licenses, tokens, bundles and transactions, for example in
+back-end tools; list calls have an `iterate()` method that walks all pages. See the
+[README](https://github.com/Labs64/NetLicensingClient-python#readme){:target="_blank"}{:rel="noopener"} for the full list.
 
 ## Model-specific parameters
 
-```python
-# Node-Locked: device fingerprint generated by your application
-validate("CUSTOMER-123", module_params={"M-NODE": {"nodeSecret": fingerprint}})
+Pass the parameters of your [licensing model](licensing-models) in the same dictionary as the product number. Check the
+README for the exact parameter names the client expects for each model, such as the device fingerprint for Node-Locked,
+the session ID for Floating, or the used quantity for Pay-per-Use.
 
-# Floating: check out a concurrent session
-validate("CUSTOMER-123", module_params={"M-FLOAT": {"sessionId": session_id, "action": "checkOut"}})
-
-# Pay-per-Use: report consumed credits (post-payment mode)
-validate("CUSTOMER-123", module_params={"M-PPU": {"usedQuantity": "5"}})
-```
-
-## Cache the result
+## Handle errors
 
 ```python
-_cache = {}
+from netlicensing import NetLicensingClient, NetLicensingError, NetLicensingRateLimitError
 
-def is_licensed(licensee_number, module_number):
-    cached = _cache.get(licensee_number)
-    if not cached or not cached[1] or datetime.now(timezone.utc) >= cached[1]:
-        cached = _cache[licensee_number] = validate(licensee_number)
-    return cached[0].get(module_number, {}).get("valid") == "true"
+try:
+    result = client.validate("CUSTOMER-123", {"productNumber": "YOUR_PRODUCT_NUMBER"})
+except NetLicensingRateLimitError as error:
+    print("retry after", error.retry_after, "seconds")
+except NetLicensingError as error:  # network, HTTP, validation and signature errors
+    print("validation failed:", error)
 ```
 
-If the API can't be reached, keep using the cached result until its TTL runs out, then fall back on your own grace rules.
+Idempotent requests are retried with backoff, and a longer `Retry-After` than `NETLICENSING_MAX_RETRY_AFTER` raises
+instead of waiting. If the API can't be reached, keep using your last result until its TTL runs out, then fall back on
+your own grace rules (see [offline validation](offline-license-validation)).
 
 ## Signed responses and offline files
 
-Response signature verification (XML Signature) is implemented in the Java and C# clients, and for offline files in the PHP client, but not in this example. If
-you need signed responses or offline validation files in Python, request XML (`Accept: application/xml`) and verify the
-XML signature with an XMLDSig library such as `signxml` against your public key before trusting the result. See
-[Signing the Response](signing-the-response) and [Offline License Validation](offline-license-validation).
+Install the `xmldsig` extra and pass your **public** key to `validate`. The client asks for XML, verifies the
+[signature](signing-the-response) locally and rejects unsigned, tampered or foreign responses with
+`NetLicensingSignatureError`:
+
+```python
+from pathlib import Path
+from netlicensing import NetLicensingClient, NetLicensingSignatureError
+
+public_key = Path("public.pem").read_bytes()
+with NetLicensingClient(api_key="YOUR_API_KEY") as client:
+    try:
+        result = client.validate("CUSTOMER-123", product_number="YOUR_PRODUCT_NUMBER", public_key=public_key)
+    except NetLicensingSignatureError:
+        licensed = False  # treat as not licensed
+```
+
+A stored [offline validation file](offline-license-validation) can be checked with
+`netlicensing.xmldsig.verify_validation_file(xml, public_key)`.
+
+## Calling the REST API directly
+
+You don't have to use the library. Any HTTP client can send a `POST` to
+`https://go.netlicensing.io/core/v2/rest/licensee/{licenseeNumber}/validate` with your API key. See the
+[Software Licensing API guide](software-licensing-api) and the
+[OpenAPI specification](restful-api#openapi-specification-and-api-test-center).
+
+If you'd rather manage NetLicensing from AI tooling than validate licenses, have a look at the
+[NetLicensing MCP server](netlicensing-mcp), which is distributed as the `netlicensing-mcp` Python package.
 
 ## See also
 
+- [Client Libraries](client-libraries)
 - [Which authentication method should I use with the REST API?](faq-authentication-httpbasic-apikey)
 - [Software Licensing API: Architecture and Examples](software-licensing-api)
-- [OpenAPI specification](restful-api#openapi-specification-and-api-test-center) for generating a client

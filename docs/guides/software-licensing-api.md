@@ -6,7 +6,7 @@ parent: Guides
 nav_order: 10
 description: "How a software licensing API works: the components, the validation data flow, authentication, caching with TTL, response signing and error handling, with NetLicensing REST examples in cURL and links to SDKs."
 permalink: software-licensing-api
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-06
 ---
 
 Software Licensing API: Architecture, Integration and Examples
@@ -158,7 +158,7 @@ read-only mode, or a prompt to go online.
 
 Someone with full control over the client machine could point the API host name at a fake server. To catch that, turn
 on [response signing](signing-the-response). NetLicensing then signs each validation response with your RSA private
-key, and the Java and C# client libraries check the signature with the public key built into your application.
+key, and the Java, C# and Python client libraries check the signature with the public key built into your application.
 
 ## Limitations and trade-offs
 

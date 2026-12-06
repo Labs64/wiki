@@ -3,10 +3,10 @@ layout: post
 title: "Which programming languages does NetLicensing support?"
 parent: FAQ & Troubleshooting
 nav_order: 100
-description: "NetLicensing works with any language that can send HTTPS requests; official client libraries exist for Java, C#/.NET, PHP, JavaScript/Node.js, Kotlin and C++."
+description: "NetLicensing works with any language that can send HTTPS requests; official client libraries exist for Java, C#/.NET, PHP, JavaScript/Node.js, Python, Kotlin and C++."
 permalink: faq-supported-programming-languages
 faq_category: Getting started
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-06
 ---
 
 {{ page.title }}
@@ -27,7 +27,7 @@ client libraries for several languages:
 | C# / .NET | NuGet `NetLicensingClient-csharp` | [.NET quick start](dotnet-software-licensing) |
 | PHP | Composer `labs64/netlicensingclient-php` | [PHP quick start](php-software-licensing) |
 | JavaScript / Node.js | npm `netlicensing-client` | [JavaScript quick start](javascript-software-licensing) |
+| Python | PyPI `netlicensing-client` | [Python quick start](python-software-licensing) |
 | Kotlin, C++ | Source on GitHub | [Client Libraries](client-libraries) |
 
-For Python and everything else, call the REST API directly, as the [Python quick start](python-software-licensing)
-shows, or generate a client from the [OpenAPI specification](restful-api#openapi-specification-and-api-test-center).
+For any other language, call the REST API directly or generate a client from the [OpenAPI specification](restful-api#openapi-specification-and-api-test-center).
