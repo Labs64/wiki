@@ -409,6 +409,34 @@ FILES['identity/index'] = ('identity-flow', flow(
      ('Your service', ['adds claims'], False), ('NetLicensing', ['licensee, licenses'], True)], ['', 'HOOK', 'VALIDATE'], 1056, 168))
 
 
+# ---------- starter kits ----------
+FILES['starter-kits/laravel-membership-management'] = ('laravel-membership-flow', sequence(
+    'laravel-membership-flow', 'A Laravel application checks a membership in NetLicensing',
+    'A user opens a paid area; the Laravel application validates the user as a licensee in NetLicensing and opens the area only if the role and the plan allow it. A user buys or extends a plan in the NetLicensing Shop and returns to the application.',
+    [('User', 'member', False), ('Laravel application', 'boilerplate', False), ('NetLicensing', 'plans, features', True), ('NetLicensing Shop', 'buy, extend', False)],
+    [dict(k='band', label='check on every request'),
+     dict(k='msg', a=0, b=1, label='opens a paid area'),
+     dict(k='msg', a=1, b=2, label='validate licensee', sub='email as customer number'),
+     dict(k='msg', a=2, b=1, label='plan and features', sub='valid, end date, quotas', st='ret'),
+     dict(k='self', a=1, label='role and plan both allow: area opens'),
+     dict(k='band', label='buy or change a plan'),
+     dict(k='msg', a=0, b=3, label='Buy or Extend', sub='from the membership page'),
+     dict(k='msg', a=3, b=1, label='back to the application', st='ret'),
+     dict(k='self', a=1, label='asks NetLicensing again, new plan counts', )], W=960))
+
+FILES['starter-kits/wordpress-plugin-licensing'] = ('pluginpass-flow', sequence(
+    'pluginpass-flow', 'PluginPass validates a WordPress plugin or theme in NetLicensing',
+    'Your plugin or theme calls validate() in PluginPass; PluginPass validates the WordPress site as a licensee in NetLicensing and returns true or false. If the site is not licensed, open_shop() sends the customer to the NetLicensing Shop.',
+    [('Your plugin or theme', 'on the customer site', False), ('PluginPass', 'WordPress plugin', False), ('NetLicensing', 'product, licensee', True)],
+    [dict(k='msg', a=0, b=1, label='validate( module )'),
+     dict(k='msg', a=1, b=2, label='validate licensee', sub='site URL as customer number'),
+     dict(k='msg', a=2, b=1, label='valid, licensing model, expiry', st='ret'),
+     dict(k='msg', a=1, b=0, label='true or false', st='ret'),
+     dict(k='band', label='not licensed'),
+     dict(k='msg', a=0, b=1, label='open_shop()'),
+     dict(k='self', a=1, label='sends the customer to the NetLicensing Shop', st='acc')], W=900))
+
+
 # netlicensing-mcp architecture (vertical)
 W, H = 560, 468
 s = head('mcp-architecture', W, H, 'NetLicensing MCP architecture',

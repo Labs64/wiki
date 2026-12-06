@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 608" width="960" height="608" role="img" aria-labelledby="laravel-membership-flow-title laravel-membership-flow-desc">
+<title id="laravel-membership-flow-title">A Laravel application checks a membership in NetLicensing</title>
+<desc id="laravel-membership-flow-desc">A user opens a paid area; the Laravel application validates the user as a licensee in NetLicensing and opens the area only if the role and the plan allow it. A user buys or extends a plan in the NetLicensing Shop and returns to the application.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="laravel-membership-flow-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="laravel-membership-flow-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="959" height="607" rx="8"/>
+
+<line class="life" x1="128" y1="80" x2="128" y2="588"/>
+<line class="life" x1="363" y1="80" x2="363" y2="588"/>
+<line class="life" x1="597" y1="80" x2="597" y2="588"/>
+<line class="life" x1="832" y1="80" x2="832" y2="588"/>
+<line class="hd" x1="36" y1="122" x2="924" y2="122"/>
+<line class="call" x1="133" y1="176" x2="358" y2="176" marker-end="url(#laravel-membership-flow-ac)"/>
+<line class="call" x1="368" y1="224" x2="592" y2="224" marker-end="url(#laravel-membership-flow-ac)"/>
+<line class="ret" x1="592" y1="288" x2="368" y2="288" marker-end="url(#laravel-membership-flow-ac)"/>
+<path class="call" d="M367 332 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#laravel-membership-flow-ac)"/>
+<line class="hd" x1="36" y1="398" x2="924" y2="398"/>
+<line class="call" x1="133" y1="452" x2="827" y2="452" marker-end="url(#laravel-membership-flow-ac)"/>
+<line class="ret" x1="827" y1="516" x2="368" y2="516" marker-end="url(#laravel-membership-flow-ac)"/>
+<path class="call" d="M367 544 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#laravel-membership-flow-ac)"/>
+<rect class="mask" x="409" y="113" width="143" height="18"/><text class="eyebrow mono" x="480" y="125" text-anchor="middle">CHECK ON EVERY REQUEST</text>
+<rect class="mask" x="182" y="152" width="128" height="16"/><text class="lab mono" x="246" y="164" text-anchor="middle">opens a paid area</text>
+<rect class="mask" x="416" y="200" width="128" height="16"/><text class="lab mono" x="480" y="212" text-anchor="middle">validate licensee</text>
+<rect class="mask" x="400" y="233" width="161" height="16"/><text class="sub mono" x="480" y="245" text-anchor="middle">email as customer number</text>
+<rect class="mask" x="416" y="264" width="128" height="16"/><text class="lab mono" x="480" y="276" text-anchor="middle">plan and features</text>
+<rect class="mask" x="403" y="297" width="155" height="16"/><text class="sub mono" x="480" y="309" text-anchor="middle">valid, end date, quotas</text>
+<text class="lab mono" x="407" y="353">role and plan both allow: area opens</text>
+<rect class="mask" x="414" y="389" width="132" height="18"/><text class="eyebrow mono" x="480" y="401" text-anchor="middle">BUY OR CHANGE A PLAN</text>
+<rect class="mask" x="430" y="428" width="101" height="16"/><text class="lab mono" x="480" y="440" text-anchor="middle">Buy or Extend</text>
+<rect class="mask" x="400" y="461" width="161" height="16"/><text class="sub mono" x="480" y="473" text-anchor="middle">from the membership page</text>
+<rect class="mask" x="513" y="492" width="169" height="16"/><text class="lab mono" x="598" y="504" text-anchor="middle">back to the application</text>
+<text class="lab mono" x="407" y="565">asks NetLicensing again, new plan counts</text>
+<rect class="node" x="36" y="28" width="184" height="52" rx="6"/><text class="name sans" x="128" y="50" text-anchor="middle">User</text><text class="sub mono" x="128" y="66" text-anchor="middle">member</text>
+<rect class="node" x="271" y="28" width="184" height="52" rx="6"/><text class="name sans" x="363" y="50" text-anchor="middle">Laravel application</text><text class="sub mono" x="363" y="66" text-anchor="middle">boilerplate</text>
+<rect class="node-f" x="505" y="28" width="184" height="52" rx="6"/><text class="name sans" x="597" y="50" text-anchor="middle">NetLicensing</text><text class="sub mono" x="597" y="66" text-anchor="middle">plans, features</text>
+<rect class="node" x="740" y="28" width="184" height="52" rx="6"/><text class="name sans" x="832" y="50" text-anchor="middle">NetLicensing Shop</text><text class="sub mono" x="832" y="66" text-anchor="middle">buy, extend</text>
+</svg>

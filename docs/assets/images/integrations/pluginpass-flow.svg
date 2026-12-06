@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 476" width="900" height="476" role="img" aria-labelledby="pluginpass-flow-title pluginpass-flow-desc">
+<title id="pluginpass-flow-title">PluginPass validates a WordPress plugin or theme in NetLicensing</title>
+<desc id="pluginpass-flow-desc">Your plugin or theme calls validate() in PluginPass; PluginPass validates the WordPress site as a licensee in NetLicensing and returns true or false. If the site is not licensed, open_shop() sends the customer to the NetLicensing Shop.</desc>
+<style>
+:root{--bg:#f5f6fa;--node:#ffffff;--ink:#302d36;--muted:#5c5962;--soft:#6b6872;--line:#d9d4de;
+--accent:#e14817;--accent-ink:#b93a0f;--tint:#fff1ea}
+@media (prefers-color-scheme:dark){:root{--bg:#302d36;--node:#3a3741;--ink:#e6e1e8;--muted:#b3afba;
+--soft:#a29ea9;--line:#52505a;--accent:#ff6a3d;--accent-ink:#ffb597;--tint:#3a1f15}}
+.bg{fill:var(--bg);stroke:var(--line)}
+.sans{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Roboto,Noto,"Segoe UI",Arial,sans-serif}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.name{font-size:13px;font-weight:600;fill:var(--ink)}
+.sub{font-size:10px;fill:var(--soft)}
+.lab{font-size:11px;fill:var(--ink)}
+.lab-a{font-size:11px;fill:var(--accent-ink);font-weight:600}
+.eyebrow{font-size:9px;letter-spacing:.14em;fill:var(--soft)}
+.node{fill:var(--node);stroke:var(--muted);stroke-width:1.2}
+.node-f{fill:var(--tint);stroke:var(--accent);stroke-width:1.5}
+.life{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.act{fill:var(--node);stroke:var(--muted);stroke-width:.8}
+.mask{fill:var(--bg)}
+.call{stroke:var(--muted);stroke-width:1.4;fill:none}
+.ret{stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+.acc{stroke:var(--accent);stroke-width:1.8;fill:none}
+.hd{stroke:var(--line);stroke-width:1;stroke-dasharray:4 3}
+.m-c{fill:var(--muted)}.m-a{fill:var(--accent)}
+</style>
+<defs><marker id="pluginpass-flow-ac" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-c" points="0,0 9,4 0,8"/></marker>
+<marker id="pluginpass-flow-aa" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><polygon class="m-a" points="0,0 9,4 0,8"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="899" height="475" rx="8"/>
+
+<line class="life" x1="152" y1="80" x2="152" y2="456"/>
+<line class="life" x1="450" y1="80" x2="450" y2="456"/>
+<line class="life" x1="748" y1="80" x2="748" y2="456"/>
+<line class="call" x1="157" y1="132" x2="445" y2="132" marker-end="url(#pluginpass-flow-ac)"/>
+<line class="call" x1="455" y1="180" x2="743" y2="180" marker-end="url(#pluginpass-flow-ac)"/>
+<line class="ret" x1="743" y1="244" x2="455" y2="244" marker-end="url(#pluginpass-flow-ac)"/>
+<line class="ret" x1="445" y1="292" x2="157" y2="292" marker-end="url(#pluginpass-flow-ac)"/>
+<line class="hd" x1="36" y1="330" x2="864" y2="330"/>
+<line class="call" x1="157" y1="384" x2="445" y2="384" marker-end="url(#pluginpass-flow-ac)"/>
+<path class="acc" d="M454 412 h22 q6 0 6 6 v10 q0 6 -6 6 h-16" marker-end="url(#pluginpass-flow-aa)"/>
+<rect class="mask" x="234" y="108" width="135" height="16"/><text class="lab mono" x="301" y="120" text-anchor="middle">validate( module )</text>
+<rect class="mask" x="535" y="156" width="128" height="16"/><text class="lab mono" x="599" y="168" text-anchor="middle">validate licensee</text>
+<rect class="mask" x="509" y="189" width="179" height="16"/><text class="sub mono" x="599" y="201" text-anchor="middle">site URL as customer number</text>
+<rect class="mask" x="491" y="220" width="217" height="16"/><text class="lab mono" x="599" y="232" text-anchor="middle">valid, licensing model, expiry</text>
+<rect class="mask" x="251" y="268" width="101" height="16"/><text class="lab mono" x="301" y="280" text-anchor="middle">true or false</text>
+<rect class="mask" x="407" y="321" width="87" height="18"/><text class="eyebrow mono" x="450" y="333" text-anchor="middle">NOT LICENSED</text>
+<rect class="mask" x="257" y="360" width="87" height="16"/><text class="lab mono" x="301" y="372" text-anchor="middle">open_shop()</text>
+<text class="lab-a mono" x="494" y="433">sends the customer to the NetLicensing Shop</text>
+<rect class="node" x="36" y="28" width="232" height="52" rx="6"/><text class="name sans" x="152" y="50" text-anchor="middle">Your plugin or theme</text><text class="sub mono" x="152" y="66" text-anchor="middle">on the customer site</text>
+<rect class="node" x="334" y="28" width="232" height="52" rx="6"/><text class="name sans" x="450" y="50" text-anchor="middle">PluginPass</text><text class="sub mono" x="450" y="66" text-anchor="middle">WordPress plugin</text>
+<rect class="node-f" x="632" y="28" width="232" height="52" rx="6"/><text class="name sans" x="748" y="50" text-anchor="middle">NetLicensing</text><text class="sub mono" x="748" y="66" text-anchor="middle">product, licensee</text>
+</svg>

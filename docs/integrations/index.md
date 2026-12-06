@@ -56,6 +56,7 @@ Integrations work in three directions:
 | Zoho CRM, HubSpot, Pipedrive or Zendesk | [CRM and Sales](crm-and-sales) |
 | Auth0, Okta, Keycloak or Microsoft Entra ID, and you want entitlements in the sign-in token | [Identity Providers](identity-providers) |
 | An AI assistant such as Claude or Copilot | The [MCP server](netlicensing-mcp) |
+| A Laravel application that sells plans, or a WordPress plugin or theme with a PRO version | [Starter Kits and Plugins](starter-kits) |
 
 ## All integrations
 
@@ -111,6 +112,13 @@ Integrations work in three directions:
 | [Okta](okta) | Guide | A token inline hook adds a NetLicensing validation claim to the token |
 | [Keycloak](keycloak) | Guide | Your service writes the license status to a user attribute; a token mapper adds it to the tokens |
 | [Microsoft Entra ID](entra-id) | Guide | A custom claims provider adds a NetLicensing validation claim to the token |
+
+### Starter kits and plugins
+
+| Integration | Type | Notes |
+|-------------|------|-------|
+| [Laravel Boilerplate](laravel-membership-management) | Ready-made | Open-source Laravel 13 starter with optional membership plans and features checked in NetLicensing |
+| [PluginPass](wordpress-plugin-licensing) | Ready-made | WordPress plugin that activates, validates and sells licenses for your plugins and themes |
 
 ### Developers and AI agents
 

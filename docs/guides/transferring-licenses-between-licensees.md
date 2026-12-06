@@ -1,8 +1,8 @@
 ---
 layout: default
 title: Transferring licenses between licensees
-parent: Details on Usage
-nav_order: 99
+parent: Guides
+nav_order: 60
 description: "Move licenses from one licensee to another with the transfer API, for example to bind renewals bought in an external e-commerce system to an existing customer."
 permalink: transferring-licenses-between-licensees
 ---

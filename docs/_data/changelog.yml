@@ -14,6 +14,16 @@
 #   image: <IMAGE-PATH>; e.g. assets/images/changelog/netlicensing-pricing-table.gif
 #   url: <LEARN-MORE-URL>; e.g. https://netlicensing.io/wiki/signing-the-response
 
+- title: "New Starter Kits and Plugins Section: Laravel Membership Management and WordPress Licensing"
+  description: "Start from open-source projects in which NetLicensing is already wired in: a Laravel boilerplate with membership plans and features, and a WordPress plugin that licenses your own plugins and themes."
+  date: 2026-12-05
+  component: Integrations
+  features:
+    - added: "**Laravel membership management.** [A guide](laravel-membership-management) to the Labs64 Laravel Boilerplate: plans and features live in NetLicensing, and the application opens only what a user's plan includes, with buying, upgrades and renewals through the Shop"
+    - added: "**WordPress plugin and theme licensing.** [A guide](wordpress-plugin-licensing) to PluginPass, which activates and validates your plugins and themes on each site and sends customers to the Shop"
+    - added: "**One place for starter kits.** The new [Starter Kits and Plugins](starter-kits) section, also linked from [Integrations](integrations)"
+  url: https://netlicensing.io/wiki/starter-kits
+
 - title: "Docs Update: New Trust Page, Clearer GDPR Answers and More Integration Guides"
   description: "You can now find answers on data protection and security faster, and follow new guides to connect NetLicensing with your sign-in, CRM, support and automation tools. We also added a short path to your first license validation."
   date: 2026-12-03

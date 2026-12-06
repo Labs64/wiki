@@ -1,8 +1,8 @@
 ---
 layout: default
 title: How to plan licensing scheme for your product
-parent: Details on Usage
-nav_order: 10
+parent: Guides
+nav_order: 5
 description: "Step 1 of getting started: decide how to license your product, which features and modules to license separately, and which NetLicensing licensing models match your business model."
 permalink: planning
 image: assets/images/NetLicensing-GettingStarted.png

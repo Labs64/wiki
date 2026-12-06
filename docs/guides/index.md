@@ -1,12 +1,14 @@
 ---
 layout: default
 title: Guides
-nav_order: 20
+nav_order: 105
 has_children: true
 has_toc: false
 description: "Software licensing guides for developers and software vendors: licensing API architecture, offline validation, licensing model comparisons, build vs buy, license lifecycle, SaaS licensing and quick starts for Java, .NET, PHP, JavaScript and Python."
 permalink: guides
-last_modified_at: 2026-10-25
+redirect_from:
+  - /details-on-usage
+last_modified_at: 2026-12-06
 ---
 
 Guides
@@ -28,6 +30,12 @@ concept independently of any product first, then shows how to implement it with 
 - [Node-Locked vs Floating Licenses](node-locked-vs-floating-licenses)
 - [Subscription vs Perpetual Licensing](subscription-vs-perpetual-licensing)
 - [Usage-Based Software Licensing with Metering and Quotas](usage-based-licensing)
+
+## Planning and procedures
+
+- [Getting Started with NetLicensing: Add Licensing to Your Software](getting-started)
+- [How to plan licensing scheme for your product](planning)
+- [Transferring licenses between licensees](transferring-licenses-between-licensees)
 
 ## Evaluation
 
