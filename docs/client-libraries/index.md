@@ -1,11 +1,11 @@
 ---
 layout: default
-title: "Client Libraries and SDKs: Java, .NET, PHP, JavaScript, Python, Kotlin, C++"
+title: "Client Libraries and SDKs: Java, .NET, PHP, JavaScript, Python, Kotlin, C++, Rust"
 nav_title: "Client Libraries"
 nav_order: 100
-description: "Official open-source NetLicensing client libraries (SDKs) for Java, C#/.NET, PHP, JavaScript/Node.js, Python, Kotlin and C++, with package names, feature support and links to quick-start guides."
+description: "Official open-source NetLicensing client libraries (SDKs) for Java, C#/.NET, PHP, JavaScript/Node.js, Python, Kotlin, C++ and Rust (draft), with package names, feature support and links to quick-start guides."
 permalink: client-libraries
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-10
 redirect_from:
   - /sdk
   - /sdks
@@ -15,7 +15,7 @@ Client Libraries and SDKs
 =========================
 
 Labs64 maintains open-source client libraries (Apache License 2.0) that wrap the NetLicensing [REST API](restful-api)
-for Java, C#/.NET, PHP, JavaScript/Node.js, Python, Kotlin and C++. They handle authentication, request encoding and response
+for Java, C#/.NET, PHP, JavaScript/Node.js, Python, Kotlin and C++, with a Rust client in draft. They handle authentication, request encoding and response
 parsing, so validating a customer is a single method call. For other languages, such as Go or Ruby, call the
 REST API directly or generate a client from the [OpenAPI specification](restful-api#openapi-specification-and-api-test-center).
 
@@ -33,6 +33,7 @@ Contributions are welcome. Use each project's issue tracker for bugs and feature
 | Python | PyPI `netlicensing-client` | Yes (optional `xmldsig` extra) | Yes | [Python](python-software-licensing) |
 | Kotlin | Source on GitHub | | | |
 | C++ | Source on GitHub (CMake, libcurl) | | | |
+| Rust (draft) | Source on GitHub, not yet on crates.io | No | No | |
 
 "Signed responses" and "Offline validation file" refer to verifying [response signatures](signing-the-response) and
 evaluating [offline validation files](offline-license-validation) with your public key.
@@ -67,6 +68,10 @@ Clients
 ### C++
 
 - [NetLicensingClient-cpp](https://github.com/Labs64/NetLicensingClient-cpp){:target="_blank"}{:rel="noopener"} - C++ wrapper for NetLicensing RESTful API
+
+### Rust
+
+- [NetLicensingClient-rust](https://github.com/Labs64/NetLicensingClient-rust){:target="_blank"}{:rel="noopener"} - Rust wrapper for NetLicensing RESTful API, with a synchronous client built on reqwest and typed models. **Draft:** the implementation is still in progress and not yet published on crates.io, so its API may change. Requires Rust 1.85 or later
 
 ### Command-line
 
