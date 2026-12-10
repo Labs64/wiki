@@ -6,7 +6,7 @@ parent: Guides
 nav_order: 53
 description: "Add license validation to Node.js, Electron or browser applications with the NetLicensing JavaScript client (npm netlicensing-client): installation, API key authentication, validating a customer, floating sessions, TTL caching and security notes."
 permalink: javascript-software-licensing
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-10
 ---
 
 How to Implement Software Licensing in JavaScript and Node.js
@@ -87,7 +87,7 @@ Everything in a browser bundle is public, the API key included. Only ever put a 
 `ROLE_APIKEY_LICENSEE` there, and make the licensing decisions that really matter on your server.
 
 Electron and other desktop apps can be modified by the user too. Validate on your back end where you can. If you need
-signed responses, note that signature checking is currently built into the Java and C# clients, not this one (see
+signed responses, note that signature checking is currently built into the Java, C#, PHP, Python and Kotlin clients, not this one (see
 [response signing](signing-the-response)).
 
 On a Node.js server, read the API key from the environment or a secret store rather than hard-coding it.

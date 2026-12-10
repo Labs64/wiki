@@ -6,7 +6,7 @@ nav_order: 100
 description: "Enable signed validation responses: NetLicensing signs the response with your RSA private key and the client library verifies it with the embedded public key."
 permalink: faq-prevent-response-spoofing
 faq_category: Security
-last_modified_at: 2026-10-25
+last_modified_at: 2026-12-10
 ---
 
 {{ page.title }}
@@ -23,7 +23,7 @@ their own. Response signing catches that.
 
 You generate an RSA key pair (2048 bits or more) and create an API key with the private key attached. Your application
 ships with that API key and the public key. When it validates with XML responses, the
-[Java and C# client libraries](client-libraries) check the XML signature and throw an exception if it's missing or
+[Java, C#, PHP, Python and Kotlin client libraries](client-libraries#feature-support) check the XML signature and throw an exception if it's missing or
 doesn't match.
 
 Two things to watch: make sure nobody can swap the public key in your application for their own, and never ship the

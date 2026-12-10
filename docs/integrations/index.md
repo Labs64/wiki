@@ -6,7 +6,7 @@ has_toc: false
 nav_order: 97
 description: "Connect NetLicensing to billing platforms, cloud marketplaces, CRMs, identity providers, automation tools and AI agents: ready-made and tested guides."
 permalink: integrations
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-10
 ---
 
 {{ page.title }}
@@ -125,7 +125,7 @@ Integrations work in three directions:
 | Integration | Type | Notes |
 |-------------|------|-------|
 | [REST API](restful-api) | Ready-made | OpenAPI 3.1 specification and a live [API Test Center](https://netlicensing.io/NetLicensing-API/){:target="_blank"}{:rel="noopener"} |
-| [Client libraries](client-libraries) | Ready-made | Java, C#/.NET, PHP, JavaScript/Node.js, Kotlin, C++; other languages through the REST API |
+| [Client libraries](client-libraries) | Ready-made | Java, C#/.NET, PHP, JavaScript/Node.js, Python, Kotlin, C++, Rust; other languages through the REST API |
 | [MCP server](netlicensing-mcp) | Ready-made | Lets AI agents manage products, customers and licenses |
 
 ## Your system is not listed?

@@ -1,6 +1,6 @@
 ---
 layout: default
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-10
 title: "NetLicensing Overview: Licensing-as-a-Service for Software Vendors"
 nav_title: "NetLicensing Overview"
 nav_order: 10
@@ -36,7 +36,7 @@ licenses in the [Customer Portal](customer-portal). If you already have an onlin
 
 Customers without a steady internet connection are covered by cached validation results, signed offline validation
 files and the on-premises [NetLicensing Agent](netlicensing-agent); see [Offline License Validation](offline-license-validation).
-For developers there are official [client libraries](client-libraries) for Java, C#/.NET, PHP, JavaScript, Python, Kotlin and C++,
+For developers there are official [client libraries](client-libraries) for Java, C#/.NET, PHP, JavaScript, Python, Kotlin, C++ and Rust,
 an [OpenAPI specification](restful-api#openapi-specification-and-api-test-center), and the
 [NetLicensing MCP server](netlicensing-mcp) for AI agents.
 

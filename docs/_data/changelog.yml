@@ -14,6 +14,16 @@
 #   image: <IMAGE-PATH>; e.g. assets/images/changelog/netlicensing-pricing-table.gif
 #   url: <LEARN-MORE-URL>; e.g. https://netlicensing.io/wiki/signing-the-response
 
+- title: "Client Libraries: Rust Client on crates.io and a Clearer SDK Overview"
+  description: "Find the right way to connect faster: the Client Libraries page now starts with a guide to choosing between an SDK, the REST API, the Agent and no-code integrations, and compares install steps and features for every language."
+  date: 2026-12-10
+  component: Client Libraries, Docu
+  features:
+    - added: "**Rust client preview.** [NetLicensingClient-rust](client-libraries#rust) is published as `netlicensing` on [crates.io](https://crates.io/crates/netlicensing) (`cargo add netlicensing`); it is 0.x, so its API may still change"
+    - updated: "**Choose how to connect.** The [Client Libraries](client-libraries) page explains when to use a client library, the REST API or OpenAPI, the NetLicensing Agent, integrations, starter kits or the MCP server"
+    - updated: "**Feature support per language.** One table shows which clients verify [signed responses](signing-the-response) and evaluate offline validation files; PHP and Kotlin are now listed with both"
+  url: https://netlicensing.io/wiki/client-libraries
+
 - title: "New Python Client Library: netlicensing-client on PyPI"
   description: "Python vendors can now integrate NetLicensing with an official, open-source client library instead of hand-written REST calls. It has a synchronous and an asynchronous client, typed models and optional signature verification."
   date: 2026-12-07
