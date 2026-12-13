@@ -7,7 +7,7 @@ has_children: true
 has_toc: false
 description: "Connect NetLicensing to other apps without code: Zapier, Make, n8n and Azure Logic Apps react to licensing events and manage licenses; Slack posts alerts."
 permalink: automation-platforms
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-13
 ---
 
 {{ page.title }}
@@ -28,7 +28,7 @@ notification can post straight to [Slack](slack).
 |----------|--------------------------|--------------------------------|
 | [Zapier](zapier) | App with triggers and actions for licensees and products | *Webhooks by Zapier*: *Catch Hook* and *Custom Request* |
 | [Make](make) | None | *Custom webhook* and *HTTP* modules |
-| [n8n](n8n) | None; no dedicated node | *Webhook* and *HTTP Request* nodes |
+| [n8n](n8n) | Official community node with actions and a trigger | *Webhook* and *HTTP Request* nodes |
 | [Azure Logic Apps](azure-logic-apps) | None | *Request* trigger and *HTTP* action |
 | [Slack](slack) | None needed | A NetLicensing notification posts to a Slack incoming webhook; alerts only |
 

@@ -100,7 +100,7 @@ Integrations work in three directions:
 | [Webhook notifications](notifications) | Ready-made | Events: customer created, license created, payment transaction processed, warning level changed |
 | [Zapier](zapier) | Ready-made | NetLicensing app for customers and products; licenses and events through Webhooks by Zapier |
 | [Make](make) | Guide | Custom webhook and HTTP modules |
-| [n8n](n8n) | Guide | Webhook and HTTP Request nodes |
+| [n8n](n8n) | Community node | Official NetLicensing node for n8n |
 | [Azure Logic Apps](azure-logic-apps) | Guide | Request trigger and HTTP action |
 | [Slack](slack) | Ready-made | A notification posts to a Slack channel; no code needed |
 

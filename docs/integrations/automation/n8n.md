@@ -5,61 +5,115 @@ nav_title: n8n
 parent: Automation and Alerts
 grand_parent: Integrations
 nav_order: 20
-description: "Use n8n with NetLicensing: a Webhook node receives NetLicensing notifications, the HTTP Request node creates customers and licenses via the REST API."
+description: "The official NetLicensing node for n8n, maintained by Labs64: install @labs64/n8n-nodes-netlicensing, add the API key credential, validate licenses and react to events."
 permalink: n8n
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-13
 ---
 
 {{ page.title }}
 ================
 
-[n8n](https://n8n.io){:target="_blank"}{:rel="noopener nofollow"} is a workflow automation tool that you can use as a service or self-host. NetLicensing does not provide a dedicated n8n node. The generic **Webhook** and **HTTP Request** nodes cover both directions.
+[n8n](https://n8n.io){:target="_blank"}{:rel="noopener nofollow"} is a workflow automation tool that you can use as a service or self-host. Labs64 publishes and maintains the official NetLicensing node for it: [`@labs64/n8n-nodes-netlicensing`](https://www.npmjs.com/package/@labs64/n8n-nodes-netlicensing){:target="_blank"}{:rel="noopener nofollow"}, with the source on [GitHub](https://github.com/Labs64/n8n-nodes-netlicensing){:target="_blank"}{:rel="noopener"} under the MIT license.
 
-## React to NetLicensing events: Webhook node
+The package contains two nodes:
 
-The *Webhook* node starts a workflow when a request arrives. It supports the methods `DELETE`, `GET`, `HEAD`, `PATCH`, `POST` and `PUT`.
+| Node | What it does |
+|------|--------------|
+| **NetLicensing** | Validates licensees and manages products, product modules, license templates, licensees, licenses, bundles, tokens, transactions, notifications and payment methods. AI agents in n8n can use it as a tool. |
+| **NetLicensing Trigger** | Starts a workflow when a licensee or license is created, a payment is processed or a warning level changes. |
 
-1. Add a *Webhook* node with the method `POST`. n8n shows a *Test URL* and a *Production URL*: the production webhook is registered when you publish the workflow.
-2. In the Management Console, open *Settings / Notifications* and [create a notification](notifications#creating-a-new-notification) of type `WEBHOOK`. Use the *Production URL* as the endpoint, and select the events you need. NetLicensing requires an HTTPS endpoint with a public certificate, so your n8n instance must be reachable that way.
-3. Continue the workflow after the *Webhook* node. The event name is in the payload at `entities.Event[0].name`: `LICENSEE_CREATED`, `LICENSE_CREATED`, `PAYMENT_TRANSACTION_PROCESSED` or `WARNING_LEVEL_CHANGED`. See [Notifications](notifications#payload-structure) for each payload.
+## Install
 
-Notes on the *Webhook* node:
+In n8n, open **Settings > Community Nodes > Install** and enter:
 
-- **Respond quickly.** The option *Respond: Immediately* returns the response code and the message "Workflow got started" at once; *When Last Node Finishes* returns the data of the last node. Use the first so NetLicensing gets its answer without waiting for the workflow.
-- **Protect the URL.** By default the node uses a randomly generated path. The node supports Basic auth, Header auth, JWT auth and n8n User Auth, but the notification settings in NetLicensing have no field for authentication headers (a notification has a name, number, events, type, endpoint and payload). Keep the random path secret, and check the event data in the workflow before you act on it.
-- **Size.** The maximum payload is 16 MB, far above a notification.
+```
+@labs64/n8n-nodes-netlicensing
+```
 
-## Act in NetLicensing: HTTP Request node
+Installing a package by name needs a self-hosted n8n; see [n8n's installation guide](https://docs.n8n.io/integrations/community-nodes/installation/){:target="_blank"}{:rel="noopener nofollow"}. n8n Cloud offers only community nodes that n8n has verified. If you can't find this node there, use the [generic nodes](#without-the-netlicensing-node).
 
-The *HTTP Request* node calls any [REST API](restful-api) endpoint. Create a credential of the type *Basic Auth* with the user name `apiKey` and your [API key](security#api-key-identification) as the password (n8n lists Basic auth and Header auth among its generic credential types).
+## Create the credential
 
-Create a license:
+1. In the Management Console, open *Settings / API Access* and create an [API key](security#api-key-identification).
+2. In n8n, create a **NetLicensing API** credential, enter the key in **API Key** and click **Test**.
 
-| Setting | Value |
-|---------|-------|
-| Method | `POST` |
-| URL | `https://go.netlicensing.io/core/v2/rest/license` |
-| Authentication | *Generic credential type*, *Basic Auth* |
-| Send Body | On, content type *Form URLencoded* |
-| Body parameters | `licenseeNumber`, `licenseTemplateNumber` |
-| Header | `Accept: application/json` |
+Leave **Base URL** as it is, unless you use a dedicated, Enterprise or Agent endpoint.
 
-The same node creates a customer ([`POST /licensee`](licensee-services#create-licensee) with `productNumber`) and deactivates a license (`POST /license/{licenseNumber}` with `active=false`, see [License Services](license-services#update-license)). The API expects form-encoded bodies, which is why *Form URLencoded* is the content type to choose.
+Give each workflow the lowest role that covers it:
 
-## Example: tell your team when a warning level changes
+| Role | Enough for |
+|------|------------|
+| `ROLE_APIKEY_LICENSEE` | validation, license transfer and shop links |
+| `ROLE_APIKEY_ANALYTICS` | also reading products, licensees, licenses and other entities |
+| `ROLE_APIKEY_OPERATION` | also changing licensees and licenses |
+| `ROLE_APIKEY_MAINTENANCE` | also changing products, modules and templates |
+| `ROLE_APIKEY_ADMIN` | everything, including notifications: required by **NetLicensing Trigger** |
 
-1. *Webhook* node, with a NetLicensing notification on `WARNING_LEVEL_CHANGED`.
-2. Any n8n node that sends a message, such as *Send Email*, using the customer `name` and `number` from the payload.
+## Check a license
 
-## Example: create a license when a payment succeeds elsewhere
+1. Add the **NetLicensing** node to a workflow.
+2. Set **Resource** to `Licensee` and **Operation** to `Validate`.
+3. Enter your customer's number in **Licensee Number**. To have unknown customers created, add **Options > Product Name or ID**.
 
-1. A trigger node for the payment platform.
-2. *HTTP Request*: create the licensee.
-3. *HTTP Request*: create the license for that licensee.
+The node returns one entry per product module:
 
-Platforms differ in how they sign their webhooks. Check the platform's method in the [billing platform guides](billing-platforms) before you rely on an unsigned receiver.
+```json
+{
+  "validations": {
+    "M001": { "productModuleNumber": "M001", "valid": true }
+  },
+  "ttl": "2026-12-13T00:00:00.000Z"
+}
+```
 
-## Example: the calls
+Route on {% raw %}`{{ $json.validations.M001.valid }}`{% endraw %} with an **IF** node. Which other fields a module returns depends on its [licensing model](licensing-models). Floating, Node-Locked and Pay-per-Use also need input, which you add under **Module Parameters**.
+
+## React to NetLicensing events
+
+1. Add the **NetLicensing Trigger** node, select a credential with the Admin role and choose the **Events**.
+2. Activate the workflow. The node registers the webhook in NetLicensing for you, and deactivating the workflow removes it.
+
+NetLicensing calls only HTTPS addresses with a public certificate. If n8n runs locally or behind a proxy, set its `WEBHOOK_URL` to the public address.
+
+The node outputs the event name in `event` and the [notification payload](notifications#payload-structure) in `body`, for example {% raw %}`{{ $json.body.entities.License[0].licensee }}`{% endraw %}. A notification may arrive twice or not at all, so make steps that create or charge something safe to repeat.
+
+The webhook address carries a secret that the node generates, so don't register the notification by hand.
+
+## Common tasks
+
+| To | Resource and operation |
+|----|------------------------|
+| sell a license after a payment | License > Create |
+| let a customer buy or renew | Token > Create, type `Shop`; send the returned `shopURL` |
+| block a customer | Licensee > Deactivate |
+| revoke one license | License > Deactivate |
+| give access back | Licensee or License > Activate |
+| list a customer's licenses | License > Get Many, filtered by licensee |
+
+To make **License > Create** safe to repeat, set **Number** to an ID from your source, such as the payment ID: a second attempt fails instead of creating another license.
+
+## Example workflows
+
+Six importable workflows lead from an empty account to a working license flow. Download a file, then choose **Import from File** in n8n. They use [data tables](https://docs.n8n.io/data/data-tables/){:target="_blank"}{:rel="noopener nofollow"} and create real entities in your account, prefixed `nlic_`. Run 01, 02 and 03 in that order first.
+
+| Workflow | What it shows |
+|----------|---------------|
+| [01 Set up a demo shop](https://github.com/Labs64/n8n-nodes-netlicensing/blob/master/examples/01_setup_demo_shop.json){:target="_blank"}{:rel="noopener"} | Creates a product, a module and a license template |
+| [02 Sell a license](https://github.com/Labs64/n8n-nodes-netlicensing/blob/master/examples/02_sell_a_license.json){:target="_blank"}{:rel="noopener"} | An order form creates the customer and gives them a license |
+| [03 Check a license](https://github.com/Labs64/n8n-nodes-netlicensing/blob/master/examples/03_check_a_license.json){:target="_blank"}{:rel="noopener"} | Asks whether a customer may use the product |
+| [04 Block after a refund](https://github.com/Labs64/n8n-nodes-netlicensing/blob/master/examples/04_block_after_refund.json){:target="_blank"}{:rel="noopener"} | Takes access away and gives it back |
+| [05 Remind before expiry](https://github.com/Labs64/n8n-nodes-netlicensing/blob/master/examples/05_remind_before_expiry.json){:target="_blank"}{:rel="noopener"} | A daily run that prepares renewal reminders |
+| [06 React to events](https://github.com/Labs64/n8n-nodes-netlicensing/blob/master/examples/06_react_to_events.json){:target="_blank"}{:rel="noopener"} | Starts on a new licensee or license; needs a public HTTPS address |
+
+The forms in 02 to 04 also need an n8n *Basic Auth* credential. The [README](https://github.com/Labs64/n8n-nodes-netlicensing#examples){:target="_blank"}{:rel="noopener"} has the full setup.
+
+## Without the NetLicensing node
+
+Where you can't install community nodes, the generic **Webhook** and **HTTP Request** nodes cover both directions.
+
+**Receive events.** Add a *Webhook* node with the method `POST`, then [create a notification](notifications#creating-a-new-notification) of type `WEBHOOK` that points to its *Production URL*. Set *Respond: Immediately*. NetLicensing notifications can't send authentication headers, so keep the random path secret and check the event data before you act on it. The event name is at `body.entities.Event[0].name`.
+
+**Call the API.** In an *HTTP Request* node, use *Generic credential type*, *Basic Auth*, with the user name `apiKey` and your API key as the password. Send `POST` bodies as *Form URLencoded* and add the header `Accept: application/json`. See the [REST API](restful-api) for every operation.
 
 <a href="assets/images/integrations/n8n-flow.svg" class="imagelink" data-lightbox="n8n-flow" data-title="NetLicensing notification to an automation tool" data-alt="NetLicensing posts a notification to a webhook trigger; the automation tool filters and maps it, then calls another app or the NetLicensing API.">
   <img alt="NetLicensing posts a notification to a webhook trigger; the automation tool filters and maps it, then calls another app or the NetLicensing API." src="assets/images/integrations/n8n-flow.svg" width="100%" />
@@ -76,7 +130,7 @@ Platforms differ in how they sign their webhooks. Check the platform's method in
 </details>
 <!-- /diagram-text:n8n-flow -->
 
-### 1. Test the Webhook node
+To try the *Webhook* node, send a sample event to its *Test URL*:
 
 ```bash
 curl --request POST "https://n8n.example.com/webhook/<path>" \
@@ -91,11 +145,7 @@ curl --request POST "https://n8n.example.com/webhook/<path>" \
   }'
 ```
 
-Use the *Test URL* that n8n shows while you build the workflow, and the *Production URL* (`/webhook/<path>`) in the NetLicensing notification.
-
-### 2. The call behind the HTTP Request node
-
-The node settings above send this request; with the event from step 1, `licenseeNumber` comes from `{% raw %}{{ $json.body.entities.License[0].licensee }}{% endraw %}` or from your own data:
+The same license call that an *HTTP Request* node sends:
 
 ```bash
 curl --user "apiKey:$NETLICENSING_API_KEY" --header "Accept: application/json" \
@@ -105,5 +155,6 @@ curl --user "apiKey:$NETLICENSING_API_KEY" --header "Accept: application/json" \
 
 ## Sources
 
+- [n8n: Install community nodes](https://docs.n8n.io/integrations/community-nodes/installation/){:target="_blank"}{:rel="noopener nofollow"}
 - [n8n: Webhook node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/){:target="_blank"}{:rel="noopener nofollow"}
 - [n8n: HTTP Request node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/){:target="_blank"}{:rel="noopener nofollow"}
