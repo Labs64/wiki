@@ -28,7 +28,7 @@ Integrations work in three directions:
 <summary style="display: list-item; cursor: pointer; margin-bottom: 0.5rem;">Text version of this diagram <span style="opacity: 0.7">(click to expand)</span></summary>
 <ol>
 <li>Sell: a shop, billing platform or cloud marketplace sends a webhook to your receiver, which creates, extends or deactivates licenses in NetLicensing.</li>
-<li>Notify: NetLicensing sends webhook notifications to CRM, Slack, Zapier, n8n and Logic Apps.</li>
+<li>Notify: NetLicensing sends webhook notifications to CRM, Slack, Zapier, n8n, Make and other automation platforms.</li>
 <li>Build: your product, back office, identity provider or AI agent calls NetLicensing through the REST API, client libraries or the MCP server.</li>
 </ol>
 </details>
@@ -51,7 +51,7 @@ Integrations work in three directions:
 | An online store on Shopify, WooCommerce or Shopware | Your store's guide under [Billing and Commerce Platforms](billing-platforms#platforms) |
 | A listing on AWS Marketplace, Microsoft Marketplace or Google Cloud Marketplace | [Cloud Marketplaces](cloud-marketplaces) |
 | Billing in your own system | [Create licenses from your back end](faq-create-license-programmatically) |
-| Zapier, Make, n8n or Azure Logic Apps | [Automation and Alerts](automation-platforms) |
+| Zapier, Make, n8n, Activepieces, Pipedream, Power Automate, Azure Logic Apps or Node-RED | [Automation and Alerts](automation-platforms) |
 | A team that wants Slack alerts for new customers, licenses and payments | [Slack](slack); no code needed |
 | Zoho CRM, HubSpot, Pipedrive or Zendesk | [CRM and Sales](crm-and-sales) |
 | Auth0, Okta, Keycloak or Microsoft Entra ID, and you want entitlements in the sign-in token | [Identity Providers](identity-providers) |
@@ -98,10 +98,14 @@ Integrations work in three directions:
 | Integration | Type | Notes |
 |-------------|------|-------|
 | [Webhook notifications](notifications) | Ready-made | Events: customer created, license created, payment transaction processed, warning level changed |
-| [Zapier](zapier) | Ready-made | NetLicensing app for customers and products; licenses and events through Webhooks by Zapier |
+| [Zapier](zapier) | Ready-made | NetLicensing app with webhook triggers and actions for customers, licenses and products |
 | [Make](make) | Guide | Custom webhook and HTTP modules |
 | [n8n](n8n) | Community node | Official NetLicensing node for n8n |
 | [Azure Logic Apps](azure-logic-apps) | Guide | Request trigger and HTTP action |
+| [Activepieces](activepieces) | Guide | Webhook trigger and HTTP piece |
+| [Pipedream](pipedream) | Guide | HTTP endpoint source and code steps |
+| [Microsoft Power Automate](power-automate) | Guide | HTTP request trigger and HTTP action |
+| [Node-RED](node-red) | Guide | HTTP In and HTTP Request nodes, for embedded and IoT setups |
 | [Slack](slack) | Ready-made | A notification posts to a Slack channel; no code needed |
 
 ### Identity providers
