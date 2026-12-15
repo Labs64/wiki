@@ -174,30 +174,33 @@ We ran this receiver against the live NetLicensing API with a test customer: the
 ### 3. The NetLicensing calls it makes
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # Company becomes a customer: the HubSpot company id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=hs-company-456&name=Acme%20Ltd" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=hs-company-456&name=Acme%20Ltd" \
   $NLIC/licensee
 
 # One license per company and plan
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=hs-license-456-EUJK1BXQ52&licenseeNumber=hs-company-456&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=hs-license-456-YOUR_LICENSE_TEMPLATE_NUMBER&licenseeNumber=hs-company-456&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # The relationship ends
 curl --user $AUTH --header "Accept: application/json" \
   --data "active=false" \
-  $NLIC/license/hs-license-456-EUJK1BXQ52
+  $NLIC/license/hs-license-456-YOUR_LICENSE_TEMPLATE_NUMBER
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`, which is why a repeated webhook is harmless.
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`, which is why a repeated webhook is harmless.
 
 ### 4. NetLicensing to HubSpot: write the status back
 
 ```bash
+export NETLICENSING_LICENSEE_KEY="YOUR_NETLICENSING_LICENSEE_KEY"
+export HUBSPOT_SERVICE_KEY="YOUR_HUBSPOT_SERVICE_KEY"
 # Validate without changing anything
 curl --user "apiKey:$NETLICENSING_LICENSEE_KEY" --header "Accept: application/json" \
   --data "dryRun=true" \

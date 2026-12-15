@@ -100,6 +100,7 @@ Verify with PayPal's `verify-webhook-signature` endpoint (step 3), or verify the
 ### 3. Your receiver calls PayPal
 
 ```bash
+export PAYPAL_ACCESS_TOKEN="YOUR_PAYPAL_ACCESS_TOKEN"
 # Live: https://api-m.paypal.com   Sandbox: https://api-m.sandbox.paypal.com
 curl --request POST https://api-m.paypal.com/v1/notifications/verify-webhook-signature \
   --header "Authorization: Bearer $PAYPAL_ACCESS_TOKEN" \
@@ -121,17 +122,18 @@ The request fields and the `SUCCESS`/`FAILURE` result come from PayPal's publish
 ### 4. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # BILLING.SUBSCRIPTION.ACTIVATED: the PayPal payer id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=QYR5Z8XDVJNXQ&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=QYR5Z8XDVJNXQ&name=Jane%20Doe" \
   $NLIC/licensee
 
 # PAYMENT.SALE.COMPLETED: one license per payment, numbered with the sale id
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=80021663DE681814L&licenseeNumber=QYR5Z8XDVJNXQ&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=80021663DE681814L&licenseeNumber=QYR5Z8XDVJNXQ&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # PAYMENT.SALE.REFUNDED: deactivate the license of that sale
@@ -140,7 +142,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/80021663DE681814L
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

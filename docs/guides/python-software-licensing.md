@@ -36,10 +36,18 @@ Use an API key with the role `ROLE_APIKEY_LICENSEE` in applications you ship to 
 `AsyncNetLicensingClient`, has the same methods as coroutines:
 
 ```python
+import asyncio
+
 from netlicensing import AsyncNetLicensingClient
 
-async with AsyncNetLicensingClient(api_key="YOUR_API_KEY") as client:
-    result = await client.validate("CUSTOMER-123", {"productNumber": "YOUR_PRODUCT_NUMBER"})
+
+async def main():
+    async with AsyncNetLicensingClient(api_key="YOUR_API_KEY") as client:
+        result = await client.validate("CUSTOMER-123", {"productNumber": "YOUR_PRODUCT_NUMBER"})
+        print(result)
+
+
+asyncio.run(main())
 ```
 
 The same client also manages products, modules, licensees, licenses, tokens, bundles and transactions, for example in

@@ -123,17 +123,18 @@ These are the calls we ran against the live API (with the public demo account in
 template numbers with your own.
 
 ```bash
+export API_KEY="YOUR_API_KEY"
 BASE=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$API_KEY"
 
 # New customer: the platform's customer id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=cus_NeZwdNtLEOXuvB&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=cus_NeZwdNtLEOXuvB&name=Jane%20Doe" \
   $BASE/licensee
 
 # Paid invoice: one license per payment, numbered with the invoice id
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=in_1QaBcD&licenseeNumber=cus_NeZwdNtLEOXuvB&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=in_1QaBcD&licenseeNumber=cus_NeZwdNtLEOXuvB&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $BASE/license
 # The same webhook again returns HTTP 400 with DuplicateEntityException: answer 2xx and stop
 

@@ -79,6 +79,7 @@ Okta's own example reads the user from `data.identity.claims["preferred_username
 ### 2. Your service validates the user in NetLicensing
 
 ```bash
+export NETLICENSING_LICENSEE_KEY="YOUR_NETLICENSING_LICENSEE_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 curl --user "apiKey:$NETLICENSING_LICENSEE_KEY" --header "Accept: application/json" --request POST \
   $NLIC/licensee/jane%40example.com/validate
@@ -103,6 +104,7 @@ The command format follows Okta's token inline hook guide, which adds a claim to
 
 ## Sources
 
+- [Okta: token inline hook guide (Node.js)](https://developer.okta.com/docs/guides/token-inline-hook/nodejs/main/){:target="_blank"}{:rel="noopener nofollow"}
 - [Okta: inline hooks](https://developer.okta.com/docs/concepts/inline-hooks/){:target="_blank"}{:rel="noopener nofollow"}
 - [Okta: create a token inline hook (API)](https://developer.okta.com/docs/api/openapi/okta-management/management/tags/inlinehook/webhooks/createtokeninlinehook){:target="_blank"}{:rel="noopener nofollow"}
 

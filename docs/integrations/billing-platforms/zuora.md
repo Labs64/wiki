@@ -105,17 +105,18 @@ You design both the body (with merge fields) and the HMAC settings in the callou
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # New subscription: the Zuora account number becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=A00000123&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=A00000123&name=Jane%20Doe" \
   $NLIC/licensee
 
 # New subscription or renewal amendment: one license per term
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=A-S00000456-T2&licenseeNumber=A00000123&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=A-S00000456-T2&licenseeNumber=A00000123&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # Cancellation amendment
@@ -124,7 +125,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/A-S00000456-T2
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

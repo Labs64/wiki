@@ -122,17 +122,18 @@ This follows 2Checkout's *Calculate the IPN HASH signature* page and its PHP sam
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # IPN COMPLETE: your EXTERNAL_CUSTOMER_REFERENCE becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=CUST-1001&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=CUST-1001&name=Jane%20Doe" \
   $NLIC/licensee
 
 # One license per order line, numbered with REFNO and the product
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=12345678-1&licenseeNumber=CUST-1001&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=12345678-1&licenseeNumber=CUST-1001&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # IPN REFUND or CHARGEBACK_OPEN
@@ -141,7 +142,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/12345678-1
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 
@@ -149,6 +150,7 @@ curl --user $AUTH --header "Accept: application/json" \
 - [2Checkout: IPN parameters](https://docs.2checkout.com/2checkout-apis/2checkout-apis/webhooks/instant-payment-notification-ipn/ipn-parameters.md){:target="_blank"}{:rel="noopener nofollow"}
 - [2Checkout: calculate the IPN hash signature](https://docs.2checkout.com/2checkout-apis/2checkout-apis/webhooks/instant-payment-notification-ipn/calculate-the-ipn-hash-signature.md){:target="_blank"}{:rel="noopener nofollow"}
 - [2Checkout: IPN post failure recovery](https://docs.2checkout.com/2checkout-apis/2checkout-apis/webhooks/instant-payment-notification-ipn/ipn-post-failure-recovery-process.md){:target="_blank"}{:rel="noopener nofollow"}
+- [2Checkout: LCN parameters](https://docs.2checkout.com/2checkout-apis/2checkout-apis/webhooks/license-change-notification-lcn/lcn-parameters.md){:target="_blank"}{:rel="noopener nofollow"}
 - [2Checkout: LCN triggers](https://docs.2checkout.com/2checkout-apis/2checkout-apis/webhooks/license-change-notification-lcn/lcn-triggers.md){:target="_blank"}{:rel="noopener nofollow"}
 - [2Checkout: LCN read receipt](https://docs.2checkout.com/2checkout-apis/2checkout-apis/webhooks/license-change-notification-lcn/lcn-read-receipt-response-for-2checkout.md){:target="_blank"}{:rel="noopener nofollow"}
 

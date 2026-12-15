@@ -102,17 +102,18 @@ The key is the shop secret your app received at registration. This matches the c
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # checkout.customer.register or the first paid order: your customer number becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=SW-10001&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=SW-10001&name=Jane%20Doe" \
   $NLIC/licensee
 
 # Payment state paid: one license per order line
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=SW-ORDER-10045-1&licenseeNumber=SW-10001&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=SW-ORDER-10045-1&licenseeNumber=SW-10001&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # Order state cancelled
@@ -121,11 +122,12 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/SW-ORDER-10045-1
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 
-- [Shopware: Flow Builder](https://docs.shopware.com/en/shopware-6-en/settings/flow-builder){:target="_blank"}{:rel="noopener nofollow"}
+- [Shopware: Flow Builder](https://docs.shopware.com/en/shopware-6-en/settings/Flow-Builder){:target="_blank"}{:rel="noopener nofollow"}
+- [Shopware: app PHP SDK, `RequestVerifier`](https://github.com/shopware/app-php-sdk/blob/main/src/Authentication/RequestVerifier.php){:target="_blank"}{:rel="noopener nofollow"}
 - [Shopware: webhooks (apps)](https://developer.shopware.com/docs/guides/plugins/apps/lifecycle/webhook.html){:target="_blank"}{:rel="noopener nofollow"}
 - [Shopware: webhook events reference](https://developer.shopware.com/docs/resources/references/app-reference/webhook-events-reference.html){:target="_blank"}{:rel="noopener nofollow"}
 - [Shopware: app signature verification](https://developer.shopware.com/docs/guides/plugins/apps/lifecycle/app-signature-verification.html){:target="_blank"}{:rel="noopener nofollow"}

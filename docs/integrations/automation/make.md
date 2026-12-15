@@ -111,8 +111,9 @@ Use the URL that the *Custom webhook* module shows. Make answers `200` with `Acc
 The module settings above send this request; `licenseeNumber` comes from the license in the event (`licensee` in the payload) or from your own data:
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 curl --user "apiKey:$NETLICENSING_API_KEY" --header "Accept: application/json" \
-  --data "number=pay-98765&licenseeNumber=IKWUYQ9GR&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=pay-98765&licenseeNumber=YOUR_LICENSEE_NUMBER&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   https://go.netlicensing.io/core/v2/rest/license
 ```
 

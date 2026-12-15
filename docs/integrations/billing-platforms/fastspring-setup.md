@@ -108,9 +108,9 @@ Copy `fastspring_netlicensing.py` and `fastspring_backfill.py` from the [Receive
 server, next to `products.json`. Create an environment file, for example `/etc/fastspring-netlicensing.env`:
 
 ```bash
-NETLICENSING_API_KEY=<API key from step 2>
+NETLICENSING_API_KEY=YOUR_API_KEY            # the key from step 2
 NETLICENSING_PRODUCT=FS-APP
-FASTSPRING_WEBHOOK_SECRET=<a long random string; you enter the same value in FastSpring in step 5>
+FASTSPRING_WEBHOOK_SECRET=YOUR_LONG_RANDOM_STRING   # you enter the same value in FastSpring in step 5
 PRODUCT_MAP=/opt/fastspring-netlicensing/products.json
 ACCEPT_TEST_EVENTS=true
 LISTEN_ADDRESS=127.0.0.1
@@ -184,7 +184,7 @@ licensees afterwards, so that test data does not mix with live customers.
    example every hour with cron:
 
    ```bash
-   0 * * * * set -a; . /etc/fastspring-netlicensing.env; FASTSPRING_API_USER=<user>; FASTSPRING_API_PASSWORD=<password>; set +a; python3 /opt/fastspring-netlicensing/fastspring_backfill.py >> /var/log/fastspring-backfill.log 2>&1
+   0 * * * * set -a; . /etc/fastspring-netlicensing.env; FASTSPRING_API_USER=YOUR_FASTSPRING_API_USER; FASTSPRING_API_PASSWORD=YOUR_FASTSPRING_API_PASSWORD; set +a; python3 /opt/fastspring-netlicensing/fastspring_backfill.py >> /var/log/fastspring-backfill.log 2>&1
    ```
 
    FastSpring limits its API to 250 calls per IP per minute; the script makes two calls per missed event.
@@ -195,6 +195,7 @@ licensees afterwards, so that test data does not mix with live customers.
 Your application asks the customer for the email address used at checkout and validates it:
 
 ```bash
+export NETLICENSING_VALIDATION_KEY="YOUR_NETLICENSING_VALIDATION_KEY"
 curl --user "apiKey:$NETLICENSING_VALIDATION_KEY" --header "Accept: application/json" --request POST \
   https://go.netlicensing.io/core/v2/rest/licensee/jane.doe%40company.com/validate
 ```

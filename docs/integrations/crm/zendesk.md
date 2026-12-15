@@ -179,6 +179,7 @@ We ran this code with stand-ins for the two HTTP services, using a real NetLicen
 ### 3. The NetLicensing call
 
 ```bash
+export NETLICENSING_LICENSEE_KEY="YOUR_NETLICENSING_LICENSEE_KEY"
 curl --user "apiKey:$NETLICENSING_LICENSEE_KEY" --header "Accept: application/json" \
   --data "dryRun=true" \
   https://go.netlicensing.io/core/v2/rest/licensee/acme/validate
@@ -189,6 +190,7 @@ The response has one `ProductModuleValidation` item per product module with a `v
 ### 4. The Zendesk call
 
 ```bash
+export ZENDESK_OAUTH_TOKEN="YOUR_ZENDESK_OAUTH_TOKEN"
 curl --request PUT "https://example.zendesk.com/api/v2/tickets/42" \
   --header "Authorization: Bearer $ZENDESK_OAUTH_TOKEN" \
   --header "Content-Type: application/json" \
@@ -198,6 +200,7 @@ curl --request PUT "https://example.zendesk.com/api/v2/tickets/42" \
 ### 5. Update the organization
 
 ```bash
+export ZENDESK_OAUTH_TOKEN="YOUR_ZENDESK_OAUTH_TOKEN"
 # Find the organization by the external id you set to the licensee number
 curl "https://example.zendesk.com/api/v2/organizations/search?external_id=acme" \
   --header "Authorization: Bearer $ZENDESK_OAUTH_TOKEN"

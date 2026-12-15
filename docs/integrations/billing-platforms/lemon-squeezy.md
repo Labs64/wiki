@@ -105,17 +105,18 @@ Verify the **raw** request body exactly as received, before any JSON or form par
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # subscription_created or order_created: the customer id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=ls-98765&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=ls-98765&name=Jane%20Doe" \
   $NLIC/licensee
 
 # subscription_payment_success: one license per paid subscription invoice
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=ls-inv-123456&licenseeNumber=ls-98765&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=ls-inv-123456&licenseeNumber=ls-98765&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # order_refunded or subscription_payment_refunded
@@ -124,7 +125,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/ls-inv-123456
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

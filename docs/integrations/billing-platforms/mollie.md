@@ -83,6 +83,7 @@ There is nothing to verify in the request itself: it carries only an id. Fetch t
 ### 3. Your receiver calls Mollie
 
 ```bash
+export MOLLIE_API_KEY="YOUR_MOLLIE_API_KEY"
 curl https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo \
   --header "Authorization: Bearer $MOLLIE_API_KEY"
 # -> the payment with its status, amount and, for subscription payments, subscriptionId
@@ -91,17 +92,18 @@ curl https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo \
 ### 4. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # First paid payment: your Mollie customer id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=cst_8wmqcHMN4U&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=cst_8wmqcHMN4U&name=Jane%20Doe" \
   $NLIC/licensee
 
 # Payment status paid: one license per payment
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=tr_5B8cwPMGnU6qLbRvo7qEZo&licenseeNumber=cst_8wmqcHMN4U&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=tr_5B8cwPMGnU6qLbRvo7qEZo&licenseeNumber=cst_8wmqcHMN4U&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # Refund or chargeback
@@ -110,7 +112,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/tr_5B8cwPMGnU6qLbRvo7qEZo
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

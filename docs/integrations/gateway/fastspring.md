@@ -272,6 +272,8 @@ I4F6HUDGM
 ### 4. Read the Gateway log
 
 ```bash
+export NETLICENSING_USER="YOUR_NETLICENSING_USER"
+export NETLICENSING_PASSWORD="YOUR_NETLICENSING_PASSWORD"
 curl --user "$NETLICENSING_USER:$NETLICENSING_PASSWORD" \
   "https://gateway.netlicensing.io/fastspring/log/PSUBS-DEMO?reference=ABC123456-7891-01112"
 ```

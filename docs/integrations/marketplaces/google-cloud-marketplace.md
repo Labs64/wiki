@@ -93,6 +93,9 @@ The message arrives through your own Pub/Sub subscription, so the check is Googl
 ### 3. Your receiver calls Google Cloud
 
 ```bash
+export PARTNER_ID="YOUR_PARTNER_ID"
+export ENTITLEMENT_ID="YOUR_ENTITLEMENT_ID"
+export ACCOUNT_ID="YOUR_ACCOUNT_ID"
 API=https://cloudcommerceprocurement.googleapis.com/v1/providers/$PARTNER_ID
 TOKEN=$(gcloud auth print-access-token)   # a service account with access to the Procurement API
 
@@ -112,17 +115,18 @@ curl --request POST "$API/accounts/$ACCOUNT_ID:approve" \
 ### 4. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # ACCOUNT_ACTIVE: the account id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=E-1234-5678&name=Buyer%20E-1234-5678" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=E-1234-5678&name=Buyer%20E-1234-5678" \
   $NLIC/licensee
 
 # ENTITLEMENT_ACTIVE: one license per entitlement, from a template without an end date
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=ent-9a8b7c&licenseeNumber=E-1234-5678&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=ent-9a8b7c&licenseeNumber=E-1234-5678&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # ENTITLEMENT_CANCELLED
@@ -131,7 +135,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/ent-9a8b7c
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

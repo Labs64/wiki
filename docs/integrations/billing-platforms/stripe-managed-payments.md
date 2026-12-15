@@ -31,6 +31,7 @@ creates them in NetLicensing. The NetLicensing calls are the same as in the [Str
 ## Create a Checkout Session
 
 ```bash
+export STRIPE_SECRET_KEY="YOUR_STRIPE_SECRET_KEY"
 curl https://api.stripe.com/v1/checkout/sessions -u "$STRIPE_SECRET_KEY:" \
   -H "Stripe-Version: 2025-03-31.basil" \
   -d "managed_payments[enabled]=true" \
@@ -76,6 +77,7 @@ validate the licensee and check the result. Sandbox mode sends no automatic rece
 -   [Stripe: Managed Payments set-up](https://docs.stripe.com/payments/managed-payments/set-up){:target="_blank"}{:rel="noopener nofollow"}
 -   [Stripe: how Managed Payments works](https://docs.stripe.com/payments/managed-payments/how-it-works){:target="_blank"}{:rel="noopener nofollow"}
 -   [Stripe: Payment Links with Managed Payments](https://docs.stripe.com/payments/managed-payments/use-payment-links){:target="_blank"}{:rel="noopener nofollow"}
+-   [Stripe: event types](https://docs.stripe.com/api/events/types){:target="_blank"}{:rel="noopener nofollow"}
 
 ---
 

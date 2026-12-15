@@ -44,7 +44,7 @@ Choose **JSON** for the endpoint: only JSON notifications are signed (XML notifi
 
 ## Retries and duplicates
 
-Answer with `2xx` within 5 seconds; redirects are not followed. Recurly makes up to 10 attempts, with the interval `10 + x * 2^(x + 5)` seconds, and keeps notifications for 15 days. The header `recurly-notification-id` stays the same across retries, so use it to deduplicate. Expect duplicates and out-of-order delivery.
+Answer with `2xx`. If Recurly gets an error response it retries, up to 10 attempts, with the interval `10 + x * 2^(x + 5)` seconds, and keeps notifications for 15 days. Recurly's pages do not describe a delivery id or the delivery order, so make your steps safe to repeat and use the NetLicensing numbers as the guard.
 
 ## Match the customer and the plan
 
@@ -109,17 +109,18 @@ Verify the **raw** request body exactly as received, before any JSON or form par
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # New account: the Recurly account code becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=acct_1001&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=acct_1001&name=Jane%20Doe" \
   $NLIC/licensee
 
 # created or renewed: one license per period, <subscription uuid>-<period>
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=63ab531e1d5b1d47eaf1ef44eeb853c3-2026-11&licenseeNumber=acct_1001&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=63ab531e1d5b1d47eaf1ef44eeb853c3-2026-11&licenseeNumber=acct_1001&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # expired, or refunded
@@ -128,7 +129,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/63ab531e1d5b1d47eaf1ef44eeb853c3-2026-11
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

@@ -102,6 +102,7 @@ Content-Type: application/json
 ### 2. Your service validates the customer
 
 ```bash
+export NETLICENSING_LICENSEE_KEY="YOUR_NETLICENSING_LICENSEE_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 curl --user "apiKey:$NETLICENSING_LICENSEE_KEY" --header "Accept: application/json" \
   --data "dryRun=true" \
