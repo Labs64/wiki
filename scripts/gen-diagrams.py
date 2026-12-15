@@ -230,6 +230,33 @@ FILES['automation/azure-logic-apps'] = ('azure-logic-apps-flow', sequence(
      dict(k='msg', a=1, b=2, label='HTTP action (Basic, apiKey)', sub='POST /license/{n} active=false', st='acc')],
     acts=[(1, 0, 2)], W=960))
 
+FILES['automation/activepieces'] = ('activepieces-flow', sequence(
+    'activepieces-flow', 'NetLicensing notification to an Activepieces flow',
+    'NetLicensing posts a notification to an Activepieces Catch Webhook trigger; the flow runs its steps and a Send HTTP request step that creates a license.',
+    [('NetLicensing', 'notification source', True), ('Activepieces flow', 'Catch Webhook', False), ('NetLicensing / other apps', 'target', False)],
+    [dict(k='msg', a=0, b=1, label='notification', sub='Catch Webhook (Authentication: None)'),
+     dict(k='self', a=1, label='steps: filter, map'),
+     dict(k='msg', a=1, b=2, label='Send HTTP request (Basic, apiKey)', sub='POST /license, Raw form body', st='acc')],
+    acts=[(1, 0, 2)], W=960))
+
+FILES['automation/power-automate'] = ('power-automate-flow', sequence(
+    'power-automate-flow', 'NetLicensing notification to a Power Automate flow',
+    'NetLicensing posts a notification to a Power Automate HTTP request trigger set to Anyone; the flow runs its steps and an HTTP action that creates a license.',
+    [('NetLicensing', 'notification source', True), ('Power Automate flow', 'HTTP request trigger', False), ('NetLicensing / other apps', 'target', False)],
+    [dict(k='msg', a=0, b=1, label='notification', sub='When an HTTP request is received (Anyone)'),
+     dict(k='self', a=1, label='steps: condition, actions'),
+     dict(k='msg', a=1, b=2, label='HTTP action (Basic, apiKey)', sub='POST /license, form body', st='acc')],
+    acts=[(1, 0, 2)], W=960))
+
+FILES['automation/node-red'] = ('node-red-flow', sequence(
+    'node-red-flow', 'NetLicensing notification to a Node-RED flow',
+    'NetLicensing posts a notification to a Node-RED HTTP In node, which answers 200; the flow reads the event and an HTTP Request node creates a license.',
+    [('NetLicensing', 'notification source', True), ('Node-RED flow', 'HTTP In node', False), ('NetLicensing / device', 'target', False)],
+    [dict(k='msg', a=0, b=1, label='notification', sub='HTTP In (POST), HTTP Response 200'),
+     dict(k='self', a=1, label='function: read event'),
+     dict(k='msg', a=1, b=2, label='HTTP Request (Basic, apiKey)', sub='POST /license, form body', st='acc')],
+    acts=[(1, 0, 2)], W=960))
+
 FILES['automation/slack'] = ('slack-flow', sequence(
     'slack-flow', 'NetLicensing notification to Slack',
     'When an event such as LICENSEE_CREATED happens, NetLicensing posts a text message to a Slack incoming webhook URL, which shows it in a channel.',
