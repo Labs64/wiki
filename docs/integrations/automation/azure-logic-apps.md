@@ -15,7 +15,7 @@ last_modified_at: 2026-11-20
 
 In short: a Logic Apps workflow can receive NetLicensing notifications through its Request trigger and call the NetLicensing REST API through an HTTP action, so you connect licensing events to any of the Logic Apps connectors without hosting code.
 
-[Azure Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/){:target="_blank"}{:rel="noopener nofollow"} (Consumption and Standard) connects to many systems through connectors. NetLicensing works with it through the generic **Request** trigger and **HTTP** action. This guide covers Logic Apps; Microsoft Power Automate documentation was not part of our check.
+[Azure Logic Apps](https://learn.microsoft.com/en-us/azure/logic-apps/){:target="_blank"}{:rel="noopener nofollow"} (Consumption and Standard) connects to many systems through connectors. NetLicensing works with it through the generic **Request** trigger and **HTTP** action. This guide covers Logic Apps; for Microsoft 365 flows see [Power Automate](power-automate).
 
 ## What Logic Apps sends
 

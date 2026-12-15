@@ -5,7 +5,7 @@ parent: Integrations
 nav_order: 5
 has_children: true
 has_toc: false
-description: "Connect NetLicensing to other apps without code: Zapier, Make, n8n, Activepieces, Pipedream, Power Automate, Azure Logic Apps and Node-RED react to licensing events and manage licenses; Slack posts alerts."
+description: "Connect NetLicensing to other apps without code: Zapier, Make, n8n, Activepieces, Power Automate, Azure Logic Apps and Node-RED react to licensing events and manage licenses; Slack posts alerts."
 permalink: automation-platforms
 last_modified_at: 2026-12-15
 ---
@@ -30,16 +30,13 @@ notification can post straight to [Slack](slack).
 | [Make](make) | None | *Custom webhook* and *HTTP* modules |
 | [n8n](n8n) | Official community node with actions and a trigger | *Webhook* and *HTTP Request* nodes |
 | [Azure Logic Apps](azure-logic-apps) | None | *Request* trigger and *HTTP* action |
-| [Activepieces](activepieces) | None | *Webhook* trigger and *HTTP* piece |
-| [Pipedream](pipedream) | None | *HTTP endpoint* source and code steps |
-| [Microsoft Power Automate](power-automate) | None | *When an HTTP request is received* trigger and *HTTP* action |
-| [Node-RED](node-red) | None | *HTTP In* and *HTTP Request* nodes |
+| [Activepieces](activepieces) | None | *Catch Webhook* trigger and *Send HTTP request* action |
+| [Microsoft Power Automate](power-automate) | None | *When an HTTP request is received* trigger (set to *Anyone*) and *HTTP* action |
+| [Node-RED](node-red) | None | *HTTP In* and *HTTP Request* nodes; importable flow |
 | [Slack](slack) | None needed | A NetLicensing notification posts to a Slack incoming webhook; alerts only |
 
-Other tools that can receive a webhook and send an HTTP request work the same way: Pabbly Connect, Albato, Integrately and
-Relay.app all offer a webhook trigger and an HTTP or API action, so use the pattern on the
-[Billing and Commerce Platforms](billing-platforms#how-it-works) page with the tool as the receiver. Relay.app adds a human
-approval step, which fits issuing a license only after a person confirms.
+Other tools that can receive a webhook and send an HTTP request work the same way: use the pattern on the
+[Billing and Commerce Platforms](billing-platforms#how-it-works) page with the tool as the receiver.
 
 ## What an automation can do with NetLicensing
 
