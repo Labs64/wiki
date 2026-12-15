@@ -108,17 +108,18 @@ Verify the **raw** request body exactly as received, before any JSON or form par
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # customer.created: the Paddle customer id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=ctm_01grnn4zta5a1mf02jjze7y2ys&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=ctm_01grnn4zta5a1mf02jjze7y2ys&name=Jane%20Doe" \
   $NLIC/licensee
 
 # transaction.completed with origin web or subscription_recurring: one license per transaction
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=txn_01h04vsbhqc62t8hmd4z3b578c&licenseeNumber=ctm_01grnn4zta5a1mf02jjze7y2ys&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=txn_01h04vsbhqc62t8hmd4z3b578c&licenseeNumber=ctm_01grnn4zta5a1mf02jjze7y2ys&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # Refund or immediate cancellation: deactivate that period's license
@@ -127,7 +128,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/txn_01h04vsbhqc62t8hmd4z3b578c
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

@@ -96,17 +96,18 @@ Braintree does not document the signing algorithm, so use the SDK. `current_bill
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # Your own customer record: Braintree's subscription object carries no customer id
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=bt-cust-42&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=bt-cust-42&name=Jane%20Doe" \
   $NLIC/licensee
 
 # subscription_went_active / subscription_charged_successfully: one license per billing cycle
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=sub_abc-2&licenseeNumber=bt-cust-42&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=sub_abc-2&licenseeNumber=bt-cust-42&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # subscription_canceled or subscription_expired with paid time left, or a refund
@@ -115,7 +116,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/sub_abc-2
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

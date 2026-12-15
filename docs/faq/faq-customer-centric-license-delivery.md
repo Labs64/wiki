@@ -29,7 +29,9 @@ With this `licenseeNumber` (in case of NetLicensing Shop) you can [create shop t
 <div>Create customer's shop token</div>
 {: .code-example .ml-5 .code-header }
 ```bash
-curl -X POST -H 'Accept: application/xml' -H 'Authorization: Basic YXBpS2V5OmZhOGI2NDllLWRhM2EtNGViNS1iM2UxLTc0MmYzNDhmNmJhNg==' -H 'Content-Type: application/x-www-form-urlencoded' -d 'tokenType=SHOP&licenseeNumber=CUST-MM-01' https://go.netlicensing.io/core/v2/rest/token
+curl --user "apiKey:YOUR_API_KEY" --header "Accept: application/xml" \
+  --data "tokenType=SHOP&licenseeNumber=YOUR_LICENSEE_NUMBER" \
+  https://go.netlicensing.io/core/v2/rest/token
 ```
 {: .ml-5 }
 

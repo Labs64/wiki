@@ -81,6 +81,7 @@ The user fields come from Microsoft's custom claims provider reference.
 ### 2. Your API validates the user in NetLicensing
 
 ```bash
+export NETLICENSING_LICENSEE_KEY="YOUR_NETLICENSING_LICENSEE_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 curl --user "apiKey:$NETLICENSING_LICENSEE_KEY" --header "Accept: application/json" --request POST \
   $NLIC/licensee/casey%40contoso.com/validate

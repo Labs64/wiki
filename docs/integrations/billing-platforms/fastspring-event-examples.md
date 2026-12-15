@@ -35,6 +35,7 @@ Every FastSpring post wraps one or more events in the same envelope:
 The NetLicensing calls below use these variables:
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # ROLE_APIKEY_OPERATION
 ```
@@ -187,6 +188,7 @@ curl --user $AUTH --header "Accept: application/json" --data "active=false" \
 ## 6. What your application calls
 
 ```bash
+export NETLICENSING_VALIDATION_KEY="YOUR_NETLICENSING_VALIDATION_KEY"
 curl --user "apiKey:$NETLICENSING_VALIDATION_KEY" --header "Accept: application/json" --request POST \
   $NLIC/licensee/jane.doe%40company.com/validate
 ```

@@ -96,6 +96,7 @@ Pipedrive does not sign webhooks; Basic auth on the URL is the check. Which fiel
 ### 3. Your receiver calls Pipedrive
 
 ```bash
+export PIPEDRIVE_API_TOKEN="YOUR_PIPEDRIVE_API_TOKEN"
 # Create the webhook once, with Basic auth for your receiver
 curl --request POST "https://companydomain.pipedrive.com/api/v1/webhooks" \
   --header "x-api-token: $PIPEDRIVE_API_TOKEN" \
@@ -112,17 +113,18 @@ curl --request POST "https://companydomain.pipedrive.com/api/v1/webhooks" \
 ### 4. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # Deal won: the Pipedrive person id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=pd-person-456&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=pd-person-456&name=Jane%20Doe" \
   $NLIC/licensee
 
 # Deal won: one license per deal (or per deal product)
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=pd-deal-123&licenseeNumber=pd-person-456&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=pd-deal-123&licenseeNumber=pd-person-456&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # Deal reopened or deleted
@@ -131,7 +133,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/pd-deal-123
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

@@ -93,6 +93,7 @@ There is no signature to check: the message reaches you through your own SNS sub
 ### 3. Your receiver calls AWS
 
 ```bash
+export X_AMZN_MARKETPLACE_TOKEN="YOUR_X_AMZN_MARKETPLACE_TOKEN"
 # At registration: exchange the x-amzn-marketplace-token from the buyer's POST
 aws meteringmarketplace resolve-customer \
   --registration-token "$X_AMZN_MARKETPLACE_TOKEN"
@@ -102,17 +103,18 @@ aws meteringmarketplace resolve-customer \
 ### 4. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # Registration: CustomerAWSAccountId from ResolveCustomer becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=123456789012&name=Buyer%20123456789012" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=123456789012&name=Buyer%20123456789012" \
   $NLIC/licensee
 
 # subscribe-success: one license for the subscription, from a template without an end date
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=awsmp-123456789012-prodcode&licenseeNumber=123456789012&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=awsmp-123456789012-prodcode&licenseeNumber=123456789012&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # unsubscribe-success
@@ -121,7 +123,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/awsmp-123456789012-prodcode
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

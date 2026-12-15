@@ -148,8 +148,9 @@ curl --request POST "https://n8n.example.com/webhook/<path>" \
 The same license call that an *HTTP Request* node sends:
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 curl --user "apiKey:$NETLICENSING_API_KEY" --header "Accept: application/json" \
-  --data "licenseeNumber=IKWUYQ9GR&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "licenseeNumber=YOUR_LICENSEE_NUMBER&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   https://go.netlicensing.io/core/v2/rest/license
 ```
 

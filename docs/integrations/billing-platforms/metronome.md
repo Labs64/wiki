@@ -29,7 +29,7 @@ Metronome sends a `POST` with JSON. The top-level fields are `id`, `type`, `time
 | `subscription.create`, `subscription.start` | Create a license from the plan's template |
 | `contract.edit` | Read the contract and adjust or replace the license |
 | `contract.end`, `subscription.end`, `contract.archive` | Deactivate the license (`active=false`) |
-| `alerts.usage_threshold_reached`, `alerts.spend_threshold_reached`, `alerts.low_remaining_credit_balance_reached` | Warn the customer or your team; optionally limit the license |
+| `alerts.usage_threshold_reached`, `alerts.spend_threshold_reached`, `alerts.low_remaining_contract_credit_balance_reached`, `alerts.low_remaining_commit_balance_reached` | Warn the customer or your team; optionally limit the license |
 | `invoice.finalized` | An invoice was finalized: informational, because the license follows the contract. Metronome states that you contact its support portal to set up this notification |
 
 Metronome's webhook page lists **no `customer.*` event, no invoice-paid event and no named payment-failure event**; it says no webhook fires for errors entirely within Stripe, such as payment failures. `payment_gate.payment_status` carries a failed status for payment-gated workflows only.
@@ -105,17 +105,18 @@ Verify the **raw** request body exactly as received, before any JSON or form par
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # contract.start: the Metronome customer id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=1ed86915-97f1-4d92-8fa6-763c0235093a&name=Acme%20Corp" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=1ed86915-97f1-4d92-8fa6-763c0235093a&name=Acme%20Corp" \
   $NLIC/licensee
 
 # contract.start: one license for the contract, from a template without an end date
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=33d206f6-7455-49f6-857d-2172c37db68d&licenseeNumber=1ed86915-97f1-4d92-8fa6-763c0235093a&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=33d206f6-7455-49f6-857d-2172c37db68d&licenseeNumber=1ed86915-97f1-4d92-8fa6-763c0235093a&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # contract.end or contract.archive
@@ -124,11 +125,12 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/33d206f6-7455-49f6-857d-2172c37db68d
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ### 4. Optional: your product reports usage to Metronome
 
 ```bash
+export METRONOME_API_TOKEN="YOUR_METRONOME_API_TOKEN"
 curl --request POST https://api.metronome.com/v1/ingest \
   --header "Authorization: Bearer $METRONOME_API_TOKEN" \
   --header "Content-Type: application/json" \

@@ -79,6 +79,7 @@ Having this field filled, the licensing data will be retrieved and shown in the 
 The extension needs no code. To see the same customer data the CRM account shows, or to script around it, use the NetLicensing API with the *Customer Number* you entered in Zoho CRM:
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"   # ROLE_APIKEY_ANALYTICS is enough for reading
 

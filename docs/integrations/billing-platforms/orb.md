@@ -107,17 +107,18 @@ This mirrors the Python sample on Orb's webhook security page.
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # customer.created: your external_customer_id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=acme-corp&name=Acme%20Corp" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=acme-corp&name=Acme%20Corp" \
   $NLIC/licensee
 
 # subscription.started: one license for the subscription, from a template without an end date
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=sub_9x&licenseeNumber=acme-corp&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=sub_9x&licenseeNumber=acme-corp&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # subscription.ended
@@ -126,11 +127,12 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/sub_9x
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ### 4. Optional: your product reports usage to Orb
 
 ```bash
+export ORB_API_KEY="YOUR_ORB_API_KEY"
 curl --request POST https://api.withorb.com/v1/ingest \
   --header "Authorization: Bearer $ORB_API_KEY" \
   --header "Content-Type: application/json" \
@@ -150,6 +152,7 @@ curl --request POST https://api.withorb.com/v1/ingest \
 - [Orb: webhook delivery](https://docs.withorb.com/integrations-and-exports/webhooks/delivery){:target="_blank"}{:rel="noopener nofollow"}
 - [Orb: payload styles](https://docs.withorb.com/integrations-and-exports/webhooks/payload-styles){:target="_blank"}{:rel="noopener nofollow"}
 - [Orb: event ingestion](https://docs.withorb.com/events-and-metrics/event-ingestion){:target="_blank"}{:rel="noopener nofollow"}
+- [Orb: the customer object (payment_provider_id)](https://docs.withorb.com/api-reference/customer/fetch-customer){:target="_blank"}{:rel="noopener nofollow"}
 
 ---
 

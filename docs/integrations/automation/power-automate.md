@@ -94,7 +94,7 @@ Platforms differ in how they sign their webhooks, and *Anyone* accepts unsigned 
 Replace the placeholder with the HTTP POST URL of your trigger; keep the quotes, because the URL contains `&`:
 
 ```bash
-curl --request POST "<HTTP POST URL of the trigger>" \
+curl --request POST "YOUR_HTTP_POST_URL" \
   --header "Content-Type: application/json" \
   --data '{
     "timestamp": "2024-09-19T04:30:26.006Z",

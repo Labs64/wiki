@@ -101,17 +101,18 @@ ChargeOver does not sign requests; compare the shared token. `context_id` is the
 ### 3. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # customer insert: the ChargeOver customer id becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=co-cust-77&name=Jane%20Doe" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=co-cust-77&name=Jane%20Doe" \
   $NLIC/licensee
 
 # package generate: one license per generated invoice period
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=co-pkg-1234-2026-11&licenseeNumber=co-cust-77&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=co-pkg-1234-2026-11&licenseeNumber=co-cust-77&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # package cancel or suspend
@@ -120,7 +121,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/co-pkg-1234-2026-11
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 

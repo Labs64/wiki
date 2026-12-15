@@ -63,10 +63,12 @@ A notification shows what the payload placeholders give you: the event name, the
 
 ### 1. Test the Slack webhook
 
+Replace `YOUR_SLACK_WEBHOOK_URL` with the URL that Slack gave you for the incoming webhook:
+
 ```bash
 curl --request POST --header "Content-type: application/json" \
   --data '{"text": "Hello, world."}' \
-  https://hooks.slack.com/services/<workspace-id>/<app-id>/<secret>
+  "YOUR_SLACK_WEBHOOK_URL"
 ```
 
 ### 2. Configure the NetLicensing notification

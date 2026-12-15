@@ -88,7 +88,7 @@ Platforms differ in how they sign their webhooks. *Catch Webhook* can check Basi
 Replace the placeholder with the *Live URL* of your step and keep `/test` at the end. The request fills the step with sample data without running the published flow:
 
 ```bash
-curl --request POST "<Live URL of the Catch Webhook step>/test" \
+curl --request POST "YOUR_CATCH_WEBHOOK_LIVE_URL/test" \
   --header "Content-Type: application/json" \
   --data '{
     "timestamp": "2024-09-19T04:30:26.006Z",

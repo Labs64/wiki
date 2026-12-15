@@ -157,6 +157,7 @@ We ran this code against a real validation response from the NetLicensing API (w
 ### 3. What the Action sends to NetLicensing
 
 ```bash
+export NETLICENSING_LICENSEE_KEY="YOUR_NETLICENSING_LICENSEE_KEY"
 curl --user "apiKey:$NETLICENSING_LICENSEE_KEY" --header "Accept: application/json" \
   --data "dryRun=true" \
   https://go.netlicensing.io/core/v2/rest/licensee/jane%40example.com/validate

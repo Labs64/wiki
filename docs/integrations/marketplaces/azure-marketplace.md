@@ -97,6 +97,9 @@ Validate the JWT in the `Authorization` header: `aud` is your offer's Entra appl
 ### 3. Your receiver calls Microsoft
 
 ```bash
+export SUBSCRIPTION_ID="YOUR_SUBSCRIPTION_ID"
+export OPERATION_ID="YOUR_OPERATION_ID"
+export PUBLISHER_TOKEN="YOUR_PUBLISHER_TOKEN"
 # Confirm the webhook: the operation id is the "id" from the webhook body
 curl "https://marketplaceapi.microsoft.com/api/saas/subscriptions/$SUBSCRIPTION_ID/operations/$OPERATION_ID?api-version=2018-08-31" \
   --header "Authorization: Bearer $PUBLISHER_TOKEN" \
@@ -106,17 +109,18 @@ curl "https://marketplaceapi.microsoft.com/api/saas/subscriptions/$SUBSCRIPTION_
 ### 4. Your receiver calls NetLicensing
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
 NLIC=https://go.netlicensing.io/core/v2/rest
 AUTH="apiKey:$NETLICENSING_API_KEY"    # API key with ROLE_APIKEY_OPERATION
 
 # Subscribe: the marketplace subscriptionId becomes the licensee number
 curl --user $AUTH --header "Accept: application/json" \
-  --data "productNumber=PQVJQ5F7H&number=37f9dea2-4345-438f-b0bd-03d40d28c7e0&name=Contoso" \
+  --data "productNumber=YOUR_PRODUCT_NUMBER&number=37f9dea2-4345-438f-b0bd-03d40d28c7e0&name=Contoso" \
   $NLIC/licensee
 
 # Subscribe: one license for the subscription; Renew adds one per term if your plan is time-based
 curl --user $AUTH --header "Accept: application/json" \
-  --data "number=37f9dea2-4345-438f-b0bd-03d40d28c7e0-1&licenseeNumber=37f9dea2-4345-438f-b0bd-03d40d28c7e0&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "number=37f9dea2-4345-438f-b0bd-03d40d28c7e0-1&licenseeNumber=37f9dea2-4345-438f-b0bd-03d40d28c7e0&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   $NLIC/license
 
 # Suspend or Unsubscribe
@@ -125,7 +129,7 @@ curl --user $AUTH --header "Accept: application/json" \
   $NLIC/license/37f9dea2-4345-438f-b0bd-03d40d28c7e0-1
 ```
 
-`PQVJQ5F7H` and `EUJK1BXQ52` stand for your product and license template numbers. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
+Replace `YOUR_PRODUCT_NUMBER`, `YOUR_LICENSE_TEMPLATE_NUMBER` and `YOUR_API_KEY` with your own values; the platform IDs in the examples (such as `cus_...`) are illustrative. A create with a number that already exists returns HTTP `400` with `DuplicateEntityException`. That makes both calls safe to repeat: send the licensee create with every paid event and continue when it reports a duplicate, and treat a duplicate license as "already done" and answer the platform with `2xx` (see [IDs as numbers](billing-platforms#platform-ids)).
 
 ## Sources
 
