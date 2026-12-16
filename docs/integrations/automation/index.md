@@ -28,7 +28,7 @@ notification can post straight to [Slack](slack).
 |----------|--------------------------|--------------------------------|
 | [Zapier](zapier) | App with webhook triggers and actions for licensees, licenses and products | *Webhooks by Zapier*: *Catch Hook* and *Custom Request* |
 | [Make](make) | None | *Custom webhook* and *HTTP* modules |
-| [n8n](n8n) | Official community node with actions and a trigger | *Webhook* and *HTTP Request* nodes |
+| [n8n](n8n) | Official verified node with actions and a trigger | *Webhook* and *HTTP Request* nodes |
 | [Azure Logic Apps](azure-logic-apps) | None | *Request* trigger and *HTTP* action |
 | [Activepieces](activepieces) | None | *Catch Webhook* trigger and *Send HTTP request* action |
 | [Microsoft Power Automate](power-automate) | None | *When an HTTP request is received* trigger (set to *Anyone*) and *HTTP* action |

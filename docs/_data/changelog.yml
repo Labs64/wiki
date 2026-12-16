@@ -14,6 +14,17 @@
 #   image: <IMAGE-PATH>; e.g. assets/images/changelog/netlicensing-pricing-table.gif
 #   url: <LEARN-MORE-URL>; e.g. https://netlicensing.io/wiki/signing-the-response
 
+- title: "NetLicensing Is Now an Official, Verified Node on n8n"
+  description: "Add software licensing to your n8n workflows straight from the nodes panel: sell, check and block licenses, and react to licensing events, without writing API calls."
+  date: 2026-12-16
+  component: Integrations, Docu
+  features:
+    - added: "**Verified by n8n.** [NetLicensing](https://n8n.io/integrations/netlicensing/) and [NetLicensing Trigger](https://n8n.io/integrations/netlicensing-trigger/) are listed on n8n.io and can be installed on n8n Cloud and self-hosted n8n"
+    - added: "**Actions and AI tool.** Manage products, customers, licenses, tokens and transactions, and validate licensees; AI agents in n8n can use the node as a tool"
+    - added: "**Event trigger.** Start a workflow when a licensee or license is created, a payment is processed or a warning level changes"
+    - added: "**Ready-made workflows.** The [n8n guide](n8n) has six importable examples, from an empty account to a working license flow"
+  url: https://netlicensing.io/wiki/n8n
+
 - title: "Client Libraries: Rust Client on crates.io and a Clearer SDK Overview"
   description: "Find the right way to connect faster: the Client Libraries page now starts with a guide to choosing between an SDK, the REST API, the Agent and no-code integrations, and compares install steps and features for every language."
   date: 2026-12-10
