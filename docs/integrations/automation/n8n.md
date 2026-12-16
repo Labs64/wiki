@@ -26,7 +26,7 @@ The package contains two nodes:
 
 ### n8n Cloud
 
-The node is verified by n8n and available on n8n Cloud. Open a workflow, click **+** to add a node and search for
+The node is verified by n8n and available on n8n Cloud; see the [NetLicensing](https://n8n.io/integrations/netlicensing/){:target="_blank"}{:rel="noopener nofollow"} and [NetLicensing Trigger](https://n8n.io/integrations/netlicensing-trigger/){:target="_blank"}{:rel="noopener nofollow"} pages on n8n.io. Open a workflow, click **+** to add a node and search for
 **NetLicensing**. If the node does not appear, restart your n8n instance and make sure **Verified Community Nodes** is
 enabled in the Admin Panel.
 
