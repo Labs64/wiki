@@ -7,7 +7,7 @@ grand_parent: Integrations
 nav_order: 20
 description: "The official NetLicensing node for n8n, maintained by Labs64: install @labs64/n8n-nodes-netlicensing, add the API key credential, validate licenses and react to events."
 permalink: n8n
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-16
 ---
 
 {{ page.title }}
@@ -24,13 +24,21 @@ The package contains two nodes:
 
 ## Install
 
+### n8n Cloud
+
+The node is verified by n8n and available on n8n Cloud. Open a workflow, click **+** to add a node and search for
+**NetLicensing**. If the node does not appear, restart your n8n instance and make sure **Verified Community Nodes** is
+enabled in the Admin Panel.
+
+### Self-hosted n8n
+
 In n8n, open **Settings > Community Nodes > Install** and enter:
 
 ```
 @labs64/n8n-nodes-netlicensing
 ```
 
-Installing a package by name needs a self-hosted n8n; see [n8n's installation guide](https://docs.n8n.io/integrations/community-nodes/installation/){:target="_blank"}{:rel="noopener nofollow"}. n8n Cloud offers only community nodes that n8n has verified. If you can't find this node there, use the [generic nodes](#without-the-netlicensing-node).
+Installing a package by name needs a self-hosted n8n; see [n8n's installation guide](https://docs.n8n.io/integrations/community-nodes/installation/){:target="_blank"}{:rel="noopener nofollow"}. If you cannot install community nodes at all, use the [generic nodes](#without-the-netlicensing-node).
 
 ## Create the credential
 
@@ -148,9 +156,8 @@ curl --request POST "https://n8n.example.com/webhook/<path>" \
 The same license call that an *HTTP Request* node sends:
 
 ```bash
-export NETLICENSING_API_KEY="YOUR_API_KEY"
 curl --user "apiKey:$NETLICENSING_API_KEY" --header "Accept: application/json" \
-  --data "licenseeNumber=YOUR_LICENSEE_NUMBER&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
+  --data "licenseeNumber=IKWUYQ9GR&licenseTemplateNumber=EUJK1BXQ52" \
   https://go.netlicensing.io/core/v2/rest/license
 ```
 
