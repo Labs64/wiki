@@ -5,7 +5,7 @@ nav_title: n8n
 parent: Automation and Alerts
 grand_parent: Integrations
 nav_order: 20
-description: "The official NetLicensing node for n8n, maintained by Labs64: install @labs64/n8n-nodes-netlicensing, add the API key credential, validate licenses and react to events."
+description: "The official, n8n-verified NetLicensing node: install it from the n8n nodes panel, add the API key credential, validate licenses and react to events."
 permalink: n8n
 last_modified_at: 2026-12-16
 ---
@@ -26,13 +26,19 @@ The package contains two nodes:
 
 ### n8n Cloud
 
-The node is verified by n8n and available on n8n Cloud; see the [NetLicensing](https://n8n.io/integrations/netlicensing/){:target="_blank"}{:rel="noopener nofollow"} and [NetLicensing Trigger](https://n8n.io/integrations/netlicensing-trigger/){:target="_blank"}{:rel="noopener nofollow"} pages on n8n.io. Open a workflow, click **+** to add a node and search for
-**NetLicensing**. If the node does not appear, restart your n8n instance and make sure **Verified Community Nodes** is
-enabled in the Admin Panel.
+NetLicensing is a verified node, listed in n8n's integration directory:
+[NetLicensing](https://n8n.io/integrations/netlicensing/){:target="_blank"}{:rel="noopener nofollow"} and
+[NetLicensing Trigger](https://n8n.io/integrations/netlicensing-trigger/){:target="_blank"}{:rel="noopener nofollow"}. Nothing to download or type in:
+
+1. Open a workflow and click **+** to open the nodes panel.
+2. Search for **NetLicensing** and select the node with the verified badge, listed under **More from the community**.
+3. Click **Install**, then add the node to your workflow.
+
+Only the instance owner or an admin can install it; after that, everyone on the instance can use it. If the node does not appear, check that **Verified community nodes** is turned on in **Instance settings** in the n8n Cloud console. See [n8n's guide to verified nodes](https://docs.n8n.io/integrations/community-nodes/installation/verified-install/){:target="_blank"}{:rel="noopener nofollow"}.
 
 ### Self-hosted n8n
 
-In n8n, open **Settings > Community Nodes > Install** and enter:
+The same steps in the nodes panel work when verified nodes are enabled. To install by package name instead, open **Settings > Community Nodes > Install** and enter:
 
 ```
 @labs64/n8n-nodes-netlicensing
@@ -156,13 +162,17 @@ curl --request POST "https://n8n.example.com/webhook/<path>" \
 The same license call that an *HTTP Request* node sends:
 
 ```bash
+export NETLICENSING_API_KEY="YOUR_API_KEY"
+
 curl --user "apiKey:$NETLICENSING_API_KEY" --header "Accept: application/json" \
-  --data "licenseeNumber=IKWUYQ9GR&licenseTemplateNumber=EUJK1BXQ52" \
+  --data "licenseeNumber=YOUR_LICENSEE_NUMBER&licenseTemplateNumber=YOUR_LICENSE_TEMPLATE_NUMBER" \
   https://go.netlicensing.io/core/v2/rest/license
 ```
 
 ## Sources
 
+- [n8n: NetLicensing integration](https://n8n.io/integrations/netlicensing/){:target="_blank"}{:rel="noopener nofollow"}
+- [n8n: Install verified community nodes](https://docs.n8n.io/integrations/community-nodes/installation/verified-install/){:target="_blank"}{:rel="noopener nofollow"}
 - [n8n: Install community nodes](https://docs.n8n.io/integrations/community-nodes/installation/){:target="_blank"}{:rel="noopener nofollow"}
 - [n8n: Webhook node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/){:target="_blank"}{:rel="noopener nofollow"}
 - [n8n: HTTP Request node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/){:target="_blank"}{:rel="noopener nofollow"}
