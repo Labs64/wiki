@@ -7,15 +7,21 @@ grand_parent: Integrations
 nav_order: 25
 description: "Use Make with NetLicensing: a Custom webhook receives NetLicensing notifications, the HTTP module creates customers and licenses through the REST API."
 permalink: make
-last_modified_at: 2026-11-20
+last_modified_at: 2026-12-18
 ---
 
 {{ page.title }}
 ================
 
-In short: a Make scenario can start from a NetLicensing notification (the *Custom webhook* module) and can call the NetLicensing REST API (the *HTTP* module). You get both directions without code and without a dedicated NetLicensing app.
+In short: a Make scenario can start from a NetLicensing notification (the *Custom webhook* module) and can call the NetLicensing REST API (the *HTTP* module). You get both directions without code. Labs64 also publishes a NetLicensing app for Make that you [install into your own account](#the-netlicensing-app-for-make).
 
-[Make](https://www.make.com){:target="_blank"}{:rel="noopener nofollow"} is a visual automation platform: you build a *scenario* from modules. NetLicensing does not provide a Make app, so the generic **Webhooks** and **HTTP** apps do the work.
+[Make](https://www.make.com){:target="_blank"}{:rel="noopener nofollow"} is a visual automation platform: you build a *scenario* from modules. This page uses the generic **Webhooks** and **HTTP** apps, which need no installation.
+
+## The NetLicensing app for Make
+
+The source of the app is on [GitHub](https://github.com/Labs64/NetLicensing-Make){:target="_blank"}{:rel="noopener"} under the MIT license. It has modules that validate licensees and manage products, product modules, license templates, licensees, licenses, bundles, tokens, transactions, notifications and payment methods, and an instant trigger for NetLicensing notifications.
+
+The app is not in Make's public app catalogue. You install it yourself as a private app, which needs Node.js and a Make API token; follow [Getting started](https://github.com/Labs64/NetLicensing-Make#getting-started){:target="_blank"}{:rel="noopener"} in the repository.
 
 ## React to NetLicensing events: Custom webhook
 
@@ -124,7 +130,8 @@ Send the same call twice and the second answer is HTTP `400` with `DuplicateEnti
 - [Make: Webhooks](https://help.make.com/webhooks){:target="_blank"}{:rel="noopener nofollow"}
 - [Make: Webhooks app (Custom webhook, Webhook response)](https://apps.make.com/gateway){:target="_blank"}{:rel="noopener nofollow"}
 - [Make: HTTP app (Make a request)](https://apps.make.com/http){:target="_blank"}{:rel="noopener nofollow"}
+- [NetLicensing app for Make (source and installation)](https://github.com/Labs64/NetLicensing-Make){:target="_blank"}{:rel="noopener"}
 
 ---
 
-You run this integration yourself; NetLicensing does not host a Make app. The Make details on this page are based on the sources above, and the NetLicensing calls it relies on were tested against the live API. Make changes its product, so verify the details against the linked pages before you go live. Back to [Automation and Alerts](automation-platforms).
+You run this integration yourself. The Make details on this page are based on the sources above, and the NetLicensing calls it relies on were tested against the live API. Make changes its product, so verify the details against the linked pages before you go live. Back to [Automation and Alerts](automation-platforms).
